@@ -9,8 +9,8 @@
     <link rel="apple-touch-icon" href="assets/icon.png?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="site.css?v=20261111-f">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="site.css?v=20261225-b">
   </head>
   <body class="home">
     <header class="site-header">
@@ -24,116 +24,111 @@
         <a href="#equipo">Equipo</a>
         <a href="#contacto">Contacto</a>
       </nav>
+      <a class="login" href="https://portal.etagebra.com/estudiantes">Iniciar sesión</a>
       <a class="btn btn-primary header-cta" href="https://wa.me/525638811474?text=Hola%2C%20quiero%20informacion%20sobre%20las%20clases%20de%20refuerzo%20de%20EtaGebra.">Solicitar información</a>
     </header>
 
     <main>
-      <section class="hero" id="inicio">
-        <div class="wrap hero-grid">
+      <section class="hero hero-home" id="inicio">
+        <div class="wrap">
           <div class="hero-copy">
-            <h1>Clases de refuerzo en ciencias e inglés.</h1>
-            <p class="lead">Clases personalizadas online en vivo de matemáticas, física, química, biología e inglés para estudiantes de secundaria, bachillerato y universidad.</p>
+            <h1>Las ciencias dejan de ser <em>difíciles</em> cuando alguien te las explica bien.</h1>
+            <p class="lead">Clases de refuerzo en vivo y práctica guiada para secundaria, bachillerato y universidad.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://wa.me/525638811474?text=Hola%2C%20quiero%20informacion%20sobre%20las%20clases%20de%20refuerzo%20de%20EtaGebra.">Pedir informes de clases</a>
-              <a class="btn btn-ghost" href="#entrenadores">Ver simuladores</a>
+              <a class="btn btn-ghost" href="#entrenadores">Prueba un simulador</a>
             </div>
           </div>
-          <div class="hero-art"><img src="assets/libreta.png" alt="Cuaderno con fórmulas y una calculadora"></div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1584697964328-b1e7f63dca95?w=1400&amp;h=950&amp;fit=crop&amp;q=75&amp;auto=format" alt="Estudiante frente a su laptop, con libros detrás" fetchpriority="high">
+          <div class="panels">
+            <div class="panel"><strong class="live">Clase en vivo</strong>
+              <div class="call"><div class="face"><img src="assets/profes/elvis.png?v=20260902" alt="Dr. Elvis García, profesor de EtaGebra"></div>
+                <svg viewBox="0 0 140 132" role="img" aria-label="Gráfica de y = x²"><g fill="none" stroke="#fff" stroke-width="1.5"><path d="M12 104H130M70 122V26"/><path stroke="#f7d99c" stroke-width="3" d="M30 40Q70 168 110 40"/></g><text x="78" y="22" fill="#fff" font-family="Georgia,serif" font-style="italic" font-size="17">y = x²</text></svg>
+              </div>
+            </div>
+            <div class="panel quiz"><strong>Simulador</strong>
+              <p>¿Cuáles son las soluciones de <span style="white-space:nowrap">x² − 5x + 6 = 0</span>?</p>
+              <ul><li class="ok">x = 2 y x = 3</li><li>x = −2 y x = −3</li></ul>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section dark" id="clases" aria-label="Clases de refuerzo">
-        <div class="wrap split">
-          <div>
-            <h2>Clases de refuerzo</h2>
-            <p class="lead">Clases personalizadas para avanzar a tu ritmo.</p>
-            <a class="btn btn-light" href="https://wa.me/525638811474?text=Hola%2C%20quiero%20informacion%20sobre%20clases%20personalizadas%20de%20EtaGebra.">Pedir informes de clases personalizadas</a>
-            <figure class="reel reel-clases">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfJIhwgkZHO/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DfJIhwgkZHO/" target="_blank" rel="noopener">Ver el video de las clases de refuerzo en Instagram</a></blockquote>
-              <figcaption>Clases de refuerzo</figcaption>
-            </figure>
+      <section class="section" id="clases">
+        <div class="wrap">
+          <div class="title"><h2><em>Clases en vivo</em> para avanzar de verdad</h2></div>
+          <p class="sub">Clases personalizadas, a tu ritmo, en línea.</p>
+          <div class="subjects">
+            <figure class="subject"><img src="https://images.unsplash.com/photo-1676302447092-14a103558511?w=480&amp;h=504&amp;fit=crop&amp;q=75&amp;auto=format" alt="Cuaderno con ejercicios de matemáticas y un bolígrafo" loading="lazy"><figcaption><h3>Matemáticas</h3>Secundaria, bachillerato y universidad</figcaption></figure>
+            <figure class="subject"><img src="https://images.unsplash.com/photo-1611784601826-d17011218c7b?w=480&amp;h=504&amp;fit=crop&amp;q=75&amp;auto=format" alt="Péndulo de Newton" loading="lazy"><figcaption><h3>Física</h3>Secundaria, bachillerato y universidad</figcaption></figure>
+            <figure class="subject"><img src="https://images.unsplash.com/photo-1748261347902-451fb437e8fb?w=480&amp;h=504&amp;fit=crop&amp;q=75&amp;auto=format" alt="Material de vidrio en un laboratorio" loading="lazy"><figcaption><h3>Química</h3>Secundaria, bachillerato y universidad</figcaption></figure>
+            <figure class="subject"><img src="https://images.unsplash.com/photo-1519370855830-34c503c41d0f?w=480&amp;h=504&amp;fit=crop&amp;q=75&amp;auto=format" alt="Nervaduras de una hoja verde" loading="lazy"><figcaption><h3>Biología</h3>Secundaria, bachillerato y universidad</figcaption></figure>
+            <figure class="subject"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=480&amp;h=504&amp;fit=crop&amp;q=75&amp;auto=format" alt="Tres jóvenes conversando en una mesa" loading="lazy"><figcaption><h3>Inglés</h3>Secundaria, bachillerato y universidad</figcaption></figure>
           </div>
-          <div class="stack">
-            <article class="card"><h3>Primera clase</h3><p>Agenda una primera clase para conocer nuestro método y definir cómo podemos ayudarte.</p></article>
-            <article class="card"><h3>Materias</h3><p>Álgebra, geometría, trigonometría, física, química, biología, inglés y áreas afines.</p></article>
-            <article class="card"><h3>Seguimiento</h3><p>Nos pondremos en contacto para revisar tus datos, tus objetivos y los detalles necesarios para tu clase.</p></article>
-          </div>
+          <div class="center"><a class="btn btn-primary" href="https://wa.me/525638811474?text=Hola%2C%20quiero%20informacion%20sobre%20clases%20personalizadas%20de%20EtaGebra.">Pedir informes de clases personalizadas</a></div>
         </div>
       </section>
 
       <section class="section alt" id="entrenadores">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Simuladores y entrenadores</h2>
-            <a class="btn btn-primary" href="https://portal.etagebra.com/estudiantes">Crear acceso gratis</a>
+          <h2><em>Practica</em> para tu siguiente meta</h2>
+          <p class="sub">Simuladores y entrenadores con acceso de prueba gratis.</p>
+          <div class="exams">
+            <article class="exam"><h3>TOEFL ITP</h3><ul><li>Simulador con las tres secciones y tiempo real</li><li>Puntaje estimado y explicación de cada pregunta</li><li>Entrenador por tipo de pregunta</li></ul></article>
+            <article class="exam"><h3>UNAM</h3><ul><li>Simulacros por área, de la 1 a la 4</li><li>Entrenador de Matemáticas, Física, Química y Español</li></ul></article>
+            <article class="exam"><h3>BUAP</h3><ul><li>Simulacros para el examen de admisión</li></ul></article>
+            <article class="exam"><h3>EXANI-II</h3><ul><li>Simuladores con los módulos de tu carrera</li><li>Para la UAA, la UABJO, la UAdeC, la UANL y la UJAT</li></ul></article>
           </div>
-          <p class="section-note">Prueba gratis el simulador y el entrenador de tu examen.</p>
-          <div class="cards cards-2">
-            <article class="card feature"><span class="tag">TOEFL ITP</span><h3>Simuladores</h3><p>Las tres secciones del examen, Listening, Structure y Reading, con el tiempo corriendo. Al terminar cada sección ves tu puntaje estimado y la explicación de cada pregunta.</p></article>
-            <article class="card feature"><span class="tag">TOEFL ITP</span><h3>Entrenador</h3><p>Practica por tipo de pregunta antes de resolver un examen completo.</p></article>
-            <article class="card feature"><span class="tag">UNAM</span><h3>Simulacros</h3><p>Simulacros por área, de la 1 a la 4, para el examen de admisión de la UNAM.</p></article>
-            <article class="card feature"><span class="tag">UNAM</span><h3>Entrenador</h3><p>Práctica por materia: Matemáticas, Física, Química y Español.</p></article>
-            <article class="card feature"><span class="tag">BUAP</span><h3>Simulacros</h3><p>Simulacros para el examen de admisión de la BUAP.</p></article>
-            <article class="card feature"><span class="tag">EXANI-II</span><h3>Simuladores</h3><p>El EXANI-II de Ceneval con los módulos de tu carrera, para la UAA, la UABJO, la UAdeC, la UANL y la UJAT.</p></article>
-          </div>
-          <div class="reels">
-            <figure class="reel">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/De2mZYMki9R/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/De2mZYMki9R/" target="_blank" rel="noopener">Ver el video de los simuladores TOEFL en Instagram</a></blockquote>
-              <figcaption>Simuladores TOEFL ITP</figcaption>
-            </figure>
-            <figure class="reel">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfZ_2qYAn7Q/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DfZ_2qYAn7Q/" target="_blank" rel="noopener">Ver el video del entrenador TOEFL en Instagram</a></blockquote>
-              <figcaption>Entrenador TOEFL ITP</figcaption>
-            </figure>
-            <figure class="reel">
-              <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/De8ZULqCCmm/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/De8ZULqCCmm/" target="_blank" rel="noopener">Ver el video de los simuladores UNAM en Instagram</a></blockquote>
-              <figcaption>Simulacros UNAM</figcaption>
-            </figure>
-          </div>
+          <div class="center actions"><a class="btn btn-light" href="https://portal.etagebra.com/estudiantes">Crear acceso gratis</a><a class="btn btn-line" href="simuladores.html">Ver simuladores en video</a></div>
         </div>
       </section>
 
-      <section class="section about" id="experiencia">
-        <div class="wrap split">
-          <h2>Quiénes somos</h2>
-          <div>
-            <p>Somos EtaGebra, un equipo dedicado a ofrecer clases de refuerzo en matemáticas, física, biología y química. Desde 2015 brindamos apoyo académico con personal calificado, comprometido a fortalecer habilidades y acompañar el avance de cada estudiante.</p>
-            <ul class="check-list">
-              <li>Secundaria y preparatoria</li>
-              <li>Admisión universitaria</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section alt" id="equipo">
+      <section class="section">
         <div class="wrap">
-          <h2>Profesores EtaGebra</h2>
-          <div class="cards cards-4 team">
-            <article class="card"><img src="assets/profes/elvis.png?v=20260902" alt="Elvis, profesor de EtaGebra"><h3>Dr. Elvis García</h3><p class="role">Profesor de Matemáticas y Física</p><ul><li>Licenciatura en Física.</li><li>Maestría en Ciencia de Materiales.</li><li>Doctorado en Ciencias y Tecnologías Biomédicas.</li></ul></article>
-            <article class="card"><img src="assets/profes/gerardo.png" alt="Gerardo, profesor de EtaGebra"><h3>Fís. Gerardo Garzón</h3><p class="role">Profesor de Matemáticas y Física</p><ul><li>Licenciatura en Física.</li></ul></article>
-            <article class="card"><img src="assets/profes/pedro.png" alt="Pedro, profesor de EtaGebra"><h3>Mtro. Pedro Peralta</h3><p class="role">Profesor de Matemáticas y Física</p><ul><li>Licenciatura en Física.</li><li>Maestría en Electrónica.</li><li>Doctorado en Electrónica, en curso.</li></ul></article>
-            <article class="card"><img src="assets/profes/nahomi.png" alt="Nahomi, profesora de EtaGebra"><h3>Biol. Nahomi Honda</h3><p class="role">Profesora de Biología e Inglés</p><ul><li>Licenciatura en Biología.</li></ul></article>
-            <article class="card"><img src="assets/profes/araceli.png" alt="Araceli, profesora de EtaGebra"><h3>Mtra. Araceli Roque</h3><p class="role">Profesora de Estadística y Programación</p><ul><li>Licenciatura en Computación.</li><li>Maestría en Ciencias Computacionales.</li></ul></article>
-            <article class="card"><img src="assets/profes/edgar.png" alt="Edgar, profesor de EtaGebra"><h3>Dr. Edgar Puente</h3><p class="role">Profesor de Matemáticas, Física y Química</p><ul><li>Licenciatura en Ingeniería Ambiental.</li><li>Maestría en Ciencia de Materiales.</li><li>Doctorado en Ciencia de Materiales.</li></ul></article>
-            <article class="card"><img src="assets/profes/adrian.png" alt="Adrián, profesor de EtaGebra"><h3>Fís. Adrián Falcón</h3><p class="role">Profesor de Matemáticas</p><ul><li>Licenciatura en Física.</li></ul></article>
-            <article class="card"><img src="assets/profes/luis_fernando.png" alt="Luis, profesor de EtaGebra"><h3>Q. Luis Fernando Vázquez</h3><p class="role">Profesor de Química</p><ul><li>Licenciatura en Química.</li><li>Maestría en Ciencias (Química), en curso.</li></ul></article>
-            <article class="card"><img src="assets/profes/edith.png" alt="Edith, profesora de EtaGebra"><h3>Mat. Edith Martínez</h3><p class="role">Profesora de Matemáticas</p><ul><li>Licenciatura en Matemáticas.</li></ul></article>
-            <article class="card"><img src="assets/profes/gabriel.png" alt="Gabriel, profesor de EtaGebra"><h3>Fís. Gabriel Sánchez</h3><p class="role">Profesor de Matemáticas</p><ul><li>Licenciatura en Física Aplicada.</li></ul></article>
-            <article class="card"><img src="assets/profes/sergio.png" alt="Sergio, profesor de EtaGebra"><h3>Biol. Sergio Chávez</h3><p class="role">Profesor de Biología y Estadística</p><ul><li>Licenciatura en Biología.</li><li>Maestría en Ciencias Agropecuarias, en curso.</li></ul></article>
-            <article class="card"><img src="assets/profes/jorge.png" alt="Jorge, profesor de EtaGebra"><h3>Lic. Jorge Salinas</h3><p class="role">Profesor de Química</p><ul><li>Licenciatura en Biotecnología.</li></ul></article>
+          <div class="title"><h2><em>Una ruta clara</em> para aprender</h2></div>
+          <ol class="steps">
+            <li>Elige tu materia o examen<span>Escríbenos y revisamos tus datos y tus objetivos.</span></li>
+            <li>Aprende en vivo<span>En la primera clase conoces nuestro método y definimos cómo ayudarte.</span></li>
+            <li>Practica a tu ritmo<span>Con simuladores y entrenadores para tu examen.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="since" id="experiencia">
+        <div class="since-copy">
+          <h2 class="rule">Enseñamos ciencias <em>desde 2015</em></h2>
+          <p>Somos EtaGebra, un equipo dedicado a ofrecer clases de refuerzo en matemáticas, física, química, biología e inglés, con personal calificado que acompaña el avance de cada estudiante.</p>
+          <a href="https://www.instagram.com/reel/DfJIhwgkZHO/" target="_blank" rel="noopener">Ver el video de las clases de refuerzo</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1453733190371-0a9bedd82893?w=1200&amp;h=800&amp;fit=crop&amp;q=75&amp;auto=format" alt="Pizarrón lleno de ecuaciones escritas con gis" loading="lazy">
+      </section>
+
+      <section class="section" id="equipo">
+        <div class="wrap">
+          <div class="title"><h2>Conoce a nuestros <em>profesores</em></h2></div>
+          <div class="team">
+            <article class="card"><div class="face"><img src="assets/profes/elvis.png?v=20260902" alt="Elvis, profesor de EtaGebra" loading="lazy"></div><h3>Dr. Elvis García</h3><p class="role">Profesor de Matemáticas y Física</p><ul><li>Licenciatura en Física.</li><li>Maestría en Ciencia de Materiales.</li><li>Doctorado en Ciencias y Tecnologías Biomédicas.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/gerardo.png" alt="Gerardo, profesor de EtaGebra" loading="lazy"></div><h3>Fís. Gerardo Garzón</h3><p class="role">Profesor de Matemáticas y Física</p><ul><li>Licenciatura en Física.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/pedro.png" alt="Pedro, profesor de EtaGebra" loading="lazy"></div><h3>Mtro. Pedro Peralta</h3><p class="role">Profesor de Matemáticas y Física</p><ul><li>Licenciatura en Física.</li><li>Maestría en Electrónica.</li><li>Doctorado en Electrónica, en curso.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/nahomi.png" alt="Nahomi, profesora de EtaGebra" loading="lazy"></div><h3>Biol. Nahomi Honda</h3><p class="role">Profesora de Biología e Inglés</p><ul><li>Licenciatura en Biología.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/araceli.png" alt="Araceli, profesora de EtaGebra" loading="lazy"></div><h3>Mtra. Araceli Roque</h3><p class="role">Profesora de Estadística y Programación</p><ul><li>Licenciatura en Computación.</li><li>Maestría en Ciencias Computacionales.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/edgar.png" alt="Edgar, profesor de EtaGebra" loading="lazy"></div><h3>Dr. Edgar Puente</h3><p class="role">Profesor de Matemáticas, Física y Química</p><ul><li>Licenciatura en Ingeniería Ambiental.</li><li>Maestría en Ciencia de Materiales.</li><li>Doctorado en Ciencia de Materiales.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/adrian.png" alt="Adrián, profesor de EtaGebra" loading="lazy"></div><h3>Fís. Adrián Falcón</h3><p class="role">Profesor de Matemáticas</p><ul><li>Licenciatura en Física.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/luis_fernando.png" alt="Luis, profesor de EtaGebra" loading="lazy"></div><h3>Q. Luis Fernando Vázquez</h3><p class="role">Profesor de Química</p><ul><li>Licenciatura en Química.</li><li>Maestría en Ciencias (Química), en curso.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/edith.png" alt="Edith, profesora de EtaGebra" loading="lazy"></div><h3>Mat. Edith Martínez</h3><p class="role">Profesora de Matemáticas</p><ul><li>Licenciatura en Matemáticas.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/gabriel.png" alt="Gabriel, profesor de EtaGebra" loading="lazy"></div><h3>Fís. Gabriel Sánchez</h3><p class="role">Profesor de Matemáticas</p><ul><li>Licenciatura en Física Aplicada.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/sergio.png" alt="Sergio, profesor de EtaGebra" loading="lazy"></div><h3>Biol. Sergio Chávez</h3><p class="role">Profesor de Biología y Estadística</p><ul><li>Licenciatura en Biología.</li><li>Maestría en Ciencias Agropecuarias, en curso.</li></ul></article>
+            <article class="card"><div class="face"><img src="assets/profes/jorge.png" alt="Jorge, profesor de EtaGebra" loading="lazy"></div><h3>Lic. Jorge Salinas</h3><p class="role">Profesor de Química</p><ul><li>Licenciatura en Biotecnología.</li></ul></article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="contacto">
-        <div class="wrap split">
-          <div>
-            <h2>¿Tienes dudas?</h2>
-            <p class="note">Escríbenos por WhatsApp si tienes dudas sobre las clases de refuerzo, los simuladores o los entrenadores.</p>
-            <p class="social"><a href="https://www.facebook.com/etagebra.educacion" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/etagebra.educacion" target="_blank" rel="noopener">Instagram</a></p>
-          </div>
-          <div class="cta-side"><a class="btn btn-primary" href="https://wa.me/525638811474?text=Hola%2C%20quiero%20informacion%20sobre%20las%20clases%20de%20refuerzo%20de%20EtaGebra.">WhatsApp: 56 3881 1474</a></div>
+      <section class="cta-band" id="contacto">
+        <div class="wrap">
+          <div><h2>Da el siguiente paso con <em>acompañamiento real.</em></h2><p>¿Tienes dudas? Escríbenos por WhatsApp.</p></div>
+          <div class="actions"><a class="btn btn-light" href="https://wa.me/525638811474?text=Hola%2C%20quiero%20informacion%20sobre%20las%20clases%20de%20refuerzo%20de%20EtaGebra.">WhatsApp: 56 3881 1474</a><a class="btn btn-line" href="https://portal.etagebra.com/estudiantes">Crear acceso gratis</a></div>
         </div>
       </section>
     </main>
@@ -144,8 +139,8 @@
         <span>Entendemos las ciencias, impulsamos tu futuro.</span>
         <div class="social"><a href="https://www.facebook.com/etagebra.educacion" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/etagebra.educacion" target="_blank" rel="noopener">Instagram</a> <a href="https://portal.etagebra.com/profesores">Da clases con nosotros</a></div>
       </div>
+      <p class="wrap legal">TOEFL ITP, UNAM, BUAP y EXANI-II son marcas o nombres de sus titulares y se mencionan solo para identificar cada examen. EtaGebra no está afiliada a esas instituciones ni avalada por ellas. <a href="privacidad/">Aviso de privacidad</a></p>
     </footer>
-    <script async src="https://www.instagram.com/embed.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
