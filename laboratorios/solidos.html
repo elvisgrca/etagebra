@@ -158,6 +158,8 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
 .dato { display:grid; grid-template-columns:minmax(4.6em,auto) minmax(0,1fr); align-items:center; gap:10px; margin-top:8px; font-weight:800; font-size:1.15rem; }
 .campo { min-height:52px; display:flex; align-items:center; padding:6px 14px; border:2px solid #6b5bb5; border-radius:14px; background:#170a4a; color:#fff; font-size:1.3rem; font-weight:700; cursor:text; overflow-x:auto; }
 .campo.activo { border-color:#fff; } .campo:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+#ayuda { margin:8px 0 0; color:#ece8fb; font-size:.98rem; }
+.dato > span { line-height:1.25; }
 .limites { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .limites .dato { grid-template-columns:auto minmax(0,1fr); }
 .fila { display:inline-flex; align-items:center; white-space:nowrap; } .fila > span { display:inline-block; }
 .hueco { min-width:.9em; min-height:1.1em; border:2px dashed #a99edb; border-radius:4px; }
@@ -200,13 +202,14 @@ sup { font-size:.68em; vertical-align:super; } em { font-style:italic; }
     <p id="integral"></p>
   </div>
   <div class="mandos">
-    <label class="rotulo2" for="ejercicio" style="margin:0">Ejercicio del libro</label>
+    <label class="rotulo2" for="ejercicio" style="margin:0">Elige un ejercicio</label>
     <select id="ejercicio"></select>
 
     <p class="rotulo2">O escribe tu función: toca un recuadro</p>
     <div class="fichas" id="variable" role="group" aria-label="Forma de la función"><button type="button" data-v="x"><em>y</em> = función de <em>x</em></button><button type="button" data-v="y"><em>x</em> = función de <em>y</em></button></div>
     <div class="dato"><span class="cf" id="nf"></span><div class="campo" id="f" aria-label="Primera curva"></div></div>
     <div class="dato"><span class="cg" id="ng"></span><div class="campo" id="g" aria-label="Segunda curva"></div></div>
+    <p id="ayuda"></p>
     <div class="limites"><div class="dato"><span id="na"></span><div class="campo" id="a" aria-label="Desde"></div></div><div class="dato"><span>hasta</span><div class="campo" id="b" aria-label="Hasta"></div></div></div>
     <div class="teclado" id="teclado" hidden></div>
 
@@ -577,7 +580,7 @@ function crearTeclado(contenedor, campos, variable, alCambiar) {
 }
 </script>
 <script>
-// Lo escribe exportar_solidos.py con los datos del libro; no se edita a mano.
+// Lo escribe exportar_solidos.py; no se edita a mano.
 const EJERCICIOS = [
 {"t": "Discos", "n": "Ejemplo 4.1", "v": "x", "f": "x", "g": "0", "a": "0", "b": "3", "eje": "h", "k": "0", "V": 28.274334},
 {"t": "Discos", "n": "Ejemplo 4.2", "v": "x", "f": "x^{2}", "g": "0", "a": "0", "b": "1", "eje": "h", "k": "0", "V": 0.628319},
@@ -907,6 +910,7 @@ const ver = id => verEcuacion(teclado.valor[id]), suelta = fila => fila.some((c,
 const conPar = id => suelta(teclado.valor[id]) ? `(${ver(id)})` : ver(id);
 const kVer = () => 'XY'.includes(e.eje) ? '0' : ver('k');
 const nombreEje = (eje = e.eje) => eje === 'X' ? 'el eje X' : eje === 'Y' ? 'el eje Y' : `la recta <em>${eje === 'h' ? 'y' : 'x'}</em> = ${ver('k')}`;
+const delEje = () => ('de ' + nombreEje()).replace('de el ', 'del ');
 const INTE = (a, b) => `<span class="inte"><span>∫</span><span class="lims"><span>${b}</span><span>${a}</span></span></span>`;
 const color = (id, s) => `<span class="c${id}">${s}</span>`;
 function distancia(id, valor) {  // de la curva (o de la variable) al eje
@@ -935,7 +939,7 @@ function textos() {
   return [
     [`Se dibujan las dos curvas: ${color('f', `<em>${otra}</em> = ${ver('f')}`)} y ${color('g', `<em>${otra}</em> = ${ver('g')}`)}.`, ''],
     [`La región es lo que encierran entre <em>${e.v}</em> = ${ver('a')} y <em>${e.v}</em> = ${ver('b')}.`, ''],
-    [`La región va a girar alrededor de ${color('eje', nombreEje())}.`, ''],
+    [`La región va a girar alrededor ${color('eje', delEje())}.`, ''],
     [m.capas ? `Un rectángulo delgado, <b>paralelo</b> al eje. ${color('eje', 'radio')} = ${q.radio}. ${color('rect', 'altura')} = ${q.altura}.<br>${en}radio ${num(Math.abs(t - m.k))}, altura ${num(Math.abs(ft - gt))}.`
       : q.disco ? `Un rectángulo delgado, <b>perpendicular</b> al eje y pegado a él. Radio = ${q.R}.<br>${en}radio ${num(Rn)}.`
         : `Un rectángulo delgado, <b>perpendicular</b> al eje, pero sin tocarlo. <em>R</em> = ${q.R}. <em>r</em> = ${q.r}.<br>${en}<em>R</em> = ${num(Rn)} y <em>r</em> = ${num(rn)}.`, ''],
@@ -948,7 +952,9 @@ function textos() {
 function pintar() {
   try { m = armar(); falla = ''; } catch (err) { m = null; falla = err.message; }
   const otra = e.v === 'x' ? 'y' : 'x', recta = !'XY'.includes(e.eje);
-  $('nf').innerHTML = $('ng').innerHTML = `<em>${otra}</em> =`; $('na').innerHTML = `<em>${e.v}</em> de`;
+  $('nf').innerHTML = `Curva 1<br><em>${otra}</em> =`; $('ng').innerHTML = `Curva 2<br><em>${otra}</em> =`;
+  const eje = e.v === 'x' ? 'X' : 'Y', cero = teclado.valor.g.join() === '0';
+  $('ayuda').innerHTML = `La región queda entre las dos curvas. ${cero ? `Aquí la curva 2 es <em>${otra}</em> = 0, el eje ${eje}.` : `Si sólo tienes una función, deja la curva 2 en 0: es el eje ${eje}.`}`; $('na').innerHTML = `<em>${e.v}</em> de`;
   $('nk').innerHTML = `<em>${e.eje === 'v' ? 'x' : 'y'}</em> =`; $('recta').hidden = !recta;
   for (const b of $('variable').children) b.setAttribute('aria-pressed', b.dataset.v === e.v);
   for (const b of $('ejes').children) b.setAttribute('aria-pressed', b.dataset.e === e.eje);
@@ -964,7 +970,7 @@ function pintar() {
     const [a, b] = textos()[e.paso]; $('explica').innerHTML = a; $('integral').innerHTML = m.mal || m.cruce !== null ? '' : b;
     const filas = [['X', true, 0], ['Y', false, 0]]; if (recta && m.k) filas.push([e.eje, m.horizontal, m.k]);
     $('datos').innerHTML = filas.map(([eje, h, k]) => `<div><dt><button type="button" data-e="${eje}">${nombreEje(eje).replace(/^(el|la) (.)/, (_, a, c) => c.toUpperCase())}</button></dt><dd>${atraviesa(m, h, k) ? 'Atraviesa la región' : `${esCapas(e.v, h) ? 'Capas' : m.ts.every(t => Math.min(Math.abs(m.f(t) - k), Math.abs(m.g(t) - k)) < 1e-9) ? 'Discos' : 'Arandelas'}. <em>V</em> ${m.cruce !== null || exacto(volumen(m, h, k))[0] === '≈' ? '' : '= '}${exacto(volumen(m, h, k))}`}</dd></div>`).join('');
-    $('subSuma').innerHTML = `Girando alrededor de ${nombreEje()}.`;
+    $('subSuma').innerHTML = `Girando alrededor ${delEje()}.`;
     $('sumas').innerHTML = m.mal ? '' : [4, 10, 100, 1000].map(n => `<div><dt>${n} piezas</dt><dd>${num(suma(m, m.horizontal, m.k, n), 4)}</dd></div>`).join('') + `<div><dt>La integral</dt><dd>${num(m.V, 4)}</dd></div>`;
   } else { $('explica').innerHTML = $('integral').innerHTML = $('datos').innerHTML = $('sumas').innerHTML = $('subSuma').innerHTML = ''; }
   $('aviso').hidden = !aviso; $('aviso').innerHTML = aviso;
@@ -1006,8 +1012,20 @@ function cargar(d) {
 }
 const elegirEje = eje => { e.eje = eje; cambio(); };
 
+// La ecuación en un renglón de texto: una lista desplegable no acepta fracciones ni raíces dibujadas.
+const POTENCIAS = { 2: '²', 3: '³', 4: '⁴' };
+function enTexto(fila) {
+  const junto = q => { const s = enTexto(q); return /^(\d+|.[²³⁴]?)$/.test(s) ? s : `(${s})`; };
+  return fila.map((c, i) => !c.h ? (/[+-]/.test(c) && i ? ` ${SIGNOS[c] || c} ` : SIGNOS[c] || c)
+    : c.k === 'f' ? `${junto(c.h[0])}/${junto(c.h[1])}` : c.k === '^' ? POTENCIAS[enTexto(c.h[0])] || (c.h[0].length > 1 ? `^(${enTexto(c.h[0])})` : '^' + junto(c.h[0]))
+      : c.k === 'r' ? '√' + junto(c.h[0]) + (i + 1 < fila.length && !/^[+*-]$/.test(fila[i + 1]) ? '·' : '') : c.k === 'abs' ? `|${enTexto(c.h[0])}|` : `${c.k === 'p' ? '' : c.k}(${enTexto(c.h[0])})`).join('');
+}
+function describir(d) {
+  const otra = d.v === 'x' ? 'y' : 'x', s = id => enTexto(leerEcuacion(d[id]));
+  return `${d.n.replace('4.', '')}: ${otra} = ${s('f')}, ${otra} = ${s('g')}, ${d.v} de ${s('a')} a ${s('b')}; gira en ${d.k === '0' ? (d.eje === 'h' ? 'el eje X' : 'el eje Y') : `${d.eje === 'h' ? 'y' : 'x'} = ${s('k')}`}`;
+}
 $('ejercicio').innerHTML = '<option value="">Mi función</option>' + ['Discos', 'Arandelas', 'Capas'].map(t => ['Ejemplo', 'Ejercicio'].map(c => `<optgroup label="${t}: ${c === 'Ejemplo' ? 'ejemplos' : 'ejercicios'}">` +
-  EJERCICIOS.map((d, i) => d.t === t && d.n.startsWith(c) ? `<option value="${i}">${d.n}</option>` : '').join('') + '</optgroup>').join('')).join('');
+  EJERCICIOS.map((d, i) => d.t === t && d.n.startsWith(c) ? `<option value="${i}">${describir(d)}</option>` : '').join('') + '</optgroup>').join('')).join('');
 $('ejercicio').addEventListener('change', ev => { if (ev.target.value !== '') { cargar(EJERCICIOS[ev.target.value]); irA(0); } });
 $('variable').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b || b.dataset.v === e.v) return;
@@ -1040,6 +1058,7 @@ if (location.hash === '#prueba') {
   for (const [t, x, y] of [['2x^{2}-3x+1', 2, 3], ['-x^{2}', 3, -9], ['\\f{1}{2}x', 4, 2], ['3\\sen{x}', Math.PI / 2, 3], ['x^{\\f{1}{3}}', -8, -2], ['2*-x', 3, -6], ['\\p{x+1}\\p{x-1}', 3, 8], ['e^{2x}', 1, Math.E ** 2]])
     ok(Math.abs(compilarEcuacion(leerEcuacion(t), 'x')(x) - y) < 1e-12, t);
   for (const t of ['', 'x+', '2+*3', '\\r{}', '1.2.3', 'y']) { let mal = false; try { compilarEcuacion(leerEcuacion(t), 'x'); } catch { mal = true; } ok(mal, 'debe avisar: ' + t); }
+  ok(!/undefined|NaN|\\|[{}]/.test($('ejercicio').textContent), 'lista de ejercicios');
   for (const d of EJERCICIOS) {
     cargar(d); pintar();
     ok(m && !m.mal && m.cruce === null, `${d.n}: ${falla || $('aviso').textContent}`);
