@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorios de matemáticas | EtaGebra</title>
-<meta name="description" content="Escribe tu función y mira paso a paso un límite, un máximo o un mínimo, un sólido de revolución, la longitud de una curva, la fuerza del agua o un centro de masa.">
+<meta name="description" content="Gráficas que se mueven para entender funciones, cónicas, límites, derivadas, máximos y mínimos, integrales y sus aplicaciones, paso a paso.">
 <meta property="og:title" content="Laboratorios de matemáticas">
-<meta property="og:description" content="Escribe tu función y mira paso a paso un límite, un máximo o un mínimo, un sólido de revolución, la longitud de una curva, la fuerza del agua o un centro de masa.">
+<meta property="og:description" content="Gráficas que se mueven para entender funciones, cónicas, límites, derivadas, máximos y mínimos, integrales y sus aplicaciones, paso a paso.">
 <meta property="og:url" content="https://etagebra.com/laboratorios/">
 <link rel="icon" type="image/png" href="https://etagebra.com/assets/icon.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,8 +151,48 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
 <main>
 <section class="escena portada"><div class="ancho">
   <h1>Laboratorios</h1>
-  <p class="bajada">Escribe tu función, avanza paso a paso y mira de dónde sale el resultado.</p>
+  <p class="bajada">Mueve la gráfica, o escribe tu función, y mira de dónde sale el resultado.</p>
   <div class="tarjetas">
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/parabola.html" data-dibujo="parabola">
+      <svg viewBox="80 80 480 360" aria-hidden="true"></svg>
+      <h2>Mueve la parábola</h2>
+      <p>Qué hacen a, b y c. Vértice, raíces, foco y directriz.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/funciones.html" data-dibujo="funciones">
+      <svg viewBox="80 140 480 360" aria-hidden="true"></svg>
+      <h2>Transforma una función</h2>
+      <p>Súbela, estírala o voltéala. También suma, resta, multiplica o divide dos.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/conicas.html" data-dibujo="conicas">
+      <svg viewBox="80 140 480 360" aria-hidden="true"></svg>
+      <h2>Las cónicas y sus partes</h2>
+      <p>La elipse con un hilo y dos clavos, la hipérbola y sus asíntotas, y cómo se pasa de una a otra.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/circulo.html" data-dibujo="circulo">
+      <svg viewBox="80 140 480 360" aria-hidden="true"></svg>
+      <h2>El círculo que dibuja el seno</h2>
+      <p>Gira un punto y mira salir el seno, el coseno y la tangente, con sus valores exactos.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/limites.html">
+      <svg viewBox="80 30 480 360" aria-hidden="true"><path d="M80 350H560M130 30V390" stroke="#8c80c4" stroke-width="2.5"/><path d="M330 350V180H130" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 8"/><path d="M160 330Q250 205 330 180" fill="none" stroke="#7fd8ff" stroke-width="7"/><path d="M330 180Q430 150 520 70" fill="none" stroke="#ffd166" stroke-width="7"/><circle cx="330" cy="180" r="13" fill="#170a4a" stroke="#7be0ad" stroke-width="6"/></svg>
+      <h2>Límites</h2>
+      <p>Acércate por la izquierda y por la derecha, y mira a qué valor llega la función aunque ahí haya un hueco.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/derivada.html" data-dibujo="derivada">
+      <svg viewBox="80 140 480 360" aria-hidden="true"></svg>
+      <h2>De la secante a la tangente</h2>
+      <p>Junta dos puntos de una curva y mira aparecer la derivada, con su gráfica.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/optimizacion.html">
+      <svg viewBox="80 30 480 360" aria-hidden="true"><path d="M80 350H560M130 30V390" stroke="#8c80c4" stroke-width="2.5"/><path d="M320 110V350" stroke="#ffd166" stroke-width="3" stroke-dasharray="7 8"/><path d="M130.0 350.0L135.0 337.5L140.0 325.4L145.0 313.6L150.0 302.1L155.0 291.0L160.0 280.2L165.0 269.7L170.0 259.6L175.0 249.8L180.0 240.3L185.0 231.2L190.0 222.4L195.0 213.9L200.0 205.7L205.0 197.9L210.0 190.4L215.0 183.3L220.0 176.5L225.0 170.0L230.0 163.9L235.0 158.0L240.0 152.5L245.0 147.4L250.0 142.6L255.0 138.1L260.0 133.9L265.0 130.1L270.0 126.6L275.0 123.5L280.0 120.6L285.0 118.1L290.0 116.0L295.0 114.2L300.0 112.7L305.0 111.5L310.0 110.7L315.0 110.2L320.0 110.0L325.0 110.2L330.0 110.7L335.0 111.5L340.0 112.7L345.0 114.2L350.0 116.0L355.0 118.1L360.0 120.6L365.0 123.5L370.0 126.6L375.0 130.1L380.0 133.9L385.0 138.1L390.0 142.6L395.0 147.4L400.0 152.5L405.0 158.0L410.0 163.9L415.0 170.0L420.0 176.5L425.0 183.3L430.0 190.4L435.0 197.9L440.0 205.7L445.0 213.9L450.0 222.4L455.0 231.2L460.0 240.3L465.0 249.8L470.0 259.6L475.0 269.7L480.0 280.2L485.0 291.0L490.0 302.1L495.0 313.6L500.0 325.4L505.0 337.5L510.0 350.0" fill="none" stroke="#ff7a85" stroke-width="7"/><path d="M225 110H415" stroke="#7be0ad" stroke-width="6"/><circle cx="320" cy="110" r="12" fill="#fff"/></svg>
+      <h2>Máximos y mínimos</h2>
+      <p>Mueve la medida de un terreno o de una caja y encuentra el área o el volumen más grande.</p>
+    </a>
+    <a class="tarjeta" href="https://etagebra.com/laboratorios/integral.html" data-dibujo="integral">
+      <svg viewBox="80 40 480 360" aria-hidden="true"></svg>
+      <h2>El área bajo la curva</h2>
+      <p>Llénala con rectángulos cada vez más delgados y mira aparecer la integral.</p>
+    </a>
     <a class="tarjeta" href="https://etagebra.com/laboratorios/solidos.html">
       <svg viewBox="80 70 480 360" aria-hidden="true"><path d="M80 250H560M130 70V430" stroke="#8c80c4" stroke-width="2.5"/><path d="M130.0 250.0L139.5 230.4L149.0 222.3L158.5 216.0L168.0 210.8L177.5 206.2L187.0 202.0L196.5 198.1L206.0 194.5L215.5 191.2L225.0 188.0L234.5 185.0L244.0 182.1L253.5 179.3L263.0 176.6L272.5 174.1L282.0 171.6L291.5 169.2L301.0 166.8L310.5 164.5L320.0 162.3L329.5 160.2L339.0 158.0L348.5 156.0L358.0 154.0L367.5 152.0L377.0 150.0L386.5 148.1L396.0 146.3L405.5 144.4L415.0 142.6L424.5 140.8L434.0 139.1L443.5 137.4L453.0 135.7L462.5 134.0L472.0 132.4L481.5 130.7L491.0 129.1L500.5 127.6L510.0 126.0A34 124 0 0 1 510 374L510.0 374.0L500.5 372.4L491.0 370.9L481.5 369.3L472.0 367.6L462.5 366.0L453.0 364.3L443.5 362.6L434.0 360.9L424.5 359.2L415.0 357.4L405.5 355.6L396.0 353.7L386.5 351.9L377.0 350.0L367.5 348.0L358.0 346.0L348.5 344.0L339.0 342.0L329.5 339.8L320.0 337.7L310.5 335.5L301.0 333.2L291.5 330.8L282.0 328.4L272.5 325.9L263.0 323.4L253.5 320.7L244.0 317.9L234.5 315.0L225.0 312.0L215.5 308.8L206.0 305.5L196.5 301.9L187.0 298.0L177.5 293.8L168.0 289.2L158.5 284.0L149.0 277.7L139.5 269.6L130.0 250.0Z" fill="#7fd8ff" fill-opacity=".45"/><ellipse cx="510" cy="250" rx="34" ry="124" fill="#7fd8ff" fill-opacity=".5" stroke="#7fd8ff" stroke-width="5"/><ellipse cx="320" cy="250" rx="24" ry="88" fill="none" stroke="#7be0ad" stroke-width="5"/><path d="M130.0 250.0L139.5 230.4L149.0 222.3L158.5 216.0L168.0 210.8L177.5 206.2L187.0 202.0L196.5 198.1L206.0 194.5L215.5 191.2L225.0 188.0L234.5 185.0L244.0 182.1L253.5 179.3L263.0 176.6L272.5 174.1L282.0 171.6L291.5 169.2L301.0 166.8L310.5 164.5L320.0 162.3L329.5 160.2L339.0 158.0L348.5 156.0L358.0 154.0L367.5 152.0L377.0 150.0L386.5 148.1L396.0 146.3L405.5 144.4L415.0 142.6L424.5 140.8L434.0 139.1L443.5 137.4L453.0 135.7L462.5 134.0L472.0 132.4L481.5 130.7L491.0 129.1L500.5 127.6L510.0 126.0" fill="none" stroke="#ff5a67" stroke-width="7"/><path d="M130.0 250.0L139.5 269.6L149.0 277.7L158.5 284.0L168.0 289.2L177.5 293.8L187.0 298.0L196.5 301.9L206.0 305.5L215.5 308.8L225.0 312.0L234.5 315.0L244.0 317.9L253.5 320.7L263.0 323.4L272.5 325.9L282.0 328.4L291.5 330.8L301.0 333.2L310.5 335.5L320.0 337.7L329.5 339.8L339.0 342.0L348.5 344.0L358.0 346.0L367.5 348.0L377.0 350.0L386.5 351.9L396.0 353.7L405.5 355.6L415.0 357.4L424.5 359.2L434.0 360.9L443.5 362.6L453.0 364.3L462.5 366.0L472.0 367.6L481.5 369.3L491.0 370.9L500.5 372.4L510.0 374.0" fill="none" stroke="#7fd8ff" stroke-width="4"/></svg>
       <h2>Sólidos de revolución</h2>
@@ -167,16 +207,6 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
       <svg viewBox="80 30 480 360" aria-hidden="true"><path d="M80 110H560V390H80Z" fill="#4faaf7" opacity=".2"/><path d="M80 110H560" stroke="#7fd8ff" stroke-width="5"/><path d="M150 110H390L377 150H163Z" fill="#ff7a85" opacity="0.25" stroke="#fff" stroke-width="2"/><path d="M163 150H377L364 190H176Z" fill="#ff7a85" opacity="0.38" stroke="#fff" stroke-width="2"/><path d="M176 190H364L351 230H189Z" fill="#ff7a85" opacity="0.51" stroke="#fff" stroke-width="2"/><path d="M189 230H351L338 270H202Z" fill="#ff7a85" opacity="0.64" stroke="#fff" stroke-width="2"/><path d="M202 270H338L325 310H215Z" fill="#ff7a85" opacity="0.77" stroke="#fff" stroke-width="2"/><path d="M215 310H325L312 350H228Z" fill="#ff7a85" opacity="0.90" stroke="#fff" stroke-width="2"/><path d="M487 130H505M495 123L505 130L495 137" fill="none" stroke="#ff7a85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M469 170H505M495 163L505 170L495 177" fill="none" stroke="#ff7a85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M451 210H505M495 203L505 210L495 217" fill="none" stroke="#ff7a85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M433 250H505M495 243L505 250L495 257" fill="none" stroke="#ff7a85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M415 290H505M495 283L505 290L495 297" fill="none" stroke="#ff7a85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M397 330H505M495 323L505 330L495 337" fill="none" stroke="#ff7a85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M514 110V350" stroke="#fff" stroke-width="7"/></svg>
       <h2>Presión y fuerza</h2>
       <p>Sumerge una placa, córtala en franjas y suma la fuerza con que la empuja el agua.</p>
-    </a>
-    <a class="tarjeta" href="https://etagebra.com/laboratorios/limites.html">
-      <svg viewBox="80 30 480 360" aria-hidden="true"><path d="M80 350H560M130 30V390" stroke="#8c80c4" stroke-width="2.5"/><path d="M330 350V180H130" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 8"/><path d="M160 330Q250 205 330 180" fill="none" stroke="#7fd8ff" stroke-width="7"/><path d="M330 180Q430 150 520 70" fill="none" stroke="#ffd166" stroke-width="7"/><circle cx="330" cy="180" r="13" fill="#170a4a" stroke="#7be0ad" stroke-width="6"/></svg>
-      <h2>Límites</h2>
-      <p>Acércate por la izquierda y por la derecha, y mira a qué valor llega la función aunque ahí haya un hueco.</p>
-    </a>
-    <a class="tarjeta" href="https://etagebra.com/laboratorios/optimizacion.html">
-      <svg viewBox="80 30 480 360" aria-hidden="true"><path d="M80 350H560M130 30V390" stroke="#8c80c4" stroke-width="2.5"/><path d="M320 110V350" stroke="#ffd166" stroke-width="3" stroke-dasharray="7 8"/><path d="M130.0 350.0L135.0 337.5L140.0 325.4L145.0 313.6L150.0 302.1L155.0 291.0L160.0 280.2L165.0 269.7L170.0 259.6L175.0 249.8L180.0 240.3L185.0 231.2L190.0 222.4L195.0 213.9L200.0 205.7L205.0 197.9L210.0 190.4L215.0 183.3L220.0 176.5L225.0 170.0L230.0 163.9L235.0 158.0L240.0 152.5L245.0 147.4L250.0 142.6L255.0 138.1L260.0 133.9L265.0 130.1L270.0 126.6L275.0 123.5L280.0 120.6L285.0 118.1L290.0 116.0L295.0 114.2L300.0 112.7L305.0 111.5L310.0 110.7L315.0 110.2L320.0 110.0L325.0 110.2L330.0 110.7L335.0 111.5L340.0 112.7L345.0 114.2L350.0 116.0L355.0 118.1L360.0 120.6L365.0 123.5L370.0 126.6L375.0 130.1L380.0 133.9L385.0 138.1L390.0 142.6L395.0 147.4L400.0 152.5L405.0 158.0L410.0 163.9L415.0 170.0L420.0 176.5L425.0 183.3L430.0 190.4L435.0 197.9L440.0 205.7L445.0 213.9L450.0 222.4L455.0 231.2L460.0 240.3L465.0 249.8L470.0 259.6L475.0 269.7L480.0 280.2L485.0 291.0L490.0 302.1L495.0 313.6L500.0 325.4L505.0 337.5L510.0 350.0" fill="none" stroke="#ff7a85" stroke-width="7"/><path d="M225 110H415" stroke="#7be0ad" stroke-width="6"/><circle cx="320" cy="110" r="12" fill="#fff"/></svg>
-      <h2>Máximos y mínimos</h2>
-      <p>Mueve la medida de un terreno o de una caja y encuentra el área o el volumen más grande.</p>
     </a>
     <a class="tarjeta" href="https://etagebra.com/laboratorios/centro.html">
       <svg viewBox="80 30 480 360" aria-hidden="true"><path d="M80 350H560M150 30V390" stroke="#8c80c4" stroke-width="2.5"/><rect x="150" y="52.1" width="60" height="297.9" fill="#7be0ad" fill-opacity=".35" stroke="#fff" stroke-width="2"/><circle cx="180" cy="201.0" r="6" fill="#ff7a85"/><rect x="210" y="68.8" width="60" height="281.2" fill="#7be0ad" fill-opacity=".35" stroke="#fff" stroke-width="2"/><circle cx="240" cy="209.4" r="6" fill="#ff7a85"/><rect x="270" y="102.1" width="60" height="247.9" fill="#7be0ad" fill-opacity=".35" stroke="#fff" stroke-width="2"/><circle cx="300" cy="226.0" r="6" fill="#ff7a85"/><rect x="330" y="152.1" width="60" height="197.9" fill="#7be0ad" fill-opacity=".35" stroke="#fff" stroke-width="2"/><circle cx="360" cy="251.0" r="6" fill="#ff7a85"/><rect x="390" y="218.8" width="60" height="131.2" fill="#7be0ad" fill-opacity=".35" stroke="#fff" stroke-width="2"/><circle cx="420" cy="284.4" r="6" fill="#ff7a85"/><rect x="450" y="302.1" width="60" height="47.9" fill="#7be0ad" fill-opacity=".35" stroke="#fff" stroke-width="2"/><circle cx="480" cy="326.0" r="6" fill="#ff7a85"/><path d="M150 50.0 L159 50.2 L168 50.8 L177 51.7 L186 53.0 L195 54.7 L204 56.8 L213 59.2 L222 62.0 L231 65.2 L240 68.8 L249 72.7 L258 77.0 L267 81.7 L276 86.8 L285 92.2 L294 98.0 L303 104.2 L312 110.8 L321 117.7 L330 125.0 L339 132.7 L348 140.8 L357 149.2 L366 158.0 L375 167.2 L384 176.8 L393 186.7 L402 197.0 L411 207.7 L420 218.8 L429 230.2 L438 242.0 L447 254.2 L456 266.8 L465 279.7 L474 293.0 L483 306.7 L492 320.8 L501 335.2 L510 350.0" fill="none" stroke="#7fd8ff" stroke-width="7"/><circle cx="285" cy="230" r="15" fill="#ff7a85" stroke="#fff" stroke-width="5"/></svg>
@@ -193,5 +223,229 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
   <a href="https://etagebra.com/#clases">Clases de refuerzo</a>
 </div></footer>
 
+<script>
+// Piezas que comparten los laboratorios: cuentas de la cuadrícula, puntos que se arrastran, controles y retos.
+const $ = id => document.getElementById(id);
+const LIM = 8, U = 40;                       // se ve de -8 a 8; 40 unidades de SVG por cuadro
+const X = x => (x + LIM) * U, Y = y => (LIM - y) * U;
+const limpio = n => Math.round(n * 1e9) / 1e9 + 0;  // quita el error de punto flotante y el -0
+const num = (n, d = 2) => String(+n.toFixed(d) + 0).replace('-', '−');
+const igual = n => Math.abs(n - n.toFixed(2)) < 1e-9 ? '=' : '≈';
+const par = ([x, y]) => `(${num(x)}, ${num(y)})`;
+const medio = n => Math.max(-7, Math.min(7, Math.round(n * 2) / 2));  // al arrastrar, de medio en medio
+const visible = ([x, y]) => Math.abs(x) <= LIM && Math.abs(y) <= LIM;
+const sinHtml = s => s.replace(/<[^>]+>/g, '');
+
+// Curva de f hasta x = hasta. Se corta donde f no existe y donde salta de un extremo al otro (asíntotas).
+function trazo(f, hasta = LIM) {
+  let d = '', previo = NaN;
+  for (let i = -LIM * 20; i / 20 <= hasta; i++) {
+    const y = f(i / 20);
+    if (!Number.isFinite(y)) { previo = NaN; continue; }
+    const salto = Math.abs(y) > LIM && Math.abs(previo) > LIM && y * previo < 0;
+    d += (Number.isNaN(previo) || salto ? 'M' : 'L') + X(i / 20) + ' ' + Y(Math.max(-1000, Math.min(1000, y))).toFixed(1);
+    previo = y;
+  }
+  return d;
+}
+
+function pintarCuadricula() {
+  let g = '';
+  for (let i = -LIM; i <= LIM; i++) {
+    g += `<path d="M${X(i)} 0V640M0 ${Y(i)}H640" stroke="${i ? '#2c1b70' : '#8c80c4'}" stroke-width="${i ? 1.5 : 2.5}"/>`;
+    if (i && i % 2 === 0 && Math.abs(i) < LIM) g += `<text x="${X(i)}" y="${Y(0) + 26}" text-anchor="middle">${num(i)}</text><text x="${X(0) - 10}" y="${Y(i) + 7}" text-anchor="end">${num(i)}</text>`;
+  }
+  $('cuadricula').innerHTML = g;
+}
+
+// lista: [id, nombre, color, seArrastra]. Se crean una vez y luego solo se mueven: si se redibujaran, el dedo
+// soltaría la que arrastra.
+function crearMarcas(lista) {
+  $('marcas').innerHTML = lista.map(([id, nombre, color, asa]) =>
+    `<g id="m${id}" ${asa ? 'class="asa"' : ''}>${asa ? '<circle r="46" fill="transparent"/><circle class="halo" r="21"/>' : ''}` +
+    `<circle r="10" fill="${color}"/><text class="nombre" text-anchor="middle" style="fill:${color}">${nombre}</text></g>`).join('');
+}
+
+function marcar(id, p, dx, dy, nombre) {
+  const g = $('m' + id), ver = !!p && visible(p);
+  g.style.display = ver ? '' : 'none';
+  if (!ver) return;
+  g.setAttribute('transform', `translate(${X(p[0])} ${Y(p[1])})`);
+  const t = g.lastElementChild;
+  if (nombre) t.textContent = nombre;
+  const tx = X(p[0]) + dx, borde = 6 + t.textContent.length * 8;  // que la letra no se corte en la orilla
+  t.setAttribute('x', tx > 640 - borde || tx < borde ? (Math.abs(dx) > 20 ? -dx : Math.max(borde, Math.min(640 - borde, tx)) - X(p[0])) : dx);
+  t.setAttribute('y', Y(p[1]) + dy < 24 ? 36 : Y(p[1]) + dy > 630 ? -20 : dy);
+}
+
+function arrastrable(id, mover) {  // mover(x, y) en coordenadas de la gráfica
+  const g = $('m' + id);
+  g.addEventListener('pointerdown', ev => { ev.preventDefault(); g.setPointerCapture(ev.pointerId); });
+  g.addEventListener('pointermove', ev => {
+    if (!g.hasPointerCapture(ev.pointerId)) return;
+    const q = $('grafica').getBoundingClientRect();
+    mover((ev.clientX - q.left) / q.width * 2 * LIM - LIM, LIM - (ev.clientY - q.top) / q.height * 2 * LIM);
+  });
+}
+
+const BOTON_ANIMAR = '<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path class="play" d="M4 2l12 7-12 7z"/><path class="pausa" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';
+
+// letras: { a: [mín, máx, paso, vaivén al animar] }. e es el estado y cambiar(nuevo, letra) lo actualiza y pinta.
+function crearControles(letras, e, cambiar, pintar) {
+  let cuadro = 0, antes = null;
+  $('controles').innerHTML = Object.entries(letras).map(([l, [min, max, paso]]) =>
+    `<div class="control" style="--k:var(--${l})"><label for="${l}">${l}</label>` +
+    `<input id="${l}" type="range" min="${min}" max="${max}" step="${paso}"><output id="o${l}" for="${l}"></output>` +
+    `<button type="button" class="animar" id="an${l}" aria-pressed="false" aria-label="Animar ${l}">${BOTON_ANIMAR}</button></div>`).join('');
+
+  function parar() {
+    if (!cuadro) return;
+    cancelAnimationFrame(cuadro); cuadro = 0; Object.assign(e, antes);
+    for (const l in letras) $('an' + l).setAttribute('aria-pressed', false);
+  }
+  function animar(l) {
+    const seguia = $('an' + l).getAttribute('aria-pressed') === 'true';
+    cambiar({}, l);
+    if (seguia) return;
+    antes = { ...e };
+    $('an' + l).setAttribute('aria-pressed', true);
+    const [min, max, grueso, amplitud] = letras[l], fino = grueso / 5;
+    let t0;
+    const paso = t => {  // un vaivén de 5 segundos que termina donde empezó
+      t0 ??= t;
+      const s = (t - t0) / 5000;
+      if (s >= 1) { parar(); return pintar(); }
+      const v = limpio(antes[l] + Math.round(amplitud * Math.sin(2 * Math.PI * s) / fino) * fino);
+      e[l] = Math.max(Math.min(min, antes[l]), Math.min(Math.max(max, antes[l]), v));  // sin salirse del control
+      cuadro = requestAnimationFrame(paso);
+      pintar();
+    };
+    cuadro = requestAnimationFrame(paso);
+  }
+  for (const l in letras) {
+    $(l).addEventListener('input', ev => cambiar({ [l]: +ev.target.value }, l));
+    $('an' + l).addEventListener('click', () => animar(l));
+  }
+  return {
+    parar, animando: () => cuadro !== 0,
+    mostrar() { for (const l in letras) { $(l).value = e[l]; $(l).setAttribute('aria-valuetext', num(e[l], 4)); $('o' + l).value = num(e[l], 4); } },
+  };
+}
+
+// retos: [texto, explicación al lograrlo, ...]; boton(i) agrega algo a la derecha
+function pintarRetos(retos, hechos, boton = () => '') {
+  $('avance').textContent = hechos.size === retos.length ? 'Completaste los cinco.' : `Llevas ${hechos.size} de ${retos.length}. Se marcan solos cuando lo logras.`;
+  $('retos').innerHTML = retos.map(([texto, porque], i) => `<li class="${hechos.has(i) ? 'hecho' : ''}"><span class="marca"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg></span>` +
+    `<div>${texto}${hechos.has(i) ? `<span class="oculto"> Logrado.</span><small>${porque}</small>` : ''}</div>${boton(i)}</li>`).join('');
+}
+
+const pintarDatos = filas => { $('datos').innerHTML = filas.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join(''); };
+
+// Botón que avanza de 0 a 1 en ms milisegundos: avanzar(s) en cada cuadro y alParar(terminó) al final o al tocarlo.
+function crearRecorrido(id, ms, avanzar, alParar) {
+  let cuadro = 0;
+  const detener = () => { cancelAnimationFrame(cuadro); cuadro = 0; $(id).setAttribute('aria-pressed', false); };
+  $(id).innerHTML = BOTON_ANIMAR;
+  $(id).addEventListener('click', () => {
+    if (cuadro) { detener(); return alParar(false); }
+    $(id).setAttribute('aria-pressed', true);
+    let inicio;
+    const paso = ahora => {
+      inicio ??= ahora;
+      const s = (ahora - inicio) / ms;
+      if (s >= 1) { detener(); return alParar(true); }
+      cuadro = requestAnimationFrame(paso);
+      avanzar(s);
+    };
+    cuadro = requestAnimationFrame(paso);
+  });
+  return { detener, activo: () => cuadro !== 0 };
+}
+
+// Nombre escrito junto a una línea; con texto vacío se quita.
+function letrero(id, texto, x = 0, y = 0, ancla = 'start') {
+  $(id).textContent = texto; $(id).setAttribute('x', x); $(id).setAttribute('y', y); $(id).setAttribute('text-anchor', ancla);
+}
+
+// Letreros de dos valores en la misma vertical (el hueco y el lleno), separados para que no se encimen.
+function rotular(x, aLaIzquierda, yHueco, yLleno, idHueco, idLleno, dos) {
+  const falta = dos ? Math.max(0, 28 - Math.abs(yHueco - yLleno)) / 2 : 0, signo = yHueco <= yLleno ? -1 : 1;
+  const ys = [yHueco + signo * falta, yLleno - signo * falta], vistos = dos ? ys : [ys[1]];
+  const mover = Math.max(0, 395 - Math.min(...vistos)) - Math.max(0, Math.max(...vistos) - 623);  // los dos juntos, para que no se corten
+  for (const [id, y] of [[idHueco, ys[0] + mover], [idLleno, ys[1] + mover]]) {
+    $(id).setAttribute('x', x + (aLaIzquierda ? -18 : 18)); $(id).setAttribute('y', y + 7);
+    $(id).setAttribute('text-anchor', aLaIzquierda ? 'end' : 'start');
+  }
+}
+</script>
+<script>
+{
+// Cada dibujo recibe s de 0 a 1 (un ciclo) y termina igual que como empezó.
+const onda = s => Math.sin(2 * Math.PI * s);
+const curva = (d, mas = '') => `<path d="${d}" fill="none" stroke="#ff5a67" stroke-opacity=".22" stroke-width="20"/><path d="${d}" fill="none" stroke="#ff5a67" stroke-width="7" ${mas}/>`;
+const punto = (x, y, color) => `<circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="${color}"/>`;
+const DIBUJOS = {
+  parabola(s) {
+    const h = 2 * onda(s), a = 0.5 + 0.2 * onda(2 * s), r = Math.sqrt(2 / a);
+    return `<path d="${trazo(x => x * x)}" fill="none" stroke="#8c80c4" stroke-width="3" stroke-dasharray="8 9"/>` +
+      curva(trazo(x => a * (x - h) ** 2 - 2)) + punto(h - r, 0, '#c9baff') + punto(h + r, 0, '#c9baff') + punto(h, -2, '#fff');
+  },
+  funciones(s) {
+    const x0 = -4 + 7 * (1 - Math.cos(2 * Math.PI * (s + 0.32))) / 2, f = x => x / 2, g = x => 1.3 * Math.sin(1.5 * x), y = f(x0) + g(x0);
+    return `<path d="${trazo(f)}" fill="none" stroke="#ffd166" stroke-width="4"/><path d="${trazo(g)}" fill="none" stroke="#7fd8ff" stroke-width="4"/>` +
+      curva(trazo(x => f(x) + g(x))) + `<path d="M${X(x0)} ${Y(0)}V${Y(f(x0))}" stroke="#ffd166" stroke-width="10"/><path d="M${X(x0)} ${Y(f(x0))}V${Y(y)}" stroke="#7fd8ff" stroke-width="10"/>` + punto(x0, y, '#fff');
+  },
+  conicas(s) {
+    const g = 2 * Math.PI * s + 0.95, P = [5 * Math.cos(g), 3 * Math.sin(g)];
+    return `<ellipse cx="320" cy="320" rx="200" ry="120" fill="none" stroke="#ff5a67" stroke-opacity=".22" stroke-width="20"/><ellipse cx="320" cy="320" rx="200" ry="120" fill="none" stroke="#ff5a67" stroke-width="7"/>` +
+      `<path d="M${X(-4)} 320L${X(P[0])} ${Y(P[1])}L${X(4)} 320" fill="none" stroke="#fff" stroke-width="4"/>` + punto(-4, 0, '#c9baff') + punto(4, 0, '#c9baff') + punto(...P, '#fff');
+  },
+  circulo(s) {
+    const t0 = 2 * Math.PI * s + 0.7, cx = 200, r = 90, x = cx + r * Math.cos(t0), y = 320 - r * Math.sin(t0);
+    let d = '';
+    for (let i = 0; i <= 60; i++) d += (i ? 'L' : 'M') + (330 + i * 4) + ' ' + (320 - r * Math.sin(t0 - i / 10)).toFixed(1);
+    return `<circle cx="${cx}" cy="320" r="${r}" fill="none" stroke="#a99edb" stroke-width="4"/>` + curva(d) +
+      `<path d="M${cx} 320L${x} ${y}" stroke="#fff" stroke-width="5"/><path d="M${x} 320V${y}" stroke="#7fd8ff" stroke-width="9"/><path d="M${x} ${y}H330" stroke="#7fd8ff" stroke-width="3" stroke-dasharray="7 7"/>` +
+      `<circle cx="${x}" cy="${y}" r="11" fill="#fff"/><circle cx="330" cy="${y}" r="11" fill="#7fd8ff"/>`;
+  },
+  derivada(s) {
+    const x = 3.6 * Math.sin(2 * Math.PI * s - 0.9), f = x => 1.4 * (x ** 3 / 12 - x), m = 1.4 * (x * x / 4 - 1), l = 2.2 / Math.hypot(1, m);
+    return curva(trazo(f)) + `<path d="M${X(x - l)} ${Y(f(x) - m * l)}L${X(x + l)} ${Y(f(x) + m * l)}" stroke="#ffd166" stroke-width="6"/>` + punto(x, f(x), '#fff');
+  },
+  integral(s) {
+    const n = Math.round(6 + 26 * (1 - Math.cos(2 * Math.PI * s)) / 2), w = 8 / n, f = x => 3 + 1.6 * Math.sin(0.9 * x);
+    let d = '';
+    for (let i = 0; i < n; i++) { const x = -4 + i * w; d += `M${X(x)} ${Y(0)}V${Y(f(x + w / 2))}H${X(x + w)}V${Y(0)}Z`; }
+    return `<path d="${d}" fill="#7fd8ff" fill-opacity=".5" stroke="#7fd8ff" stroke-width="2"/>` + curva(trazo(f));
+  },
+};
+let fondo = '';
+for (let i = -LIM; i <= LIM; i++) fondo += `<path d="M${X(i)} 0V640M0 ${Y(i)}H640" stroke="${i ? '#2c1b70' : '#8c80c4'}" stroke-width="${i ? 1.5 : 2.5}"/>`;
+
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.tarjeta[data-dibujo]').forEach(t => {
+  const svg = t.querySelector('svg'), dibujar = DIBUJOS[t.dataset.dibujo];
+  svg.innerHTML = fondo + '<g></g>';
+  const g = svg.lastElementChild;
+  let activo = false;
+  g.innerHTML = dibujar(0);
+  function mover() {  // un ciclo de 6 segundos: al abrir y al pasar por la tarjeta
+    if (activo || quieto.matches) return;
+    activo = true;
+    let inicio;
+    const paso = ahora => {
+      inicio ??= ahora;
+      const s = (ahora - inicio) / 6000;
+      g.innerHTML = dibujar(s < 1 ? s : 0);
+      if (s < 1) requestAnimationFrame(paso); else activo = false;
+    };
+    requestAnimationFrame(paso);
+  }
+  t.addEventListener('pointerenter', mover);
+  t.addEventListener('focus', mover);
+  mover();
+});
+}
+</script>
 </body>
 </html>
