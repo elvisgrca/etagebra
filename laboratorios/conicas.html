@@ -265,6 +265,34 @@ function marcar(id, p, dx, dy, nombre) {
   t.setAttribute('y', Y(p[1]) + dy < 24 ? 36 : Y(p[1]) + dy > 630 ? -20 : dy);
 }
 
+// Se llama al final de pintar: si la letra de una marca quedó encima de otro nombre o de otro punto, prueba los lugares de alrededor.
+function despejar(ids) {
+  const visto = [...$('grafica').querySelectorAll('.nombre')].filter(t => t.textContent && t.getClientRects().length).map(t => ({ t, caja: t.getBBox(), aqui: t.getCTM().inverse() }));
+  const puntos = [...$('marcas').children].filter(g => g.style.display !== 'none').map(g => [g, ...g.getAttribute('transform').match(/-?[\d.]+/g).map(Number)]);
+  for (const id of ids) {
+    const g = $('m' + id), t = g.lastElementChild, yo = visto.find(v => v.t === t), punto = puntos.find(p => p[0] === g);
+    if (!yo || !punto) continue;
+    const [, px, py] = punto, ancho = yo.caja.width / 2 + 2, alto = 12, x0 = +t.getAttribute('x'), y0 = +t.getAttribute('y'), aPantalla = g.getCTM();
+    const choques = ([x, y]) => {
+      const cy = y - 10, centro = new DOMPoint(x, cy).matrixTransform(aPantalla);  // la letra se escribe hacia arriba desde y
+      if (px + x < ancho || px + x > 640 - ancho || py + cy < alto || py + cy > 640 - alto) return 9;
+      return visto.filter(v => {
+        if (v === yo) return false;
+        const p = centro.matrixTransform(v.aqui), c = v.caja;
+        return p.x > c.x - ancho && p.x < c.x + c.width + ancho && p.y > c.y + 6 - alto && p.y < c.y + c.height - 6 + alto;
+      }).length + puntos.filter(([otro, a, b]) => otro !== g && Math.abs(a - px - x) < ancho + 8 && Math.abs(b - py - cy) < alto + 8).length;
+    };
+    let mejor = [x0, y0], menos = choques(mejor);
+    for (const lugar of [[x0, y0 > 10 ? -20 : 38], [-x0, y0], [0, -22], [0, 40], [30, 10], [-30, 10], [28, -14], [-28, -14], [28, 34], [-28, 34], [0, -48], [0, 66], [54, 10], [-54, 10]]) {
+      if (!menos) break;
+      const n = choques(lugar);
+      if (n < menos) { mejor = lugar; menos = n; }
+    }
+    t.setAttribute('x', mejor[0]); t.setAttribute('y', mejor[1]);
+    yo.caja = t.getBBox();
+  }
+}
+
 function arrastrable(id, mover) {  // mover(x, y) en coordenadas de la gráfica
   const g = $('m' + id);
   g.addEventListener('pointerdown', ev => { ev.preventDefault(); g.setPointerCapture(ev.pointerId); });
@@ -528,6 +556,7 @@ function pintarCentrada(P) {
   marcar('B', B, ...(vertical ? [30, 8] : [0, -24]));
   marcar('C', [h, k], ...(vertical ? !elipse && fuera ? [-28, 8] : [28, 32] : [-26, -16]));
   marcar('P', P, P && P[0] < h ? -28 : 28, P && P[1] < k ? 28 : -12);
+  despejar(['F1', 'F2', 'A', 'W', 'B', 'C', 'P']);
 
   if (P) {
     const d1 = dist(P, F1), d2 = dist(P, F2);
@@ -563,6 +592,7 @@ function pintarExc(P) {
   poner('directriz', e ? `M${X(d)} 0V640` : '');
   marcar('F1', [FOCO, 0], 0, 36, 'F');
   marcar('P', P, P && P[0] < FOCO ? -28 : 28, P && P[1] < 0 ? 28 : -12);
+  despejar(['P']);
   poner('hilo', P ? linea([FOCO, 0], P) + (e ? `H${X(d)}` : '') : '');
   const pf = P && dist(P, [FOCO, 0]), pd = P && Math.abs(P[0] - d);
   $('medida').textContent = !P ? 'En este ángulo P se va al infinito.' : e === 0 ? `De P al foco siempre hay ${num(pf)}.`
