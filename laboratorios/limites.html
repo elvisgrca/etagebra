@@ -138,7 +138,7 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
 #grafica .rotulo { font-size:21px; }
 .inte { display:inline-flex; align-items:center; gap:.12em; vertical-align:middle; margin-right:.2em; }
 .inte > :first-child { font-size:1.7em; font-weight:400; line-height:1; }
-.lims { display:inline-flex; flex-direction:column; justify-content:space-between; height:2.6em; font-size:.62em; line-height:1.1; }
+.lims { display:inline-flex; flex-direction:column; justify-content:space-between; min-height:2.6em; font-size:.62em; line-height:1.1; }
 .renglon { display:flex; align-items:center; min-height:1.75em; }  /* la gráfica no brinca si cambia la fórmula */
 </style>
 <style>
@@ -160,7 +160,7 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
 #ayuda { margin:8px 0 0; color:#ece8fb; font-size:.98rem; }
 .dato > span { line-height:1.25; }
 .limites { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .limites .dato { grid-template-columns:auto minmax(0,1fr); }
-.fila { display:inline-flex; align-items:center; white-space:nowrap; } .fila > span { display:inline-block; }
+.fila { display:inline-flex; align-items:center; white-space:nowrap; } .fila > span { display:inline-block; } .campo .fila, .campo .fila > * { flex-shrink:0; }
 .hueco { min-width:.9em; min-height:1.1em; border:2px dashed #a99edb; border-radius:4px; }
 .op { margin:0 .22em; }
 .cursor { display:inline-block; width:2px; height:1.15em; margin:0 1px; background:#fff; vertical-align:middle; animation:parpadeo 1s steps(2) infinite; }
@@ -171,7 +171,7 @@ a.claro { display:inline-grid; align-items:center; font-weight:700; text-decorat
 sup { font-size:.68em; vertical-align:super; } em { font-style:italic; }
 .teclado { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-top:12px; }
 .teclado button { min-height:46px; padding:0 2px; border:0; border-radius:10px; background:#35237d; color:#fff; font-size:1.05rem; } .teclado button:hover { background:#4b3a94; }
-.teclado [data-t=vaciar] { font-size:.85rem; } .teclado [data-t=arctan], .teclado [data-t=arcsen] { grid-column:span 3; } .teclado [data-t=sec] { grid-column:span 2; }
+.teclado [data-t=vaciar] { font-size:.85rem; } .teclado [data-t=arctan], .teclado [data-t=arcsen], .teclado [data-t=sec] { grid-column:span 2; }
 .teclado .frac { font-size:.7em; } .teclado .listo { grid-column:1/-1; background:#fff; color:var(--navy); }
 #ejercicio { width:100%; min-height:48px; padding:0 12px; border:2px solid #fff; border-radius:14px; background:#170a4a; color:#fff; font:inherit; font-weight:700; }
 .rotulo2 { margin:16px 0 0; font-weight:700; color:#d9d2f5; }
@@ -405,8 +405,8 @@ function rotular(x, aLaIzquierda, yHueco, yLleno, idHueco, idLleno, dos) {
 // Teclado de ecuaciones: la función se arma con botones y huecos y se ve escrita como en el libro.
 // Una fila es una lista de signos ('x', '3', '+') y piezas { k, h } con una fila en cada hueco.
 // Por escrito: \f{1}{2} fracción, \r{x} raíz, x^{2} potencia, \p{x+1} paréntesis, \abs{x}, \sen{x}, \ln{x}...
-const HUECOS = { f: 2, r: 1, p: 1, abs: 1, '^': 1, sen: 1, cos: 1, tan: 1, sec: 1, ln: 1, arctan: 1, arcsen: 1 };
-const FUNCIONES = { sen: Math.sin, cos: Math.cos, tan: Math.tan, sec: t => 1 / Math.cos(t), ln: Math.log, arctan: Math.atan, arcsen: Math.asin, r: Math.sqrt, abs: Math.abs, p: t => t };
+const HUECOS = { f: 2, r: 1, p: 1, abs: 1, '^': 1, sen: 1, cos: 1, tan: 1, sec: 1, cot: 1, csc: 1, ln: 1, arctan: 1, arcsen: 1 };
+const FUNCIONES = { sen: Math.sin, cos: Math.cos, tan: Math.tan, sec: t => 1 / Math.cos(t), cot: t => 1 / Math.tan(t), csc: t => 1 / Math.sin(t), ln: Math.log, arctan: Math.atan, arcsen: Math.asin, r: Math.sqrt, abs: Math.abs, p: t => t };
 
 function leerEcuacion(t) {
   let i = 0;
@@ -501,7 +501,7 @@ const TECLAS = v => [[`<em>${v}</em>`, v], ['7', '7'], ['8', '8'], ['9', '9'], [
   ['π', 'π', 'pi'], ['4', '4'], ['5', '5'], ['6', '6'], ['·', '*', 'por'], ['√□', 'raiz', 'raíz'], ['(□)', '(', 'paréntesis'], ['◀', 'ArrowLeft', 'izquierda'],
   ['<em>e</em>', 'e'], ['1', '1'], ['2', '2'], ['3', '3'], ['−', '-', 'menos'], ['sen', 'sen', 'seno'], ['cos', 'cos', 'coseno'], ['▶', 'ArrowRight', 'derecha'],
   ['|□|', 'abs', 'valor absoluto'], ['0', '0'], ['.', '.', 'punto'], ['+', '+', 'más'], ['<em>e</em><sup>□</sup>', 'exp', 'exponencial'], ['tan', 'tan', 'tangente'], ['ln', 'ln', 'logaritmo natural'], ['Vaciar', 'vaciar'],
-  ['arctan', 'arctan', 'arco tangente'], ['arcsen', 'arcsen', 'arco seno'], ['sec', 'sec', 'secante']];
+  ['arctan', 'arctan', 'arco tangente'], ['arcsen', 'arcsen', 'arco seno'], ['sec', 'sec', 'secante'], ['cot', 'cot', 'cotangente'], ['csc', 'csc', 'cosecante']];
 
 // campos: { id: escritura inicial }; cada id es un <div> vacío. alCambiar(id) avisa en cada tecla.
 function crearTeclado(contenedor, campos, variable, alCambiar) {
@@ -510,6 +510,8 @@ function crearTeclado(contenedor, campos, variable, alCambiar) {
   const pintar = id => {
     filasDe[id] = [];
     $(id).innerHTML = verEcuacion(valor[id], filasDe[id], id === activo ? cursor : null);
+    const c = $(id).querySelector('.cursor'), r = $(id).getBoundingClientRect(), x = c && c.getBoundingClientRect().left;  // el cursor siempre a la vista
+    if (c) $(id).scrollLeft += Math.max(0, x - r.right + 24) + Math.min(0, x - r.left - 24);
     $(id).classList.toggle('activo', id === activo);
   };
   const lugares = fila => {  // todos los sitios donde cabe el cursor, en orden de lectura
@@ -546,7 +548,7 @@ function crearTeclado(contenedor, campos, variable, alCambiar) {
     else if (/^[a-z\d.+*π-]$/i.test(t)) {
       meter(t.toLowerCase());
       const antes = fila.slice(0, cursor.i).map(c => c.h ? ' ' : c).join('');
-      for (const [n, k] of [['arctan', 'arctan'], ['arcsen', 'arcsen'], ['raiz', 'r'], ['sqrt', 'r'], ['sen', 'sen'], ['sin', 'sen'], ['cos', 'cos'], ['tan', 'tan'], ['sec', 'sec'], ['ln', 'ln'], ['pi', '']])
+      for (const [n, k] of [['arctan', 'arctan'], ['arcsen', 'arcsen'], ['raiz', 'r'], ['sqrt', 'r'], ['sen', 'sen'], ['sin', 'sen'], ['cos', 'cos'], ['tan', 'tan'], ['sec', 'sec'], ['cot', 'cot'], ['csc', 'csc'], ['ln', 'ln'], ['pi', '']])
         if (antes.endsWith(n)) { fila.splice(cursor.i - n.length, n.length); cursor.i -= n.length; k ? pieza(k) : meter('π'); break; }
     } else return;
     pintar(activo);

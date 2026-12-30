@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrales trigonométricas | EtaGebra</title>
+<meta name="description" content="Mira cómo una potencia de senos, cosenos, tangentes o secantes se escribe de otra manera, se parte en pedazos y así se integra.">
+<meta property="og:title" content="Integrales trigonométricas">
+<meta property="og:description" content="Mira cómo una potencia de senos, cosenos, tangentes o secantes se escribe de otra manera, se parte en pedazos y así se integra.">
+<meta property="og:url" content="https://etagebra.com/laboratorios/trigonometricas.html">
+<link rel="icon" type="image/png" href="https://etagebra.com/assets/icon.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme:light; --ink:#1c1b2e; --muted:#55546a; --line:#e6e3f0; --wine:#960000; --navy:#20105f;
+        --a:#ffd166; --b:#7fd8ff; --c:#7be0ad; --curva:#ff5a67; --raiz:#c9baff; }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;
+       font-variant-ligatures:none; /* si no, la letra convierte 2x en 2× */ }
+h1, h2 { margin:0; font-weight:800; line-height:1.08; letter-spacing:-.02em; }
+:focus-visible { outline:3px solid #fff; outline-offset:3px; box-shadow:0 0 0 6px var(--navy); }
+.ancho { max-width:1240px; margin:auto; padding-inline:max(5vw,16px); }
+
+.sitio { display:flex; align-items:center; justify-content:space-between; gap:20px; height:72px; }
+.sitio img { display:block; height:46px; width:auto; }
+.sitio nav { display:flex; gap:clamp(14px,3vw,32px); }
+.sitio nav a { display:grid; align-items:center; min-height:44px; color:var(--navy); font-weight:600; text-decoration:none; }
+.sitio nav a:hover { text-decoration:underline; text-underline-offset:5px; }
+
+.escena { background:var(--navy); color:#fff; padding-block:clamp(20px,3vw,40px); }
+.escena .ancho { display:grid; gap:14px clamp(28px,4vw,56px); }
+h1 { font-size:clamp(1.9rem,4.4vw,3rem); }
+.formula { margin:10px 0 0; font-size:clamp(1.45rem,3.2vw,2rem); font-weight:700; line-height:1.25; }
+.formula b { font-weight:800; } .fa { color:var(--a); } .fb { color:var(--b); } .fc { color:var(--c); }
+#canonica { margin:2px 0 0; min-height:1.55em; color:#d9d2f5; }
+
+.grafica { position:relative; }
+#grafica { display:block; width:100%; border-radius:24px; background:#170a4a; user-select:none; -webkit-user-select:none; }
+#grafica text { font-size:21px; font-weight:600; fill:#a99edb; }
+#grafica .nombre { font-size:27px; font-weight:800; paint-order:stroke; stroke:#170a4a; stroke-width:7px; }
+.asa { cursor:grab; touch-action:none; } .asa:active { cursor:grabbing; }
+.asa .halo { fill:#fff; fill-opacity:.16; } .asa:hover .halo { fill-opacity:.32; }
+
+.control { display:grid; grid-template-columns:1.1em minmax(0,1fr) 3.4em 44px; align-items:center; gap:12px; min-height:52px; font-weight:800; font-size:1.25rem; color:var(--k); }
+.control output { text-align:right; font-variant-numeric:tabular-nums; color:#fff; font-size:1.05rem; }
+input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; background:none; cursor:pointer; }
+input[type=range]::-webkit-slider-runnable-track { height:8px; border-radius:4px; background:#4b3a94; }
+input[type=range]::-moz-range-track { height:8px; border-radius:4px; background:#4b3a94; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; margin-top:-10px; border:0; border-radius:50%; background:var(--k); }
+input[type=range]::-moz-range-thumb { width:28px; height:28px; border:0; border-radius:50%; background:var(--k); }
+button { font:inherit; font-weight:700; cursor:pointer; }
+.animar { width:44px; height:44px; padding:0; border:0; border-radius:50%; background:#35237d; color:var(--k); }
+.animar:hover { background:#4b3a94; }
+.animar svg { display:block; margin:auto; }
+.animar .pausa, .animar[aria-pressed=true] .play { display:none; } .animar[aria-pressed=true] .pausa { display:block; }
+#explica { margin:12px 0 18px; min-height:4.7em; max-width:52ch; color:#ece8fb; }
+.botones { display:flex; flex-wrap:wrap; gap:12px; }
+.botones button { min-height:48px; padding:8px 18px; border:2px solid #fff; border-radius:999px; background:none; color:#fff; }
+.botones button:hover, .botones button[aria-pressed=true] { background:#fff; color:var(--navy); }
+#panelFoco { margin-top:14px; } #panelFoco p { margin:0; color:#ece8fb; }
+
+.abajo { display:grid; gap:44px clamp(28px,5vw,72px); padding-block:clamp(36px,5vw,64px); }
+h2 { color:var(--navy); font-size:clamp(1.5rem,3vw,2rem); }
+.abajo h2 + p { margin:8px 0 14px; color:var(--muted); }
+#retos { list-style:none; margin:0; padding:0; }
+#retos li { display:grid; grid-template-columns:32px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--line); font-weight:600; }
+#retos .marca { width:32px; height:32px; border:2px solid #b9b2d6; border-radius:50%; display:grid; place-items:center; }
+#retos .marca svg { visibility:hidden; }
+#retos .hecho .marca { background:var(--wine); border-color:var(--wine); } #retos .hecho .marca svg { visibility:visible; }
+#retos small { display:block; margin-top:4px; font-size:.95rem; font-weight:400; color:var(--muted); }
+dl { margin:0; }
+dl div { display:grid; grid-template-columns:minmax(0,10.5em) minmax(0,1fr); gap:14px; padding:12px 0; border-top:1px solid var(--line); }
+dt { color:var(--muted); } dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.oculto { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+@media (min-width:860px) {
+  .escena .ancho { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); grid-template-rows:auto 1fr; }
+  .grafica { grid-row:1/3; } .titulo { grid-column:2; grid-row:1; } .mandos { grid-column:2; }
+  .abajo { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+}
+
+/* Laboratorio de funciones */
+:root { --h:#7be0ad; }
+.fh { color:var(--c); } .fk { color:var(--raiz); }
+.modos, .fichas { display:flex; flex-wrap:wrap; gap:8px; }
+.modos { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid #4b3a94; }
+.fichas { margin:14px 0 6px; }
+.modos button, .fichas button { min-height:44px; padding:6px 16px; border:0; border-radius:999px; background:#35237d; color:#fff; }
+.modos button:hover, .fichas button:hover { background:#4b3a94; }
+.modos button[aria-pressed=true], .fichas button[aria-pressed=true] { background:#fff; color:var(--navy); }
+.eleccion { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.eleccion label { font-weight:800; color:var(--k); }
+.eleccion select { display:block; width:100%; min-height:48px; margin-top:4px; padding:0 12px; border:2px solid var(--k); border-radius:14px; background:#170a4a; color:#fff; font:inherit; font-weight:700; }
+sup { line-height:0; }
+.formula { overflow-wrap:break-word; }
+#retos.conBoton li { grid-template-columns:32px minmax(0,1fr) auto; align-items:center; }
+.claro { min-height:44px; padding:6px 18px; border:2px solid var(--navy); border-radius:999px; background:#fff; color:var(--navy); }
+.claro:hover, .claro[aria-pressed=true] { background:var(--navy); color:#fff; }
+[hidden] { display:none !important; }
+#titulo { font-size:clamp(1.75rem,3.1vw,2.4rem); }
+
+/* Laboratorio de cónicas */
+:root { --e:#fff; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.15; }
+.frac > :first-child { padding:0 .25em 2px; border-bottom:2px solid #fff; }
+.medida { min-height:1.6em; margin:4px 0 0; font-variant-numeric:tabular-nums; font-weight:600; }
+.ecuacionAlta { min-height:2.4em; display:flex; align-items:center; flex-wrap:wrap; gap:0 .3em; }
+@media (max-width:859px) { .medida { min-height:3.1em; } }
+
+/* Portada, enlaces entre laboratorios y pie */
+.sitio nav a[aria-current] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+@media (max-width:480px) { .soloAncho { display:none !important; } }
+.portada { padding-block:clamp(32px,5vw,64px); }
+.portada .ancho { display:block; }
+.bajada { margin:12px 0 clamp(24px,4vw,40px); max-width:46ch; font-size:1.15rem; color:#ece8fb; }
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(28px,3vw,36px); }
+.tarjeta { color:#fff; text-decoration:none; border-radius:24px; }
+.tarjeta svg { display:block; width:100%; border-radius:24px; background:#170a4a; }
+.tarjeta h2 { margin-top:18px; color:#fff; font-size:1.45rem; }
+.tarjeta:hover h2 { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+.tarjeta p { margin:8px 0 0; color:#ece8fb; }
+.escena :focus-visible { box-shadow:none; }
+.otros { padding-bottom:clamp(36px,5vw,64px); }
+.otros h2 { font-size:1.3rem; }
+.otros div { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
+a.claro { display:inline-grid; align-items:center; font-weight:700; text-decoration:none; }
+.pie { background:#f6f4fc; border-top:1px solid var(--line); }
+.pie .ancho { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 28px; padding-block:32px; }
+.pie strong { color:var(--navy); font-size:1.3rem; font-weight:800; }
+.pie a { margin-left:auto; padding-block:10px; color:var(--navy); font-weight:600; }
+@media (max-width:600px) { .pie a { margin-left:0; } }
+
+/* Laboratorio del círculo */
+#grafica .valor { font-size:34px; }
+
+/* Laboratorios de la derivada y la integral */
+#grafica .rotulo { font-size:21px; }
+.inte { display:inline-flex; align-items:center; gap:.12em; vertical-align:middle; margin-right:.2em; }
+.inte > :first-child { font-size:1.7em; font-weight:400; line-height:1; }
+.lims { display:inline-flex; flex-direction:column; justify-content:space-between; min-height:2.6em; font-size:.62em; line-height:1.1; }
+.renglon { display:flex; align-items:center; min-height:1.75em; }  /* la gráfica no brinca si cambia la fórmula */
+</style>
+<style>
+/* Laboratorios que se construyen paso a paso con función propia: solidos.html y longitud.html */
+#lienzo { display:block; width:100%; aspect-ratio:1/.8; border-radius:24px; background:#170a4a; touch-action:pan-y; cursor:grab; }
+#lienzo:active { cursor:grabbing; }
+.vista { white-space:nowrap; display:flex; gap:8px; justify-content:flex-end; margin-top:-58px; padding:0 14px 14px; position:relative; }
+.vista button, .pasos button { min-height:44px; padding:6px 14px; border:0; border-radius:999px; background:#35237d; color:#fff; }
+.vista button:hover, .pasos button:hover { background:#4b3a94; }
+.pasos { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.pasos button[aria-current] { background:#fff; color:var(--navy); }
+.pasos .mover { background:var(--wine); } .pasos .mover:hover { background:#b51818; } .pasos button:disabled { opacity:.4; cursor:default; }
+#explica { min-height:0; margin:14px 0 0; max-width:62ch; font-size:1.1rem; }
+#integral { margin:10px 0 0; font-size:1.35rem; font-weight:700; min-height:2.6em; }
+.resultado { display:block; margin-top:14px; }
+.dato { display:grid; grid-template-columns:minmax(4.6em,auto) minmax(0,1fr); align-items:center; gap:10px; margin-top:8px; font-weight:800; font-size:1.15rem; }
+.campo { min-height:52px; display:flex; align-items:center; padding:6px 14px; border:2px solid #6b5bb5; border-radius:14px; background:#170a4a; color:#fff; font-size:1.3rem; font-weight:700; cursor:text; overflow-x:auto; }
+.campo.activo { border-color:#fff; } .campo:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+#ayuda { margin:8px 0 0; color:#ece8fb; font-size:.98rem; }
+.dato > span { line-height:1.25; }
+.limites { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .limites .dato { grid-template-columns:auto minmax(0,1fr); }
+.fila { display:inline-flex; align-items:center; white-space:nowrap; } .fila > span { display:inline-block; } .campo .fila, .campo .fila > * { flex-shrink:0; }
+.hueco { min-width:.9em; min-height:1.1em; border:2px dashed #a99edb; border-radius:4px; }
+.op { margin:0 .22em; }
+.cursor { display:inline-block; width:2px; height:1.15em; margin:0 1px; background:#fff; vertical-align:middle; animation:parpadeo 1s steps(2) infinite; }
+@keyframes parpadeo { 50% { opacity:0; } }
+.raiz { position:relative; display:inline-block; padding-left:.68em; } .raiz > svg { position:absolute; left:0; top:0; width:.68em; height:100%; }
+.raiz path { fill:none; stroke:currentColor; stroke-width:2; vector-effect:non-scaling-stroke; } .raiz > span { display:inline-block; border-top:2px solid; padding:2px 2px 0; }
+.frac > * { align-self:stretch; text-align:center; } .frac > :first-child { border-bottom-color:currentColor; }
+sup { font-size:.68em; vertical-align:super; } em { font-style:italic; }
+.teclado { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-top:12px; }
+.teclado button { min-height:46px; padding:0 2px; border:0; border-radius:10px; background:#35237d; color:#fff; font-size:1.05rem; } .teclado button:hover { background:#4b3a94; }
+.teclado [data-t=vaciar] { font-size:.85rem; } .teclado [data-t=arctan], .teclado [data-t=arcsen], .teclado [data-t=sec] { grid-column:span 2; }
+.teclado .frac { font-size:.7em; } .teclado .listo { grid-column:1/-1; background:#fff; color:var(--navy); }
+#ejercicio { width:100%; min-height:48px; padding:0 12px; border:2px solid #fff; border-radius:14px; background:#170a4a; color:#fff; font:inherit; font-weight:700; }
+.rotulo2 { margin:16px 0 0; font-weight:700; color:#d9d2f5; }
+.aviso { margin:12px 0 0; padding:12px 16px; border-radius:14px; background:#fff; color:var(--wine); font-weight:700; }
+.aviso button { display:block; margin-top:8px; min-height:44px; padding:6px 16px; border:0; border-radius:999px; background:var(--wine); color:#fff; }
+.control { grid-template-columns:6.2em minmax(0,1fr) 3.4em; font-size:1rem; }
+#datos dt button { font:inherit; font-weight:700; border:0; background:none; padding:0; min-height:44px; color:var(--navy); text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+#datos div { align-items:center; }
+@media (max-width:480px) { .vista { gap:6px; } .vista button { padding:6px 9px; font-size:.88rem; } .teclado { gap:4px; } .teclado button { font-size:.9rem; } .teclado [data-t=vaciar] { font-size:.68rem; } }
+@media (min-width:860px) { .escena .ancho { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); } .grafica { position:sticky; top:12px; align-self:start; } }
+.vista [data-z=mas], .vista [data-z=menos] { min-width:44px; padding:0; font-size:1.4rem; }
+</style>
+<style>
+:root { --f:#7fd8ff; --g:#ffd166; --ac:#7be0ad; }
+.cf { color:var(--f); } .cg { color:var(--g); } .cac { color:var(--ac); }
+#lienzo { cursor:default; aspect-ratio:1/.8; }
+.vista { margin-top:10px; padding:0; }
+.control { grid-template-columns:4.6em minmax(0,1fr) 5em; } .control output { white-space:nowrap; }
+#sumas dd { text-align:right; } #sumas dt { min-width:0; overflow-x:auto; }
+#integral { line-height:1.5; } #integral .resultado { margin-top:20px; }
+@media (max-width:480px) { #datos > div { display:block; } #datos dd { margin-top:4px; } }
+.dato { grid-template-columns:5.6em minmax(0,1fr); }
+</style>
+</head>
+<body>
+<header class="ancho sitio">
+  <a href="https://etagebra.com/" aria-label="EtaGebra, inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcwIDYyNyAyMzkzIDEzMDMiPjx0aXRsZT5FdGFHZWJyYTwvdGl0bGU+PHBhdGggZmlsbD0iIzk0MDIwMyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDU5MiA3NDkuMTI4IEMgNTY4LjE0MiA3NTAuODgxLCA1NDguMDE4IDc1My4wNDEsIDUzNi45NDkgNzU1LjAzOCBDIDUzMC42NTIgNzU2LjE3NCwgNTIwLjU1MCA3NTcuOTU5LCA1MTQuNTAwIDc1OS4wMDQgQyA1MDguNDUwIDc2MC4wNTAsIDUwMC44MDAgNzYxLjYzNiwgNDk3LjUwMCA3NjIuNTI5IEMgNDk0LjIwMCA3NjMuNDIxLCA0ODcuMjI1IDc2NS4yMjQsIDQ4MiA3NjYuNTM0IEMgNDc2Ljc3NSA3NjcuODQ1LCA0NjkuODAwIDc2OS44NzEsIDQ2Ni41MDAgNzcxLjAzNyBDIDQ2My4yMDAgNzcyLjIwMiwgNDU3LjYwNCA3NzQuMDE1LCA0NTQuMDY1IDc3NS4wNjYgQyA0NDUuNjg5IDc3Ny41NTIsIDQzOC43NDIgNzgwLjExOCwgNDM3LjU1MCA3ODEuMTY1IEMgNDM3LjAyOCA3ODEuNjI0LCA0MzUuOTY5IDc4MiwgNDM1LjE5OCA3ODIgQyA0MzEuMDgwIDc4MiwgMzc5LjYzOSA4MDcuMjAxLCAzNzMgODEyLjQ3MSBDIDM3Mi4xNzUgODEzLjEyNiwgMzY5LjI1MCA4MTQuOTM2LCAzNjYuNTAwIDgxNi40OTQgQyAzNjMuNzUwIDgxOC4wNTIsIDM2MS4yNzUgODE5LjYzNiwgMzYxIDgyMC4wMTQgQyAzNjAuNzI1IDgyMC4zOTIsIDM1OS42MDAgODIxLjE3NywgMzU4LjUwMCA4MjEuNzU4IEMgMzU2LjI0NyA4MjIuOTUwLCAzNDUuMjU3IDgzMC45MDUsIDMzNy4wNjMgODM3LjI3NCBDIDMyMy4yNDEgODQ4LjAxOCwgMzAzLjQzNiA4NjYuODkzLCAyOTUuMzMxIDg3Ny4wNDcgQyAyOTMuNzc0IDg3OC45OTcsIDI5MS45MjEgODgxLjI0NywgMjkxLjIxMiA4ODIuMDQ3IEMgMjcxLjUxOCA5MDQuMjc3LCAyNTMuOTI1IDk0Ni43NjMsIDI0OS40MjUgOTgyLjk2MiBDIDI0NC41ODQgMTAyMS45MDIsIDI1MS45MTQgMTA3MC4zMDYsIDI2Ny4xNDggMTEwMCBDIDI2OS4yNjQgMTEwNC4xMjUsIDI3MC45OTcgMTEwNy45MDgsIDI3MC45OTggMTEwOC40MDYgQyAyNzAuOTk5IDExMDguOTA0LCAyNzIuMTI1IDExMTAuNzg2LCAyNzMuNTAwIDExMTIuNTg5IEMgMjc0Ljg3NSAxMTE0LjM5MiwgMjc2IDExMTYuMTE1LCAyNzYgMTExNi40MTkgQyAyNzYgMTExNi45ODQsIDI3OS42MDkgMTEyMi41NDIsIDI4Ni4xOTcgMTEzMi4xMjMgQyAyOTEuNjgzIDExNDAuMTAxLCAzMDMuMzc4IDExNTIuNzQ5LCAzMTMgMTE2MS4xMTIgQyAzMjEuNjk0IDExNjguNjY5LCAzMjQuMTM2IDExNzAuNjA1LCAzMzIgMTE3Ni4xNzkgQyAzMzQuNDc1IDExNzcuOTMzLCAzMzYuNzI1IDExNzkuNjQzLCAzMzcgMTE3OS45NzkgQyAzMzcuNDkxIDExODAuNTgwLCAzNDguMTM2IDExODcuMTk4LCAzNjMuMDgxIDExOTYuMTk0IEMgMzY3LjI1MCAxMTk4LjcwNCwgMzcxLjU3OCAxMjAxLjA0OSwgMzcyLjY5OSAxMjAxLjQwNCBDIDM3My44MTkgMTIwMS43NjAsIDM3NS41NDAgMTIwMi45NDAsIDM3Ni41MjMgMTIwNC4wMjYgQyAzNzcuNTA2IDEyMDUuMTExLCAzNzguODU4IDEyMDYsIDM3OS41MjcgMTIwNiBDIDM4MC4xOTcgMTIwNiwgMzg1LjY3MiAxMjA4LjQ0NiwgMzkxLjY5NCAxMjExLjQzNiBDIDM5Ny43MTcgMTIxNC40MjYsIDQwMy44MzEgMTIxNy4xNzAsIDQwNS4yODEgMTIxNy41MzQgQyA0MDYuNzMxIDEyMTcuODk4LCA0MDguNDE4IDEyMTguNzk4LCA0MDkuMDI4IDEyMTkuNTM0IEMgNDA5LjYzOSAxMjIwLjI3MCwgNDExLjQ1MiAxMjIxLjE2MCwgNDEzLjA1OCAxMjIxLjUxMyBDIDQxNC42NjMgMTIyMS44NjUsIDQxNi4yMzQgMTIyMi41NjksIDQxNi41NDggMTIyMy4wNzcgQyA0MTYuODYxIDEyMjMuNTg1LCA0MTcuNzM1IDEyMjQsIDQxOC40ODkgMTIyNCBDIDQxOS4yNDMgMTIyNCwgNDIyLjcwNCAxMjI1LjMwNywgNDI2LjE4MCAxMjI2LjkwMyBDIDQyOS42NTYgMTIyOC41MDAsIDQzOC4zNDMgMTIzMi4xMzMsIDQ0NS40ODUgMTIzNC45NzYgQyA0NTIuNjI2IDEyMzcuODE5LCA0NTkuMDY3IDEyNDAuNjQxLCA0NTkuNzk4IDEyNDEuMjQ3IEMgNDYxLjQ4OSAxMjQyLjY1MSwgNDYwLjk3NCAxMjQyLjk0NCwgNDUwLjUwMCAxMjQ2LjU0MCBDIDQ0Ni4xMDAgMTI0OC4wNTAsIDQzOS4zNTAgMTI1MC43MjAsIDQzNS41MDAgMTI1Mi40NzIgQyA0MzEuNjUwIDEyNTQuMjI0LCA0MjcuMjE0IDEyNTUuOTgxLCA0MjUuNjQyIDEyNTYuMzc1IEMgNDI0LjA3MCAxMjU2Ljc3MCwgNDE5LjU3MCAxMjU4LjU5MCwgNDE1LjY0MiAxMjYwLjQyMSBDIDQxMS43MTQgMTI2Mi4yNTEsIDQwNi43MDAgMTI2NC41MzgsIDQwNC41MDAgMTI2NS41MDIgQyAzODguNTY1IDEyNzIuNDg4LCAzODEgMTI3Ni4yNjIsIDM4MSAxMjc3LjIyNyBDIDM4MSAxMjc3LjY1MiwgMzgwLjI4MyAxMjc4LCAzNzkuNDA3IDEyNzggQyAzNzguNTMwIDEyNzgsIDM3NC4xNDMgMTI3OS44NzMsIDM2OS42NTcgMTI4Mi4xNjMgQyAzNjUuMTcxIDEyODQuNDUyLCAzNTkuNzAwIDEyODcuMjEwLCAzNTcuNTAwIDEyODguMjkxIEMgMzU1LjMwMCAxMjg5LjM3MywgMzUyLjM3NSAxMjkxLjAyOSwgMzUxIDEyOTEuOTczIEMgMzQ5LjYyNSAxMjkyLjkxNiwgMzQ1LjM1MCAxMjk1LjM2OSwgMzQxLjUwMCAxMjk3LjQyNCBDIDMzNy42NTAgMTI5OS40NzgsIDMzMy44MjUgMTMwMS43MDAsIDMzMyAxMzAyLjM2MSBDIDMzMi4xNzUgMTMwMy4wMjIsIDMyOS40NzUgMTMwNC42MzcsIDMyNyAxMzA1Ljk1MCBDIDMyNC41MjUgMTMwNy4yNjMsIDMyMS4yMjggMTMwOS4zODYsIDMxOS42NzMgMTMxMC42NjggQyAzMTguMTE5IDEzMTEuOTUxLCAzMTYuNDg4IDEzMTMsIDMxNi4wNDkgMTMxMyBDIDMxNS4xNDAgMTMxMywgMjkyLjQ5OSAxMzI5LjMzNSwgMjg2LjU5NyAxMzM0LjI1MCBDIDI2OS4zNTkgMTM0OC42MDMsIDI1NC45MDYgMTM2Mi45MTMsIDI0Ni43OTIgMTM3My42NTkgQyAyNDQuNTc0IDEzNzYuNTk3LCAyNDIuMzY0IDEzNzksIDI0MS44ODAgMTM3OSBDIDI0MS4zOTYgMTM3OSwgMjQxIDEzNzkuNDg0LCAyNDEgMTM4MC4wNzYgQyAyNDEgMTM4MC42NjgsIDIzOS4wNjAgMTM4My43MDUsIDIzNi42ODkgMTM4Ni44MjYgQyAyMjUuMTI2IDE0MDIuMDQ2LCAyMDguOTc1IDE0MzAuNDkzLCAyMDUuOTEwIDE0NDEuMDM5IEMgMjA1LjE5NyAxNDQzLjQ5MywgMjAzLjk1MiAxNDQ2LjU0NiwgMjAzLjE0MyAxNDQ3LjgyNCBDIDIwMS4xNzcgMTQ1MC45MzIsIDE5NS4zNjMgMTQ3Mi44MzYsIDE5Mi44NzcgMTQ4Ni41MDAgQyAxODcuODE0IDE1MTQuMzMwLCAxOTAuOTI4IDE1NTMuNzY0LCAyMDAuNjE0IDE1ODQuNTAwIEMgMjA1LjYyNyAxNjAwLjQwNywgMjE4Ljc1MyAxNjI2Ljk5NCwgMjI4Ljg2MCAxNjQxLjcxNSBDIDI0MC44NDkgMTY1OS4xNzcsIDI0Mi41NjIgMTY2MS41NzgsIDI0NC41MDAgMTY2My42MzIgQyAyNDUuNjAwIDE2NjQuNzk5LCAyNDguNzUwIDE2NjguMzg0LCAyNTEuNTAwIDE2NzEuNjAwIEMgMjU4LjExNiAxNjc5LjMzNiwgMjgxLjk2NSAxNzAzLjE5NSwgMjg5LjM4NCAxNzA5LjUwMCBDIDI5Mi42MjAgMTcxMi4yNTAsIDI5NS45OTUgMTcxNS4yMDQsIDI5Ni44ODQgMTcxNi4wNjQgQyAyOTkuNjMwIDE3MTguNzIzLCAzMjIuMDkzIDE3MzUuMzI4LCAzMjkuOTUwIDE3NDAuNTA4IEMgMzM3LjY0NiAxNzQ1LjU4MiwgMzM4LjkyNiAxNzQ2LjMyNSwgMzUwLjE5MiAxNzUyLjI3MyBDIDM1My44NzIgMTc1NC4yMTYsIDM1Ny44NzEgMTc1Ni40OTYsIDM1OS4wNzcgMTc1Ny4zNDEgQyAzNjAuMjgzIDE3NTguMTg2LCAzNjMuNzk2IDE3NTkuODc3LCAzNjYuODg1IDE3NjEuMDk5IEMgMzY5Ljk3MyAxNzYyLjMyMSwgMzczLjE5NCAxNzYzLjkwOSwgMzc0LjA0MiAxNzY0LjYyNyBDIDM3NC44ODkgMTc2NS4zNDUsIDM3OC42OTUgMTc2Ny4xMDQsIDM4Mi40OTkgMTc2OC41MzYgQyAzODYuMzAyIDE3NjkuOTY3LCAzOTEuMjM0IDE3NzEuOTU5LCAzOTMuNDU3IDE3NzIuOTYxIEMgNDAzLjcxOCAxNzc3LjU4NSwgNDM3Ljk2MyAxNzg4LjQ3MSwgNDU1IDE3OTIuNTI1IEMgNTM0LjI1MiAxODExLjM4MiwgNjMxLjc1MCAxODE1LjA3OSwgNzIxIDE4MDIuNjEyIEMgNzM3LjkyMyAxODAwLjI0OCwgNzQ0LjY2MiAxNzk4Ljk1MCwgNzcxLjUwMCAxNzkyLjg4OSBDIDc4My41MDIgMTc5MC4xNzksIDgwNy45ODkgMTc4My4xNTgsIDgxNi41MDAgMTc3OS45ODcgQyA4MTkuMjUwIDE3NzguOTYzLCA4MjMuODg2IDE3NzcuNDA1LCA4MjYuODAyIDE3NzYuNTI1IEMgODI5LjcxOCAxNzc1LjY0NSwgODM0LjUyNyAxNzczLjgxNywgODM3LjQ4OCAxNzcyLjQ2MyBDIDg0MC40NDkgMTc3MS4xMDgsIDg0My4zNjMgMTc3MCwgODQzLjk2NCAxNzcwIEMgODQ3LjI0NiAxNzcwLCA4OTYuMTE3IDE3NDUuNjQ1LCA5MDMuNjYyIDE3NDAuMjUwIEMgOTA1LjM5MyAxNzM5LjAxMywgOTA3LjEyMyAxNzM4LCA5MDcuNTA3IDE3MzggQyA5MDkuNDY4IDE3MzgsIDkzNi4wOTIgMTcxOS40MzIsIDk1MC40NzkgMTcwOC4wMzEgQyA5NTguMTc4IDE3MDEuOTI5LCA5ODAuNTUwIDE2NzkuOTc5LCA5ODYuMDE5IDE2NzMuMTYxIEMgOTg3LjkzNCAxNjcwLjc3NCwgOTg5Ljk1NyAxNjY4LjI5OSwgOTkwLjUxNSAxNjY3LjY2MSBDIDk5MS4wNzMgMTY2Ny4wMjIsIDk5My43NDAgMTY2My4xMjUsIDk5Ni40NDEgMTY1OSBDIDk5OS4xNDMgMTY1NC44NzUsIDEwMDIuMTAxIDE2NTAuMzc1LCAxMDAzLjAxNSAxNjQ5IEMgMTAwNC45MTAgMTY0Ni4xNTAsIDEwMTIuOTk3IDE2MjkuMzM5LCAxMDEzLjAwNiAxNjI4LjIzMSBDIDEwMTMuMDEwIDE2MjcuODI5LCAxMDEzLjYwOSAxNjI2LjM1NywgMTAxNC4zMzggMTYyNC45NjAgQyAxMDE1Ljg5MSAxNjIxLjk4MywgMTAxOS40OTkgMTYwNy4zMDEsIDEwMjAuOTYyIDE1OTggQyAxMDI0LjIzOSAxNTc3LjE3NCwgMTAyMC4yOTAgMTU0OS42OTYsIDEwMTEuNDA2IDE1MzEuNTAwIEMgMTAwOS4yNTggMTUyNy4xMDAsIDEwMDcuMjY5IDE1MjMuMjc1LCAxMDA2Ljk4NiAxNTIzIEMgMTAwNi43MDQgMTUyMi43MjUsIDEwMDQuNjk5IDE1MTkuODg2LCAxMDAyLjUzMCAxNTE2LjY5MiBDIDk5NS43NzUgMTUwNi43NDAsIDk4Mi4zMTQgMTQ5My45NDgsIDk3MC40NjUgMTQ4Ni4yMTggQyA5NjYuMDU1IDE0ODMuMzQyLCA5NTEuNzg5IDE0NzYuODcxLCA5NDUuODQ3IDE0NzUuMDUyIEMgOTMxLjEwOCAxNDcwLjU0MCwgOTAyLjgwMCAxNDY5Ljc4MCwgODg5LjA0MCAxNDczLjUyNyBDIDg4MS44MzAgMTQ3NS40OTAsIDg2NC4xMTAgMTQ4My45NTcsIDg2Mi4wNzIgMTQ4Ni40MTMgQyA4NjEuMzQ4IDE0ODcuMjg2LCA4NjAuMjk3IDE0ODgsIDg1OS43MzggMTQ4OCBDIDg1Ni4wNDggMTQ4OCwgODM0Ljc3NSAxNTA4LjIxNCwgODMwLjc3NSAxNTE1LjUyMiBDIDgyMS4xNjAgMTUzMy4wODYsIDgxNC43OTMgMTU0Ny4xNzAsIDgwOC44NjAgMTU2NCBDIDgwNy4yMTMgMTU2OC42NzUsIDgwNS4yNjcgMTU3My44NTAsIDgwNC41MzYgMTU3NS41MDAgQyA4MDMuMDAzIDE1NzguOTYzLCA4MDEuMjY0IDE1ODMuMzM4LCA3OTQuMDAzIDE2MDIgQyA3OTEuMTEzIDE2MDkuNDI1LCA3ODguMTc0IDE2MTYuNjI1LCA3ODcuNDcwIDE2MTggQyA3ODYuNzY2IDE2MTkuMzc1LCA3ODMuNjM3IDE2MjUuOTAwLCA3ODAuNTE3IDE2MzIuNTAwIEMgNzc0LjUyMiAxNjQ1LjE4MCwgNzc0LjUwNSAxNjQ1LjIxMywgNzY5LjMxOSAxNjU0LjM0NiBDIDc2Ny40OTQgMTY1Ny41NjEsIDc2NiAxNjYwLjgwMiwgNzY2IDE2NjEuNTQ2IEMgNzY2IDE2NjIuMjkxLCA3NjUuNDE1IDE2NjMuMjYwLCA3NjQuNzAwIDE2NjMuNzAwIEMgNzYzLjk4NiAxNjY0LjE0MCwgNzYwLjA5OSAxNjY4LjkwMywgNzU2LjA2MiAxNjc0LjI4NSBDIDc0OS40NjQgMTY4My4wODQsIDczNC44MzggMTY5Ny44NzMsIDczMS43MTggMTY5OC45MDIgQyA3MzEuMDQ4IDE2OTkuMTIzLCA3MjkuMTc3IDE3MDAuNTg1LCA3MjcuNTYwIDE3MDIuMTUyIEMgNzI1Ljk0MyAxNzAzLjcxOCwgNzI0LjE3OSAxNzA1LCA3MjMuNjM5IDE3MDUgQyA3MjMuMDk5IDE3MDUsIDcyMS44OTIgMTcwNS42OTMsIDcyMC45NTYgMTcwNi41NDAgQyA3MTMuNjg2IDE3MTMuMTE5LCA2ODIuNTQxIDE3MjUuOTk4LCA2NjUuNTAwIDE3MjkuNDczIEMgNjMzLjE4OCAxNzM2LjA2MSwgNjA0Ljc3NSAxNzM1LjkxOSwgNTY3LjUwMCAxNzI4Ljk4NSBDIDU1OC4zNDkgMTcyNy4yODMsIDUzOC44NDkgMTcyMS40MzYsIDUzMi4zMjcgMTcxOC40MzggQyA1MTYuNDY5IDE3MTEuMTQ5LCA1MDIuNDI4IDE3MDMuODIwLCA1MDEgMTcwMi4wODggQyA1MDAuNzI1IDE3MDEuNzU0LCA0OTguNDc1IDE3MDAuMTcyLCA0OTYgMTY5OC41NzIgQyA0ODQuMzA0IDE2OTEuMDA5LCA0NjIuNDg3IDE2NzEuMDQ4LCA0NTQuOTM0IDE2NjEgQyA0NTMuMDc0IDE2NTguNTI1LCA0NTEuMjQ2IDE2NTYuMjc1LCA0NTAuODcyIDE2NTYgQyA0NDkuNjM3IDE2NTUuMDkxLCA0NDMuMTA0IDE2NDUuNjEwLCA0MzguOTE4IDE2MzguNjUzIEMgNDI1LjE0NyAxNjE1Ljc2NCwgNDE2LjEyOCAxNTkyLjE1MCwgNDA5LjQ1MyAxNTYxLjUwMCBDIDQwMi41OTMgMTUzMC4wMDYsIDQwMi4yOTkgMTQ2NS4xOTEsIDQwOC44ODkgMTQzNy4xNjggQyA0MTEuOTc0IDE0MjQuMDUyLCA0MTYuNTE1IDE0MDcuODk4LCA0MTguMDczIDE0MDQuNTAwIEMgNDE5LjA4MSAxNDAyLjMwMCwgNDIwLjg2MyAxMzk4LjAyNSwgNDIyLjAzMiAxMzk1IEMgNDI0LjI4NSAxMzg5LjE3MiwgNDMxLjQ2NSAxMzc1LjQ1MSwgNDM1LjUyMCAxMzY5LjIyNiBDIDQ0MC4xNjUgMTM2Mi4wOTUsIDQ0NC41MTQgMTM1NS44MjEsIDQ0Ni43NTAgMTM1My4wMjUgQyA0NDcuOTg4IDEzNTEuNDc4LCA0NDkgMTM0OS40ODksIDQ0OSAxMzQ4LjYwNiBDIDQ0OSAxMzQ3LjcyMywgNDQ5LjYxMCAxMzQ3LCA0NTAuMzU1IDEzNDcgQyA0NTEuMTAwIDEzNDcsIDQ1Mi43ODggMTM0NS42OTksIDQ1NC4xMDUgMTM0NC4xMDkgQyA0NjMuODkzIDEzMzIuMjk1LCA0NzMuOTg0IDEzMjMuNDMwLCA0OTQuNjQyIDEzMDguNTAwIEMgNDk3LjY4NyAxMzA2LjI5OSwgNTA5LjA1OSAxMjk5LjcyOSwgNTEzIDEyOTcuODk0IEMgNTI1LjA0OSAxMjkyLjI4NCwgNTMwLjEzOCAxMjkwLjI3NSwgNTQxIDEyODYuODQwIEMgNTcyLjgzNyAxMjc2Ljc3MiwgNjA3LjEwMyAxMjc0LjYxOCwgNjU5IDEyNzkuNDIxIEMgNjc0LjY3NSAxMjgwLjg3MiwgNjg5Ljk3NSAxMjgyLjQ5MywgNjkzIDEyODMuMDI1IEMgNzQwLjY3OCAxMjkxLjM5NiwgNzgyLjU1MCAxMjg4LjM2MywgODA0LjEzNCAxMjc0Ljk3NyBDIDgxMy4yNzUgMTI2OS4zMDcsIDgxNC45MDggMTI2Ny42NDIsIDgxOC42MzUgMTI2MC4xOTQgQyA4MjUuMTYzIDEyNDcuMTQ3LCA4MjAuMTU4IDEyMzEuODkzLCA4MDUuOTIxIDEyMjEuNDQyIEMgNzg3LjAzNyAxMjA3LjU4MCwgNzQ1IDEyMDQuODA4LCA2NzcuNTAwIDEyMTIuOTc0IEMgNjU2LjAyMCAxMjE1LjU3MywgNjQ3LjAzMCAxMjE2LjU0MywgNjI2LjUwMCAxMjE4LjQ3NiBDIDYxNi4zMjkgMTIxOS40MzMsIDU3OS4wMjUgMTIxOS4xNDMsIDU2OSAxMjE4LjAyOCBDIDU0MC43ODQgMTIxNC44OTAsIDUxNS4wNTggMTIwNi43NjgsIDQ5Ny4yMzEgMTE5NS4zNjkgQyA0OTQuMzMyIDExOTMuNTE2LCA0OTEuNzExIDExOTIsIDQ5MS40MDUgMTE5MiBDIDQ4Ni45OTkgMTE5MiwgNDQ4IDExNTIuOTc0LCA0NDggMTE0OC41NjUgQyA0NDggMTE0OC4yMDEsIDQ0Ni40MjYgMTE0NS40NDMsIDQ0NC41MDIgMTE0Mi40MzUgQyA0MzkuOTI0IDExMzUuMjc4LCA0MzMuNTk1IDExMjEuODI3LCA0MzAuNTM2IDExMTIuNzQ3IEMgNDI5LjE5MiAxMTA4Ljc2MSwgNDI3LjQzNyAxMTAzLjY5NywgNDI2LjYzNSAxMTAxLjQ5MyBDIDQyNS4yNTcgMTA5Ny43MDQsIDQyMS41ODkgMTA3OS44NzUsIDQxOS4wMzEgMTA2NC41MzAgQyA0MTguMzkyIDEwNjAuNjk2LCA0MTcuNDM0IDEwNDkuNTI2LCA0MTYuOTAzIDEwMzkuNzA4IEMgNDE0LjUyOCA5OTUuODIxLCA0MjEuNzA1IDk1MS41NzMsIDQzNS45NTYgOTIyLjIzNCBDIDQzNy42MzAgOTE4Ljc4OCwgNDM5IDkxNS42OTEsIDQzOSA5MTUuMzUzIEMgNDM5IDkxMy4zMDYsIDQ1MC42NzMgODk0Ljg4MCwgNDU3LjU5NSA4ODYgQyA0OTUuODIwIDgzNi45NjMsIDU0OC40OTIgODEyLjcxNywgNjIyIDgxMC4zMjIgQyA2NzUuMjkzIDgwOC41ODUsIDcyNi42MTYgODI1Ljk4NiwgNzQ4LjYzMyA4NTMuMjU4IEMgNzUxLjg0OSA4NTcuMjQxLCA3NTUuNTIzIDg2MS42NDgsIDc1Ni43OTggODYzLjA1MCBDIDc1OC4wNzMgODY0LjQ1MywgNzU5LjY1MyA4NjYuNTU5LCA3NjAuMzA4IDg2Ny43MzAgQyA3NjAuOTY0IDg2OC45MDEsIDc2My42MzggODczLjAyNiwgNzY2LjI1MCA4NzYuODk3IEMgNzY4Ljg2MiA4ODAuNzY4LCA3NzEgODg0LjQwMCwgNzcxIDg4NC45NjggQyA3NzEgODg1LjUzNSwgNzcxLjM0OCA4ODYsIDc3MS43NzMgODg2IEMgNzcyLjE5OCA4ODYsIDc3My40MjggODg3LjY4OCwgNzc0LjUwNyA4ODkuNzUwIEMgNzc1LjU4NyA4OTEuODEzLCA3NzcuODc3IDg5NS43NTAsIDc3OS41OTggODk4LjUwMCBDIDc4MS4zMTkgOTAxLjI1MCwgNzgzLjkyNSA5MDUuNzUwLCA3ODUuMzkwIDkwOC41MDAgQyA3ODYuODU0IDkxMS4yNTAsIDc4OS44NzkgOTE2Ljg3NSwgNzkyLjExMiA5MjEgQyA3OTcuNzI1IDkzMS4zNzEsIDc5OC41MjggOTMyLjkzNSwgODAwLjU4MyA5MzcuNTAwIEMgODAxLjU3NCA5MzkuNzAwLCA4MDMuNDIzIDk0Mi44OTIsIDgwNC42OTIgOTQ0LjU5NCBDIDgwNS45NjEgOTQ2LjI5NiwgODA3IDk0Ny45OTMsIDgwNyA5NDguMzY2IEMgODA3IDk0OS4wMzksIDgxMS45OTggOTU3LjA0NiwgODEzLjAxNCA5NTggQyA4MTMuMzA3IDk1OC4yNzUsIDgxNC4zOTIgOTU5Ljg1MCwgODE1LjQyNiA5NjEuNTAwIEMgODIwLjMzMSA5NjkuMzI4LCA4MzYuNzAxIDk4Ni41MDAsIDg0NS4zNTAgOTkyLjg4OSBDIDg2MS43OTkgMTAwNS4wNDEsIDg3Ny4xNzIgMTAxMC4yMzcsIDg5NyAxMDEwLjM0NiBDIDkxMi44MTIgMTAxMC40MzQsIDkyOS4xMzMgMTAwNy4zNTUsIDkzNC4xMzQgMTAwMy4zNDEgQyA5MzQuODg1IDEwMDIuNzM4LCA5MzYuNjI1IDEwMDEuOTEwLCA5MzggMTAwMS41MDAgQyA5NDQuMTcyIDk5OS42NjMsIDk2MS4wNDkgOTg2LjYwMCwgOTY5LjY1MyA5NzcgQyA5NzQuNzA0IDk3MS4zNjQsIDk4My4xOTAgOTU4LjYzMiwgOTg0Ljk4MSA5NTQgQyA5ODUuNzI2IDk1Mi4wNzUsIDk4Ni42NzEgOTUwLjA1MCwgOTg3LjA4MyA5NDkuNTAwIEMgOTg3LjQ5NCA5NDguOTUwLCA5ODguNzY4IDk0NC44MjUsIDk4OS45MTUgOTQwLjMzMyBDIDk5My43MzYgOTI1LjM2OSwgOTkxLjk0NiA4OTguNzkwLCA5ODYuNDAzIDg4OC4xNjUgQyA5ODUuNjM4IDg4Ni42OTksIDk4NS4wMTAgODg1LjAyMiwgOTg1LjAwNiA4ODQuNDM3IEMgOTg0Ljk4OCA4ODEuMzI4LCA5NjQuODI3IDg0NiwgOTYzLjA3MCA4NDYgQyA5NjIuNjU4IDg0NiwgOTYxLjg0MSA4NDQuOTQ2LCA5NjEuMjU0IDg0My42NTggQyA5NTkuNjUyIDg0MC4xNDMsIDk0OS4zOTkgODI5LjQxOCwgOTQxLjU5NiA4MjMuMDk0IEMgOTE5LjI1NyA4MDQuOTkzLCA4OTYuNTY5IDc5My4yNzEsIDg2MCA3ODAuOTM3IEMgODMwLjQxNSA3NzAuOTU4LCA4MzMuMDkzIDc3MS43MTYsIDgwMCA3NjMuOTUzIEMgNzkzLjEyNSA3NjIuMzQwLCA3ODMuMjI1IDc2MC4zNTgsIDc3OCA3NTkuNTQ4IEMgNzcyLjc3NSA3NTguNzM4LCA3NjUuODAwIDc1Ny41OTYsIDc2Mi41MDAgNzU3LjAxMCBDIDcyMS44MTkgNzQ5Ljc4NywgNjM2LjYzMSA3NDUuODQ5LCA1OTIgNzQ5LjEyOCBNIDIxMzkuNTAwIDgxNi40ODcgQyAyMTM4Ljk1MCA4MTYuNzI0LCAyMTMzLjcxMyA4MTcuNjEzLCAyMTI3Ljg2MSA4MTguNDYxIEMgMjEyMi4wMTAgODE5LjMwOSwgMjExNS45MzUgODIwLjY3NSwgMjExNC4zNjEgODIxLjQ5NSBDIDIxMTIuNzg4IDgyMi4zMTYsIDIxMTAuNTQxIDgyMi45OTAsIDIxMDkuMzY5IDgyMi45OTQgQyAyMTA4LjE5NyA4MjIuOTk3LCAyMTA0LjE0NyA4MjQuMTM4LCAyMTAwLjM2OSA4MjUuNTI5IEMgMjA5Mi4zMjIgODI4LjQ5MSwgMjA5Mi45NDEgODI4LjIyOSwgMjA3NyA4MzUuNDE5IEMgMjA3Ni4xNzUgODM1Ljc5MSwgMjA3My43MDAgODM3LjE3NSwgMjA3MS41MDAgODM4LjQ5NCBDIDIwNjkuMzAwIDgzOS44MTQsIDIwNjYuMDU4IDg0MS42MzQsIDIwNjQuMjk2IDg0Mi41MzkgQyAyMDYyLjUzNCA4NDMuNDQ0LCAyMDYwLjU2NiA4NDQuODE4LCAyMDU5LjkyNCA4NDUuNTkyIEMgMjA1OS4yODEgODQ2LjM2NiwgMjA1OC4yOTMgODQ3LCAyMDU3LjcyOSA4NDcgQyAyMDU3LjE2NCA4NDcsIDIwNTQuMzMxIDg0OC45MTMsIDIwNTEuNDMyIDg1MS4yNTAgQyAyMDQ4LjUzMyA4NTMuNTg3LCAyMDQ0Ljg4NyA4NTYuNDc2LCAyMDQzLjMzMCA4NTcuNjY4IEMgMjAyOS40MTEgODY4LjMyOSwgMjAxMS4yMzggODkwLjkzNywgMjAwMy4yNzIgOTA3LjUwMCBDIDE5OTYuMjkxIDkyMi4wMTUsIDE5OTUuNjA5IDkyMy43NjIsIDE5OTEuMTY2IDkzOC41MDAgQyAxOTc4LjgzNCA5NzkuNDA3LCAxOTg1LjgwMSAxMDI4LjY0MSwgMjAwOS43NzUgMTA3MCBDIDIwMTUuNjQ1IDEwODAuMTI2LCAyMDIyLjE1MCAxMDkwLCAyMDIyLjk1MSAxMDkwIEMgMjAyMy4zNTEgMTA5MCwgMjAyNC4xNjcgMTA5MS4wMTMsIDIwMjQuNzYzIDEwOTIuMjUwIEMgMjAyOC41MDMgMTEwMC4wMTMsIDIwNTUuOTEyIDExMjUuOTgxLCAyMDcwLjUwMCAxMTM1LjU4NCBDIDIwNzIuNzAwIDExMzcuMDMyLCAyMDc0Ljk1NCAxMTM4LjczMSwgMjA3NS41MDggMTEzOS4zNTkgQyAyMDc2LjY0NCAxMTQwLjY0NSwgMjA4NC4zNzIgMTE0NC41MjcsIDIwODcuNjYwIDExNDUuNDYzIEMgMjA4OC44NDggMTE0NS44MDEsIDIwOTAuMzY1IDExNDYuNzM1LCAyMDkxLjAzMiAxMTQ3LjUzOSBDIDIwOTEuNjk5IDExNDguMzQyLCAyMDkyLjk3NyAxMTQ5LjAwMywgMjA5My44NzIgMTE0OS4wMDYgQyAyMDk0Ljc2OCAxMTQ5LjAxMCwgMjA5Ni42ODEgMTE0OS42MjgsIDIwOTguMTI0IDExNTAuMzgxIEMgMjA5OS41NjcgMTE1MS4xMzQsIDIxMDMuMTY3IDExNTIuMzU5LCAyMTA2LjEyNCAxMTUzLjEwMiBDIDIxMDkuMDgxIDExNTMuODQ2LCAyMTEyLjA5NCAxMTU1LjAyNiwgMjExMi44MjAgMTE1NS43MjYgQyAyMTEzLjU0NiAxMTU2LjQyNSwgMjExNS4zNDYgMTE1Ny4yMzgsIDIxMTYuODIwIDExNTcuNTMzIEMgMjExOC4yOTQgMTE1Ny44MjgsIDIxMjAuOTg1IDExNTguNTQxLCAyMTIyLjgwMSAxMTU5LjExOCBDIDIxMjQuNjE2IDExNTkuNjk0LCAyMTI4LjY2NiAxMTYwLjU1NSwgMjEzMS44MDEgMTE2MS4wMzAgQyAyMTM0LjkzNSAxMTYxLjUwNiwgMjE0MS41NTAgMTE2Mi42NjksIDIxNDYuNTAwIDExNjMuNjE2IEMgMjE2MC40MTkgMTE2Ni4yNzksIDIxODguNjUwIDExNjUuOTg3LCAyMjAxLjYzMyAxMTYzLjA0NSBDIDIyMTQuODU4IDExNjAuMDQ4LCAyMjI2LjI3NiAxMTU2Ljk1MywgMjIyNy41MDAgMTE1Ni4wMzMgQyAyMjI4LjA1MCAxMTU1LjYxOSwgMjIzMC43NTAgMTE1NC40NDgsIDIyMzMuNTAwIDExNTMuNDI5IEMgMjIzNi4yNTAgMTE1Mi40MTEsIDIyMzkuNjI1IDExNTEsIDIyNDEgMTE1MC4yOTUgQyAyMjQyLjM3NSAxMTQ5LjU4OSwgMjI0NC4wMzAgMTE0OS4wMTAsIDIyNDQuNjc5IDExNDkuMDA2IEMgMjI0NS4zMjcgMTE0OS4wMDMsIDIyNDYuNDUyIDExNDguNDExLCAyMjQ3LjE3OSAxMTQ3LjY5MSBDIDIyNDcuOTA1IDExNDYuOTcxLCAyMjUwLjk3NSAxMTQ1LjA2MSwgMjI1NCAxMTQzLjQ0OCBDIDIyNTcuMDI1IDExNDEuODM1LCAyMjU5LjcyNSAxMTQwLjI3MiwgMjI2MCAxMTM5Ljk3NSBDIDIyNjAuMjc1IDExMzkuNjc4LCAyMjYyLjg4OSAxMTM3LjkyMywgMjI2NS44MDkgMTEzNi4wNzUgQyAyMjc5LjQ4NCAxMTI3LjQyMiwgMjI5OS43MTIgMTEwNi42MDMsIDIzMTEuMTA3IDEwODkuNDU0IEMgMjMxOS4wNjIgMTA3Ny40ODIsIDIzMzAuOTU1IDEwNTUuMDQ4LCAyMzMxLjAzNCAxMDUxLjg2NSBDIDIzMzEuMDUzIDEwNTEuMTE0LCAyMzMxLjkzNyAxMDQ4LjcwMCwgMjMzMyAxMDQ2LjUwMCBDIDIzMzQuMDYzIDEwNDQuMzAwLCAyMzM0Ljk0NyAxMDQxLjcyOCwgMjMzNC45NjYgMTA0MC43ODUgQyAyMzM0Ljk4NSAxMDM5Ljg0MiwgMjMzNS43MDIgMTAzNy4wMDEsIDIzMzYuNTYxIDEwMzQuNDcyIEMgMjMzOS41ODkgMTAyNS41NTQsIDIzNDMuMjE2IDk5OC40MDUsIDIzNDMuMTA0IDk4NS41MDAgQyAyMzQzLjA0MSA5NzguMjI1LCAyMzQwLjQwNiA5NjAuNTY4LCAyMzM3Ljg4MSA5NTAuNTAwIEMgMjMzNC40MTcgOTM2LjY4MywgMjMzMy43NzMgOTM0LjQ3NCwgMjMzMy4wNzkgOTM0LjAxMyBDIDIzMzIuNjU1IDkzMy43MzEsIDIzMzEuOTg0IDkzMi4xNTAsIDIzMzEuNTg5IDkzMC41MDAgQyAyMzMwLjg5MiA5MjcuNTkwLCAyMzI2Ljg0OCA5MTguMDQxLCAyMzI1LjAyNSA5MTUgQyAyMzI0LjUzMCA5MTQuMTc1LCAyMzIyLjg2MCA5MTEuMDQyLCAyMzIxLjMxMyA5MDguMDM3IEMgMjMxMC41NTUgODg3LjE0NCwgMjI4NC40NzEgODU4LjM0NywgMjI2NS42OTEgODQ2LjYyOSBDIDIyNTkuNzQ1IDg0Mi45MTksIDIyNTkuMjI1IDg0NS40MjcsIDIyNjQuODY5IDg1MC41OTAgQyAyMjgwLjMzOCA4NjQuNzM4LCAyMjk0IDg3OC41NTYsIDIyOTQgODgwLjA1MyBDIDIyOTQgODgwLjk4NCwgMjI5MS44NjMgODgzLjcwMCwgMjI4OS4yNTAgODg2LjA4OSBDIDIyODEuNTcxIDg5My4xMTEsIDIyNzguODg4IDg5OC45NzUsIDIyODIuNjg3IDkwMC40MzMgQyAyMjgzLjkwNyA5MDAuOTAyLCAyMjg2LjUzMyA4OTguOTM1LCAyMjkyLjE3MiA4OTMuMzI5IEMgMjI5OS42OTAgODg1Ljg1NSwgMjMwMC4wMjYgODg1LjY0NywgMjMwMS41MjQgODg3LjUzOCBDIDIzMDQuMDc5IDg5MC43NjUsIDIzMTIuNDExIDkwMy4zMTMsIDIzMTMuNzgyIDkwNiBDIDIzMTQuNDgzIDkwNy4zNzUsIDIzMTYuNjEwIDkxMS40MjUsIDIzMTguNTA3IDkxNSBDIDIzMjAuNDA0IDkxOC41NzUsIDIzMjEuOTgxIDkyMi4xNzUsIDIzMjIuMDEwIDkyMyBDIDIzMjIuMDQwIDkyMy44MjUsIDIzMjIuNzI0IDkyNS4zNzQsIDIzMjMuNTMyIDkyNi40NDEgQyAyMzI0LjMzOSA5MjcuNTA5LCAyMzI1IDkyOS40NjQsIDIzMjUgOTMwLjc4NyBDIDIzMjUgOTMyLjEwOSwgMjMyNS44NjEgOTM0LjQwMSwgMjMyNi45MTQgOTM1Ljg3OSBDIDIzMjcuOTY3IDkzNy4zNTgsIDIzMjkuMTMwIDk0MC4zNTIsIDIzMjkuNDk4IDk0Mi41MzQgQyAyMzI5Ljg2NyA5NDQuNzE1LCAyMzMwLjU5MCA5NDcuODg1LCAyMzMxLjEwNSA5NDkuNTc4IEMgMjMzMi43NDQgOTU0Ljk2NCwgMjMzNS45OTEgOTc5LjI1MCwgMjMzNS45OTUgOTg2LjE1OCBDIDIzMzYgOTkyLjY0OCwgMjMzNS44OTIgOTkyLjkyNywgMjMzMS43NDYgOTk3LjE1OCBDIDIzMjguMTEyIDEwMDAuODY4LCAyMzE4LjQ5OSAxMDA2LjUyMSwgMjMxMS41MDAgMTAwOS4wNjQgQyAyMzEwLjQwMCAxMDA5LjQ2MywgMjMwNy4wMjIgMTAxMC45NDIsIDIzMDMuOTkzIDEwMTIuMzUwIEMgMjI5Ny43NTMgMTAxNS4yNTAsIDIyNzguMjIzIDEwMjAuNjEyLCAyMjY3IDEwMjIuNTA1IEMgMjI1MC4wMjggMTAyNS4zNjksIDIyMTcuMTczIDEwMjkuNTA2LCAyMjE2LjUyNyAxMDI4Ljg2MCBDIDIyMTYuMzA2IDEwMjguNjM5LCAyMjE1LjkxMSAxMDE1LjQ3MiwgMjIxNS42NDggOTk5LjYwMSBDIDIyMTUuMjgxIDk3Ny4zNjksIDIyMTQuODY0IDk3MC40MzYsIDIyMTMuODM1IDk2OS40MDcgQyAyMjEwLjY0OCA5NjYuMjIxLCAyMjEwLjE5NCA5NjkuMjMwLCAyMjA5LjM0MyA5OTkuMTY5IEMgMjIwOC44NzkgMTAxNS40ODUsIDIyMDguMTc2IDEwMjkuMTU5LCAyMjA3Ljc4MCAxMDI5LjU1NCBDIDIyMDUuNjUxIDEwMzEuNjgxLCAyMTM0LjU2OSAxMDMyLjYyMywgMjEyOS44NzQgMTAzMC41ODcgQyAyMTI4LjY1OSAxMDMwLjA1OSwgMjEyOC4wNzAgMTAyNy44MzYsIDIxMjcuNTQyIDEwMjEuNzkwIEMgMjEyNi44MjIgMTAxMy41MzMsIDIxMjUuNjU5IDEwMDguOTg4LCAyMTI0LjI3NSAxMDA5LjAxNSBDIDIxMjEuMzQ5IDEwMDkuMDczLCAyMTIwLjUzMiAxMDExLjIzNiwgMjEyMC4zNDEgMTAxOS40MzIgQyAyMTIwLjExOCAxMDI4Ljk3OCwgMjExOS42NTggMTAzMC4zNDQsIDIxMTYuOTUzIDEwMjkuNDg1IEMgMjExNS4yNjUgMTAyOC45NDksIDIxMDQuNTI1IDEwMjcuMTQxLCAyMDg0LjUwMCAxMDI0LjAyMiBDIDIwODAuNjUwIDEwMjMuNDIyLCAyMDc0LjEyNSAxMDIyLjA0NywgMjA3MCAxMDIwLjk2NyBDIDIwNjUuODc1IDEwMTkuODg3LCAyMDU3LjYzNCAxMDE3LjgzNiwgMjA1MS42ODcgMTAxNi40MTAgQyAyMDQ1Ljc0MCAxMDE0Ljk4NCwgMjAzOS42NjUgMTAxMy4xODUsIDIwMzguMTg3IDEwMTIuNDE0IEMgMjAzNi43MDkgMTAxMS42NDMsIDIwMzQuODI1IDEwMTEuMDA4LCAyMDM0IDEwMTEuMDAyIEMgMjAzMS42OTggMTAxMC45ODYsIDIwMTkuNDI3IDEwMDYuNTEwLCAyMDE2LjU5MSAxMDA0LjY1MiBDIDIwMTUuMjA1IDEwMDMuNzQzLCAyMDEzLjQ5MiAxMDAyLjk3NCwgMjAxMi43ODUgMTAwMi45NDMgQyAyMDEyLjA3OCAxMDAyLjkxMSwgMjAwOS4yNTAgMTAwMS41NzMsIDIwMDYuNTAwIDk5OS45NzAgQyAyMDAzLjc1MCA5OTguMzY2LCAyMDAwLjE1MCA5OTYuNDAwLCAxOTk4LjUwMCA5OTUuNTk5IEMgMTk4OS45NDQgOTkxLjQ1MCwgMTk5MS43NjQgOTg2LjU5OCwgMjAwNC4zMDAgOTgwLjE0NCBDIDIwMDYuMjQ3IDk3OS4xNDEsIDIwMDcuMDA5IDk3OC4wNjIsIDIwMDYuODAwIDk3Ni42MDEgQyAyMDA2LjQxNCA5NzMuOTAwLCAyMDAyLjIxMiA5NzMuMzIyLCAxOTk4LjE2NyA5NzUuNDE0IEMgMTk5My40MTAgOTc3Ljg3NCwgMTk5Mi44NDEgOTc2LjIxNiwgMTk5NC4wNTMgOTYzLjQyNSBDIDE5OTQuOTg4IDk1My41NTMsIDE5OTUuOTkxIDk0OC45NTQsIDIwMDAuNTUyIDkzMy42MzUgQyAyMDAxLjM0OCA5MzAuOTYwLCAyMDAyIDkyOC4zMDQsIDIwMDIgOTI3LjczNSBDIDIwMDIgOTI2Ljc3OSwgMjAwMy44MjYgOTIyLjYyMywgMjAwOS4zNTQgOTExIEMgMjAxMi42MDEgOTA0LjE3MiwgMjAyMC45MDggODkwLjk4OSwgMjAyNC4xMjggODg3LjU1NCBDIDIwMjUuNzAyIDg4NS44NzQsIDIwMjcuMDA3IDg4NC4wNTAsIDIwMjcuMDI3IDg4My41MDAgQyAyMDI3LjA4OSA4ODEuODA2LCAyMDQ4LjQ5OCA4NjEuMjU3LCAyMDU0LjYzNiA4NTcgQyAyMDY5LjI4OCA4NDYuODM4LCAyMDgzLjYzMiA4MzguNzU4LCAyMDkxIDgzNi41MTYgQyAyMDkyLjM3NSA4MzYuMDk4LCAyMDk0LjEzMCA4MzUuMjQ4LCAyMDk0Ljg5OSA4MzQuNjI4IEMgMjA5NS42NjkgODM0LjAwNywgMjA5OC44MTkgODMyLjc2OSwgMjEwMS44OTkgODMxLjg3NSBDIDIxMDQuOTgwIDgzMC45ODIsIDIxMTEuNTUwIDgyOS4wMjgsIDIxMTYuNTAwIDgyNy41MzMgQyAyMTIxLjQ1MCA4MjYuMDM5LCAyMTI5Ljc3NSA4MjQuNDIzLCAyMTM1IDgyMy45NDQgQyAyMTUzLjMwOCA4MjIuMjYzLCAyMTUzLjk0MCA4MjIuNjExLCAyMTQ2LjIxNSA4MzAuMTIzIEMgMjE0My42MDAgODMyLjY2NSwgMjE0MC40MzggODM2Ljk0MCwgMjEzOS4xODcgODM5LjYyMyBDIDIxMzMuNTQ4IDg1MS43MTMsIDIxMzcuNjQ4IDg1OS4xODYsIDIxNDMuNDkyIDg0Ny40NzAgQyAyMTQ2LjU4MiA4NDEuMjc3LCAyMTU5LjI2OSA4MjUuNTM4LCAyMTYzLjA3NSA4MjMuMTc2IEMgMjE2Ni41NzAgODIxLjAwOCwgMjE3NC43NDYgODI0LjkxNywgMjE3OC4yNTAgODMwLjQzMiBDIDIxNzkuNzYyIDgzMi44MTIsIDIxODEgODM1LjExNiwgMjE4MSA4MzUuNTUxIEMgMjE4MSA4MzUuOTg2LCAyMTgxLjYxMiA4MzcuMDUzLCAyMTgyLjM2MCA4MzcuOTIxIEMgMjE4NC4yMzEgODQwLjA5NCwgMjE5MS41OTIgODYwLjk5OSwgMjE5My40ODUgODY5LjUxOCBDIDIxOTQuMzM4IDg3My4zNTgsIDIxOTUuNjg5IDg3OS40NDEsIDIxOTYuNDg3IDg4My4wMzUgQyAyMTk3LjI4NCA4ODYuNjI5LCAyMTk4LjU2MCA4OTEuMzU0LCAyMTk5LjMyMSA4OTMuNTM1IEMgMjIwMC4wODEgODk1LjcxNiwgMjIwMS4wMjEgODk5Ljk3NSwgMjIwMS40MDkgOTAzIEMgMjIwMS43OTcgOTA2LjAyNSwgMjIwMi43NjMgOTEwLjQyOCwgMjIwMy41NTcgOTEyLjc4NSBDIDIyMDQuMzUxIDkxNS4xNDIsIDIyMDUgOTE5LjAwOSwgMjIwNSA5MjEuMzgwIEMgMjIwNSA5MjUuODU0LCAyMjA3Ljc3NCA5MjkuODc2LCAyMjA5LjkzNyA5MjguNTM5IEMgMjIxMi40OTAgOTI2Ljk2MSwgMjIxMC4wMDIgOTA1LjIzNSwgMjIwNC45NTIgODg1IEMgMjIwMy45MjIgODgwLjg3NSwgMjIwMS45MjYgODcyLjQ2NywgMjIwMC41MTUgODY2LjMxNiBDIDIxOTkuMTA0IDg2MC4xNjUsIDIxOTcuMjg5IDg1My44NjUsIDIxOTYuNDgxIDg1Mi4zMTYgQyAyMTk1LjY3MyA4NTAuNzY3LCAyMTk1LjAxMCA4NDguOTAyLCAyMTk1LjAwNiA4NDguMTcxIEMgMjE5NC45OTkgODQ2LjU0MywgMjE4Ny41NDkgODMyLjUxNCwgMjE4NC45MTMgODI5LjE2MiBDIDIxODEuMjM3IDgyNC40ODksIDIxODIuMTY3IDgyMy43NTMsIDIxOTAuNzUwIDgyNC41NDAgQyAyMTk1LjAxMiA4MjQuOTMxLCAyMjAwLjA3NSA4MjUuODMyLCAyMjAyIDgyNi41NDEgQyAyMjAzLjkyNSA4MjcuMjUwLCAyMjA3LjQ2MCA4MjguMTA2LCAyMjA5Ljg1NSA4MjguNDQ0IEMgMjIxMi4yNTAgODI4Ljc4MSwgMjIxNS40OTAgODI5LjcxOSwgMjIxNy4wNTUgODMwLjUyOSBDIDIyMTguNjIwIDgzMS4zMzgsIDIyMjAuOTM2IDgzMi4wMDMsIDIyMjIuMjAwIDgzMi4wMDYgQyAyMjIzLjQ2NSA4MzIuMDEwLCAyMjI1Ljg0NSA4MzIuNzE0LCAyMjI3LjQ4OSA4MzMuNTcxIEMgMjIzMS4xNzUgODM1LjQ5MywgMjI0OS40OTUgODQxLjk4NywgMjI1My4yNTAgODQyLjcwMyBDIDIyNTYuNjExIDg0My4zNDQsIDIyNTYuOTk3IDg0MS4zMzIsIDIyNTMuNzUwIDg0MC4wOTAgQyAyMjUyLjUxMiA4MzkuNjE3LCAyMjUwLjY0MyA4MzguMjc4LCAyMjQ5LjU5NSA4MzcuMTE1IEMgMjI0OC41NDcgODM1Ljk1MiwgMjI0Ny4xMTQgODM1LCAyMjQ2LjQxMCA4MzUgQyAyMjQ1LjcwNiA4MzUsIDIyNDMuODYzIDgzNC40ODAsIDIyNDIuMzE1IDgzMy44NDUgQyAyMjI5LjQ5NCA4MjguNTgyLCAyMjE5LjI1NyA4MjUuMDk0LCAyMjExLjUwMCA4MjMuMzQ1IEMgMjIwNy42NTAgODIyLjQ3NiwgMjIwMy45NjEgODIxLjMzMywgMjIwMy4zMDMgODIwLjgwNCBDIDIyMDAuNjY0IDgxOC42ODUsIDIxNDMuMzg2IDgxNC44MDksIDIxMzkuNTAwIDgxNi40ODcgTSAyMTMxLjI4NSA4NjMuNjg4IEMgMjEyNy40ODIgODY5LjQ5MiwgMjEyNC44NzYgODg1LjIwNCwgMjEyNi42MzAgODkxLjc1MCBDIDIxMjcuMDczIDg5My40MDMsIDIxMjcuOTc1IDg5NCwgMjEzMC4wMjkgODk0IEMgMjEzMy4wOTQgODk0LCAyMTMzLjIyNCA4OTMuNjEyLCAyMTM0LjU0NyA4ODAuNTAwIEMgMjEzNC44ODAgODc3LjIwMCwgMjEzNS44MjEgODcyLjA4NSwgMjEzNi42MzggODY5LjEzMyBDIDIxMzcuNDU2IDg2Ni4xODEsIDIxMzcuODg1IDg2My4xNDMsIDIxMzcuNTkzIDg2Mi4zODMgQyAyMTM2LjcxMyA4NjAuMDkwLCAyMTMzLjE2MSA4NjAuODI1LCAyMTMxLjI4NSA4NjMuNjg4IE0gMjEyMy44OTQgOTA1LjE4NyBDIDIxMTkuMzU0IDkxNC4wNDUsIDIxMjAuNjIzIDkyOC4wMDcsIDIxMjYuMjc4IDkzMS40MjUgQyAyMTI5LjIxNiA5MzMuMjAxLCAyMTI5LjcxOSA5MzAuODIzLCAyMTI5LjYwNiA5MTUuNjg4IEMgMjEyOS41MTMgOTAzLjIxNSwgMjEyOS4yOTggOTAxLjQ4OSwgMjEyNy44MDMgOTAxLjIwMSBDIDIxMjYuNjUwIDkwMC45NzksIDIxMjUuMzk2IDkwMi4yNTgsIDIxMjMuODk0IDkwNS4xODcgTSAyMjY1Ljk3NSA5MDYuNzcxIEMgMjI1Ny4zMzIgOTEzLjg5NCwgMjI1My4xODkgOTE5LjQ0NSwgMjI1NC4zMTkgOTIyLjM4OSBDIDIyNTUuNDYxIDkyNS4zNjYsIDIyNTcuODY1IDkyNC4wNDQsIDIyNjYuNzA1IDkxNS41NzUgQyAyMjc0LjI4NyA5MDguMzExLCAyMjc1LjM0NyA5MDYuODk4LCAyMjc0LjM5MyA5MDUuMzI1IEMgMjI3Mi42NTAgOTAyLjQ1MywgMjI3MC44MzcgOTAyLjc2NCwgMjI2NS45NzUgOTA2Ljc3MSBNIDIxODUuNTAwIDkyOC41NjcgQyAyMTgzLjg1MCA5MjkuNDIyLCAyMTgxLjA0NyA5MzEuNTIzLCAyMTc5LjI3MiA5MzMuMjM2IEMgMjE3Ni4xNTYgOTM2LjI0MSwgMjE3NS45NzYgOTM2LjI4OCwgMjE3NC4wODUgOTM0LjU3NyBDIDIxNzEuMjQ4IDkzMi4wMTAsIDIxNzAgOTMzLjQyMSwgMjE3MCA5MzkuMTk0IEMgMjE3MCA5NTguNjI1LCAyMTc4LjY4MyA5NzAuMDYzLCAyMTgwLjAyMyA5NTIuMzk3IEMgMjE4MC4zNTggOTQ3Ljk4MCwgMjE4MS4zMzkgOTQ0LjA2MiwgMjE4Mi43NTEgOTQxLjUwMCBDIDIxODYuNjU5IDkzNC40MDgsIDIxODcuNDE2IDkzMy44MDAsIDIxOTEuNDA2IDkzNC41NDggQyAyMTk0Ljc3OCA5MzUuMTgxLCAyMTk1IDkzNS4wNjMsIDIxOTUgOTMyLjYzNyBDIDIxOTUgOTMwLjc4NSwgMjE5NC4xNjMgOTI5LjYxOCwgMjE5Mi4wNTAgOTI4LjUyNiBDIDIxODguNDk0IDkyNi42ODcsIDIxODkuMTM1IDkyNi42ODMsIDIxODUuNTAwIDkyOC41NjcgTSAyMjM1LjY1OCA5MzEuOTQ3IEMgMjIyNy41MjYgOTM5LjA2MywgMjIyNy4xNDkgOTM5LjE5OCwgMjIxNy41MDMgOTM4LjQxNSBDIDIyMDMuNTk2IDkzNy4yODYsIDIxOTguNTIxIDk0Mi45MzYsIDIyMTIuMDM0IDk0NC41MDQgQyAyMjE1LjMxMSA5NDQuODg0LCAyMjE5LjAwNyA5NDYuMDA0LCAyMjIwLjI3NCA5NDcuMDAxIEMgMjIyMy44NzcgOTQ5LjgzNSwgMjI0Ny41MDAgOTQ5LjQyOSwgMjI0Ny41MDAgOTQ2LjUzMiBDIDIyNDcuNTAwIDk0NS4xMTYsIDIyNDYuNDYxIDk0NC4yNzIsIDIyNDMuNzkyIDk0My41MjQgQyAyMjM3Ljc2NiA5NDEuODMzLCAyMjM3LjU5MiA5NDAuOTg5LCAyMjQyLjA0NCA5MzUuMDY0IEMgMjI0OC44NjIgOTI1Ljk5MSwgMjI0NC43NTUgOTIzLjk4NywgMjIzNS42NTggOTMxLjk0NyBNIDIxMDQuNTAwIDk0Mi4zMzIgQyAyMDk3Ljk0OCA5NDQuMTA4LCAyMDk2LjQ0NSA5NDQuODg0LCAyMDk2LjE5NyA5NDYuNjIzIEMgMjA5NS43NjggOTQ5LjYzNCwgMjA5Ny40NTcgOTQ5Ljk1MSwgMjEwOC42MTkgOTQ4Ljk1NCBDIDIxMTQuMDUzIDk0OC40NjgsIDIxMjEuOTMyIDk0OC4wNTUsIDIxMjYuMTI4IDk0OC4wMzYgQyAyMTM0LjAxOCA5NDcuOTk5LCAyMTM3LjUyNiA5NDYuNDY0LCAyMTM0Ljc2MiA5NDQuMjU4IEMgMjEyOC42OTggOTM5LjQxNiwgMjExNy44MTUgOTM4LjcyNCwgMjEwNC41MDAgOTQyLjMzMiBNIDIwNzEuNTAwIDk0Ni45MzcgQyAyMDYxLjk3NiA5NDcuNzcxLCAyMDUyLjY0NyA5NTIuMzU0LCAyMDUyLjE3MiA5NTYuNDMyIEMgMjA1MS43ODIgOTU5Ljc3NiwgMjA1MS4zODIgOTU5LjgwNSwgMjA2OS4xNjkgOTU1LjIyMyBDIDIwODIuMDYwIDk1MS45MDMsIDIwODMgOTUxLjUxMiwgMjA4MyA5NDkuNDc2IEMgMjA4MyA5NDguMjcyLCAyMDc5LjczOSA5NDUuNjg5LCAyMDc4LjgxNiA5NDYuMTYyIEMgMjA3OC42NDIgOTQ2LjI1MSwgMjA3NS4zNTAgOTQ2LjU5OSwgMjA3MS41MDAgOTQ2LjkzNyBNIDIyNjIuNjk3IDk0Ni43MTcgQyAyMjU1LjIyNSA5NDcuMzM0LCAyMjU1LjQ3NSA5NTMsIDIyNjIuOTczIDk1MyBDIDIyNjQuMzk4IDk1MywgMjI2Ny44MDAgOTUzLjYyNSwgMjI3MC41MzIgOTU0LjM4OSBDIDIyOTAuMDY5IDk1OS44NTIsIDIyODkuNDkyIDk1OS43NjYsIDIyOTAuNDE3IDk1Ny4zNTUgQyAyMjkxLjA2MyA5NTUuNjcyLCAyMjg4LjUwOSA5NTIsIDIyODYuNjkyIDk1MiBDIDIyODYuMTQyIDk1MiwgMjI4My40MDAgOTUwLjkyNSwgMjI4MC41OTYgOTQ5LjYxMSBDIDIyNzQuOTExIDk0Ni45NDcsIDIyNjkuODQyIDk0Ni4xMjcsIDIyNjIuNjk3IDk0Ni43MTcgTSAyMjA1LjQzOSA5NTMuNzk3IEMgMjE5My40ODcgOTYyLjQ1NSwgMjE4Ni42NDAgOTcwLjg4MCwgMjE5MC4zODcgOTcyLjMxOCBDIDIxOTMuNTcyIDk3My41NDAsIDIyMTQuNzcwIDk1NS44MzAsIDIyMTMuNzY3IDk1Mi43ODUgQyAyMjEyLjk5NiA5NTAuNDQ3LCAyMjA5LjQ3MyA5NTAuODc1LCAyMjA1LjQzOSA5NTMuNzk3IE0gMjEyMi4zMzIgOTU4LjIwNyBDIDIxMTUuNzgxIDk2Ni44MTQsIDIxMTUuMjI2IDk5NC43OTMsIDIxMjEuNTAzIDEwMDAuMDAzIEMgMjEyNC45ODAgMTAwMi44ODgsIDIxMjUuODIxIDk5OS43NjksIDIxMjYuMDMyIDk4My4xOTcgQyAyMTI2LjE0MSA5NzQuNTY0LCAyMTI2LjI5MiA5NjUuMjU5LCAyMTI2LjM2NiA5NjIuNTIxIEMgMjEyNi41MDUgOTU3LjM2NywgMjEyNC41NTcgOTU1LjI4NCwgMjEyMi4zMzIgOTU4LjIwNyBNIDIzMDEuMDAzIDk1OC40OTcgQyAyMjk5LjM0NyA5NjAuNDkyLCAyMzAwLjE4NCA5NjIuMjQyLCAyMzAzLjYyOSA5NjMuOTg2IEMgMjMwNS4yMDggOTY0Ljc4NiwgMjMwOC45NzUgOTY3LjAwOSwgMjMxMiA5NjguOTI2IEMgMjMyMy44NzIgOTc2LjQ1MiwgMjMyNy40NDUgOTc3LjYxMSwgMjMyOC42OTkgOTc0LjM0MiBDIDIzMjkuMTI1IDk3My4yMzMsIDIzMjguMzcwIDk3MS44OTMsIDIzMjYuNDE3IDk3MC4yOTEgQyAyMzI0LjgxMyA5NjguOTc0LCAyMzIyLjE1MCA5NjYuNzc2LCAyMzIwLjUwMCA5NjUuNDA3IEMgMjMxMy44NzcgOTU5LjkxMiwgMjMwMy4wMjEgOTU2LjA2NSwgMjMwMS4wMDMgOTU4LjQ5NyBNIDIwMzIgOTU5LjY5NCBDIDIwMzAuNjI1IDk1OS45MjYsIDIwMjguMDgyIDk2MC43NjUsIDIwMjYuMzQ5IDk2MS41NTggQyAyMDI0LjYxNiA5NjIuMzUxLCAyMDIyLjc5MiA5NjMsIDIwMjIuMjk1IDk2MyBDIDIwMjAuNDI0IDk2MywgMjAxNC44MTkgOTY5LjgyMSwgMjAxNS4xOTIgOTcxLjY0NCBDIDIwMTUuNjQ4IDk3My44NzUsIDIwMjAuNTQ0IDk3My43MTMsIDIwMjMuMTI2IDk3MS4zODIgQyAyMDI0LjAyMSA5NzAuNTc1LCAyMDI4LjM1MyA5NjguODA4LCAyMDMyLjc1NCA5NjcuNDU3IEMgMjA0MS42MTkgOTY0LjczNCwgMjA0NC4wMTcgOTYyLjkzMCwgMjA0MiA5NjAuNTAwIEMgMjA0MC44MDggOTU5LjA2NCwgMjAzNy4zNzQgOTU4Ljc4NywgMjAzMiA5NTkuNjk0IE0gMjE3Mi4yNzIgOTc4LjUwNyBDIDIxNjkuMzk2IDk4MC40MDMsIDIxNjYuNDExIDk4MS43MTEsIDIxNjUuNjM5IDk4MS40MTUgQyAyMTYzLjE0MyA5ODAuNDU3LCAyMTU3LjIwNCA5ODMuNzA1LCAyMTU1LjUzMCA5ODYuOTQzIEMgMjE1Mi43MDIgOTkyLjQxMSwgMjE1OC4yMzUgMTAwMCwgMjE2NS4wNDkgMTAwMCBDIDIxNjcuOTIwIDEwMDAsIDIxNzIuNTc3IDk5NC44NjMsIDIxNzMuMzkwIDk5MC44MDEgQyAyMTczLjc2MiA5ODguOTM4LCAyMTc1Ljc5NiA5ODUuNzQ1LCAyMTc4LjExNyA5ODMuMzgwIEMgMjE4NS40NjEgOTc1Ljg5OCwgMjE4MS4zODQgOTcyLjQ5OCwgMjE3Mi4yNzIgOTc4LjUwNyBNIDE5OTQuNjc2IDEwMDAuNjU3IEMgMTk5My43ODYgMTAwMS41NDgsIDE5OTUuMDIwIDEwMTIuMDExLCAxOTk2LjMxMCAxMDE0LjUwMCBDIDE5OTYuODgwIDEwMTUuNjAwLCAxOTk3Ljg5MSAxMDE4Ljk3NSwgMTk5OC41NTggMTAyMiBDIDIwMDAuNjUyIDEwMzEuNTA0LCAyMDAyLjgzOSAxMDM4LjkxMSwgMjAwNC4zOTAgMTA0MS43NTUgQyAyMDA1LjIxMyAxMDQzLjI2NSwgMjAwNy4xNDIgMTA0Ny40MjUsIDIwMDguNjc2IDEwNTEgQyAyMDExLjI3OSAxMDU3LjA2NCwgMjAxOS43MzEgMTA3Mi44ODAsIDIwMjAuOTY3IDEwNzQgQyAyMDIxLjI3MCAxMDc0LjI3NSwgMjAyMi44MjggMTA3Ni41MjUsIDIwMjQuNDI4IDEwNzkgQyAyMDMzLjU1NyAxMDkzLjExOSwgMjA1MS45NTYgMTExMi40MjAsIDIwNjcuMjMxIDExMjMuOTAxIEMgMjA3Mi40MjYgMTEyNy44MDUsIDIwNzcuMTQ0IDExMzEsIDIwNzcuNzE1IDExMzEgQyAyMDc4LjI4NyAxMTMxLCAyMDc5LjM1MiAxMTMxLjcxOSwgMjA4MC4wODEgMTEzMi41OTcgQyAyMDgxLjMwOCAxMTM0LjA3NywgMjA5Mi43ODEgMTE0MCwgMjA5NC40MTggMTE0MCBDIDIwOTQuODE3IDExNDAsIDIwOTUuNzE0IDExNDAuNTcxLCAyMDk2LjQxMSAxMTQxLjI2OCBDIDIwOTcuNzU3IDExNDIuNjE0LCAyMTIyLjE2NSAxMTUwLjY2MywgMjEzMi44NjIgMTE1My4yODkgQyAyMTQxLjU0MiAxMTU1LjQyMCwgMjE0Mi4wODMgMTE1NS4wODUsIDIxNDEuMzQ2IDExNDguMDQxIEMgMjE0MC4xNjEgMTEzNi42OTgsIDIxNDguMzU1IDExNDAuMDM4LCAyMTUwLjYzNyAxMTUxLjgyOCBDIDIxNTEuNTAyIDExNTYuMjk3LCAyMTU0Ljg3NSAxMTU3LjYyOCwgMjE1OS42MjMgMTE1NS4zNzUgQyAyMTYyLjg0NyAxMTUzLjg0NSwgMjE3NS40NzIgMTE0MC4zNDEsIDIxNzYuODAyIDExMzcgQyAyMTc3LjEzMCAxMTM2LjE3NSwgMjE3OC45MjQgMTEzMi44MDAsIDIxODAuNzg4IDExMjkuNTAwIEMgMjE4Mi42NTIgMTEyNi4yMDAsIDIxODUuMzA0IDExMjAuMTI1LCAyMTg2LjY4MSAxMTE2IEMgMjE4OC4wNTkgMTExMS44NzUsIDIxOTAuMDE0IDExMDYuNzAwLCAyMTkxLjAyNyAxMTA0LjUwMCBDIDIxOTIuMDQwIDExMDIuMzAwLCAyMTkzLjgyNiAxMDk2LjkwMCwgMjE5NC45OTcgMTA5Mi41MDAgQyAyMTk2LjE2OCAxMDg4LjEwMCwgMjE5Ny43NTkgMTA4Mi45MjUsIDIxOTguNTM0IDEwODEgQyAyMjAwLjE3MyAxMDc2LjkyNywgMjIwMy41MjEgMTA2Mi4zNjEsIDIyMDQuOTcxIDEwNTMgQyAyMjA1LjUyNCAxMDQ5LjQyNSwgMjIwNi4zODMgMTA0NS4wOTgsIDIyMDYuODgwIDEwNDMuMzg0IEMgMjIwOC41MjMgMTAzNy43MTgsIDIyMDguMjI3IDEwMzcuNjUzLCAyMTg2Ljg3MyAxMDM5LjAyMiBDIDIxNzYuMjE4IDEwMzkuNzA1LCAyMTU5LjA3NSAxMDQwLjA3MywgMjE0OC43NzggMTAzOS44MzggQyAyMTM0LjA3NSAxMDM5LjUwNCwgMjEyOS45NDkgMTAzOS42OTAsIDIxMjkuNTU5IDEwNDAuNzA2IEMgMjEyOC43MzkgMTA0Mi44NDQsIDIxMjQuNTA3IDEwNDIuMTY4LCAyMTIyIDEwMzkuNTAwIEMgMjEyMC4wNjIgMTAzNy40MzcsIDIxMTguNzE2IDEwMzcsIDIxMTQuMjk0IDEwMzcgQyAyMTExLjM0NyAxMDM3LCAyMTA3LjQ0NCAxMDM2LjM3NywgMjEwNS42MjEgMTAzNS42MTUgQyAyMTAzLjc5NyAxMDM0Ljg1MywgMjA5OS44NzQgMTAzMy45MjMsIDIwOTYuOTAzIDEwMzMuNTQ4IEMgMjA4OS4xNjIgMTAzMi41NzEsIDIwNjcuMzUyIDEwMjguMTA5LCAyMDY0LjcyNCAxMDI2Ljk2NSBDIDIwNjMuNTAxIDEwMjYuNDMyLCAyMDU5LjU3NSAxMDI1LjM1NSwgMjA1NiAxMDI0LjU3MiBDIDIwNDYuMjY2IDEwMjIuNDM4LCAyMDM4LjU2MCAxMDIwLjE3MywgMjAzNS4zNTkgMTAxOC41MDMgQyAyMDMzLjc4NyAxMDE3LjY4MywgMjAzMS42NDkgMTAxNy4wMTAsIDIwMzAuNjEwIDEwMTcuMDA2IEMgMjAyOS41NzAgMTAxNy4wMDMsIDIwMjYuNjQ1IDEwMTYuMDM4LCAyMDI0LjExMCAxMDE0Ljg2MiBDIDIwMTAuMDgzIDEwMDguMzU2LCAyMDAwLjI5OCAxMDAzLjI5NiwgMTk5OC43NTEgMTAwMS43NTAgQyAxOTk2Ljg5MyA5OTkuODk0LCAxOTk1Ljc0NyA5OTkuNTg2LCAxOTk0LjY3NiAxMDAwLjY1NyBNIDIzMjkuNDkxIDEwMDYuMDE0IEMgMjMyOS4xNDYgMTAwNi41NzIsIDIzMjcuMjA3IDEwMDcuOTI3LCAyMzI1LjE4MiAxMDA5LjAyNSBDIDIzMjMuMTU3IDEwMTAuMTIzLCAyMzIwLjgyNSAxMDExLjQwMCwgMjMyMCAxMDExLjg2MyBDIDIzMTguNTQ0IDEwMTIuNjgwLCAyMzEyLjA3OSAxMDE1LjY4MCwgMjMwNyAxMDE3Ljg5NSBDIDIzMDUuNjI1IDEwMTguNDk1LCAyMzAzLjgyNSAxMDE5LjM3NCwgMjMwMyAxMDE5Ljg0OSBDIDIzMDAuNTY5IDEwMjEuMjQ4LCAyMjg4LjY2MCAxMDI1LCAyMjg2LjY1MSAxMDI1IEMgMjI4NS42MzQgMTAyNSwgMjI4My4zODQgMTAyNS42NTAsIDIyODEuNjUxIDEwMjYuNDQ2IEMgMjI3OC4wNTkgMTAyOC4wOTMsIDIyNjYuNDEyIDEwMzAuMjkzLCAyMjQ3LjM3MiAxMDMyLjkyMCBDIDIyNDAuMTUxIDEwMzMuOTE2LCAyMjMzLjY3NSAxMDM1LjA4MywgMjIzMi45ODAgMTAzNS41MTIgQyAyMjMyLjI4NSAxMDM1Ljk0MiwgMjIyOC4wNjggMTAzNi41NjUsIDIyMjMuNjA4IDEwMzYuODk3IEwgMjIxNS41MDAgMTAzNy41MDAgMjIxNC4zMzQgMTA0NiBDIDIyMTIuNTU3IDEwNTguOTQ2LCAyMjA2LjgwMiAxMDgzLjIzNSwgMjIwNC40MzYgMTA4Ny43NzAgQyAyMjAzLjY1MyAxMDg5LjI3MiwgMjIwMy4wMTAgMTA5MS4wNTksIDIyMDMuMDA2IDEwOTEuNzQxIEMgMjIwMi45OTkgMTA5My4yMDUsIDIxOTguMjUxIDExMDcuNzk1LCAyMTk3LjA0MiAxMTEwLjA3MSBDIDIxOTYuNTgzIDExMTAuOTM0LCAyMTk0Ljk2MSAxMTE0Ljc1OSwgMjE5My40MzggMTExOC41NzEgQyAyMTg3Ljc2NyAxMTMyLjc2NiwgMjE4MS42NjkgMTE0Mi4yOTcsIDIxNzIuMjUwIDExNTEuNjg4IEMgMjE2OS45MTIgMTE1NC4wMTksIDIxNjggMTE1Ni4zOTIsIDIxNjggMTE1Ni45NjMgQyAyMTY4IDExNjAuNzAxLCAyMjEzLjAzOCAxMTU0LjE3MywgMjIyNS41MDAgMTE0OC42MjggQyAyMjI3LjE1MCAxMTQ3Ljg5NCwgMjIzMS4yMDAgMTE0Ni4yNTQsIDIyMzQuNTAwIDExNDQuOTgzIEMgMjIzNy44MDAgMTE0My43MTMsIDIyNDAuOTc3IDExNDIuMzEyLCAyMjQxLjU2MSAxMTQxLjg3MSBDIDIyNDIuMTQ0IDExNDEuNDMwLCAyMjQ1LjUyNyAxMTM5LjU5MSwgMjI0OS4wNzkgMTEzNy43ODUgQyAyMjUyLjYzMSAxMTM1Ljk3OCwgMjI1Ni43NzUgMTEzMy42MDAsIDIyNTguMjg4IDExMzIuNTAwIEMgMjI3Mi4xODcgMTEyMi4zOTMsIDIyNzYuNjIxIDExMTguNzg2LCAyMjg0IDExMTEuNTgyIEMgMjI5MS43ODYgMTEwMy45ODIsIDIzMDQuNzU0IDEwODguMDc0LCAyMzA4LjExNiAxMDgyIEMgMjMwOC44NzcgMTA4MC42MjUsIDIzMTAuMDExIDEwNzguODI1LCAyMzEwLjYzNSAxMDc4IEMgMjMxNC4zNzIgMTA3My4wNTksIDIzMjQuMDQxIDEwNTIuMDU3LCAyMzI1LjU5NiAxMDQ1LjUwMCBDIDIzMjUuOTg4IDEwNDMuODUwLCAyMzI2LjYzMSAxMDQyLjI3NSwgMjMyNy4wMjUgMTA0MiBDIDIzMjguODU1IDEwNDAuNzI0LCAyMzM1LjU4MCAxMDA3Ljc0OCwgMjMzNC40MDAgMTAwNS44MzggQyAyMzMzLjY3NiAxMDA0LjY2NywgMjMzMC4yNDggMTAwNC43OTAsIDIzMjkuNDkxIDEwMDYuMDE0IE0gMjEyMi4wMzUgMTA1NS45MzQgQyAyMTE4LjcyNCAxMDYyLjEyMSwgMjEyMy4xNjggMTA5MS45NzYsIDIxMjcuNjU3IDEwOTMuNjk4IEMgMjEzMC45MjcgMTA5NC45NTMsIDIxMzEuNDUwIDEwOTIuNDAwLCAyMTMwLjEwNCAxMDgxLjc1MCBDIDIxMjkuMzkxIDEwNzYuMTEzLCAyMTI4LjQzNyAxMDY3LjkwMCwgMjEyNy45ODQgMTA2My41MDAgQyAyMTI3LjUzMCAxMDU5LjEwMCwgMjEyNy4xMjMgMTA1NS4xNjIsIDIxMjcuMDgwIDEwNTQuNzUwIEMgMjEyNi45MTMgMTA1My4xNzYsIDIxMjMuMDIzIDEwNTQuMDg5LCAyMTIyLjAzNSAxMDU1LjkzNCBNIDIxMjkuNTk1IDExMDkuMzQzIEMgMjEyOC4yNTEgMTExNi41MDksIDIxMzYuMjQ3IDExMzUuMzkyLCAyMTQwLjM3NiAxMTM0LjgwMyBDIDIxNDMuMjgzIDExMzQuMzg4LCAyMTQzLjU0MiAxMTMxLjE4MCwgMjE0MS4xNDMgMTEyNS4zMjQgQyAyMTQwLjA1NSAxMTIyLjY3MSwgMjEzOC4yMTUgMTExNy4yMzcsIDIxMzcuMDU0IDExMTMuMjUwIEMgMjEzNS4yMDMgMTEwNi44OTUsIDIxMzQuNjUxIDExMDYsIDIxMzIuNTgzIDExMDYgQyAyMTMwLjY5OCAxMTA2LCAyMTMwLjA5NiAxMTA2LjY3NCwgMjEyOS41OTUgMTEwOS4zNDMgTSAxNDEwIDExMTUuMTUxIEMgMTMzOS45MzQgMTEyMi40NTAsIDEyODAuNDQ5IDExODAuNDAwLCAxMjcyLjA5NCAxMjQ5LjUwMCBDIDEyNjkuMjEyIDEyNzMuMzM0LCAxMjcxLjgzOCAxMzA2LjkwMywgMTI3Ny41ODAgMTMxOS42NTEgQyAxMjc4LjM2MSAxMzIxLjM4NCwgMTI3OSAxMzIzLjQ1MCwgMTI3OSAxMzI0LjI0MyBDIDEyNzkgMTMyNi4yNjcsIDEyODguNjkxIDEzNDUuNTg4LCAxMjkyLjQxMCAxMzUwLjk3OCBDIDEyOTQuMTEwIDEzNTMuNDQxLCAxMjk1LjcyNSAxMzU2LjAwMywgMTI5NiAxMzU2LjY3MCBDIDEyOTkuMzk1IDEzNjQuOTA2LCAxMzMwLjg2NCAxMzkzLjg5MCwgMTM0NC4wMTEgMTQwMC44OTAgQyAxMzQ2LjQ4MCAxNDAyLjIwNSwgMTM1MC4wNzUgMTQwNC4yMjYsIDEzNTIgMTQwNS4zODEgQyAxMzU3LjYyNCAxNDA4Ljc1NSwgMTM2OS45MzYgMTQxMy44NjYsIDEzNzcuNTAwIDE0MTUuOTY3IEMgMTQyOC44NDkgMTQzMC4yMjUsIDE0ODIuODA1IDE0MjEuMDQ0LCAxNTA5LjUwMCAxMzkzLjUwNSBDIDE1MTguMzQ5IDEzODQuMzc3LCAxNTE5Ljg4NiAxMzc5LjE1MSwgMTUyMC4wODYgMTM1Ny41MTQgQyAxNTIwLjI5NyAxMzM0LjYxMiwgMTUyMi40MjQgMTMyNS40MzQsIDE1MjkuMjQxIDEzMTggQyAxNTMxLjQ5NCAxMzE1LjU0MywgMTUzOS4zNTQgMTMxMCwgMTU0MC41ODUgMTMxMCBDIDE1NDEuMzc2IDEzMTAsIDE1NDkuMjQ5IDEzMDMuOTAzLCAxNTUwLjIzNSAxMzAyLjUyNiBDIDE1NTEuNjc4IDEzMDAuNTEwLCAxNTUwLjk2MCAxMjk3LjEwNSwgMTU0OC40NjUgMTI5NC4xNDAgQyAxNTQ0LjM4NyAxMjg5LjI5NSwgMTUzOC43NzEgMTI4OC42NjAsIDE1MTguNTAwIDEyOTAuNzUxIEMgMTUwNi43NTYgMTI5MS45NjMsIDE0OTguMjU0IDEyOTIuMzAxLCAxNDkxIDEyOTEuODQ0IEMgMTQ1My41NjEgMTI4OS40ODQsIDE0NTMuNzEyIDEyODkuNDgzLCAxNDUwLjU5NiAxMjkyLjE2NCBDIDE0NDguMzIyIDEyOTQuMTIwLCAxNDQ3LjY0MSAxMjk1LjY4NSwgMTQ0Ny4yMzggMTI5OS44NzUgQyAxNDQ2LjQyNiAxMzA4LjMyNiwgMTQ0OS4zMDIgMTMxMS40NzYsIDE0NjAuMDQ2IDEzMTMuOTA4IEMgMTQ2Ni4zNzkgMTMxNS4zNDIsIDE0NzQuMTgyIDEzMTkuMzM2LCAxNDc3Ljg4OCAxMzIzLjA0MiBDIDE0ODMuNDYxIDEzMjguNjE1LCAxNDg0LjI5MyAxMzMxLjgzNiwgMTQ4NC43NzAgMTM0OS42ODggQyAxNDg1LjI2MyAxMzY4LjEzNywgMTQ4My44MzQgMTM3My40MTUsIDE0NzYuMTk4IDEzODEuMzM2IEMgMTQ3Mi44NDUgMTM4NC44MTQsIDE0NjMuMTAwIDEzOTIsIDE0NjEuNzM2IDEzOTIgQyAxNDYxLjQyOSAxMzkyLCAxNDU3Ljg3NiAxMzkzLjUzMiwgMTQ1My44MzkgMTM5NS40MDUgQyAxNDMwLjM0OSAxNDA2LjMwMiwgMTM5NS44MDUgMTQwMi41MTksIDEzNzEuODk4IDEzODYuNDMwIEMgMTM2Mi4wNjIgMTM3OS44MTEsIDEzNDMgMTM2MC4wNzQsIDEzNDMgMTM1Ni41MDkgQyAxMzQzIDEzNTYuMTU2LCAxMzQxLjkyOCAxMzU0LjQzNCwgMTM0MC42MTkgMTM1Mi42ODMgQyAxMzE1LjM2OCAxMzE4LjkyOSwgMTMwOC45MDYgMTI0OS44MjQsIDEzMjYuNzE5IDEyMDQuMDQ1IEMgMTMyOS4xOTAgMTE5Ny42OTUsIDEzMzEuNzQxIDExOTEuODI1LCAxMzMyLjM4NyAxMTkxIEMgMTMzMy4wMzQgMTE5MC4xNzUsIDEzMzQuNjQ4IDExODcuNDc1LCAxMzM1Ljk3NCAxMTg1IEMgMTM0OS42NTAgMTE1OS40NjksIDEzNzUuMDU5IDExNDEuMDM2LCAxNDAzIDExMzYuMzc2IEMgMTQzOS4wNTEgMTEzMC4zNjQsIDE0NzAuNDQ4IDExMzkuNjEyLCAxNDkwLjIyNyAxMTYyLjA2OCBDIDE1MDAuNTQyIDExNzMuNzgwLCAxNTAzLjUyNCAxMTgxLjYxOSwgMTUwMi42NjEgMTE5NC43NTUgQyAxNTAyLjMwNCAxMjAwLjE4NSwgMTUwMi40NDggMTIwNC45NjksIDE1MDIuOTk5IDEyMDUuOTk4IEMgMTUwNC4wMjYgMTIwNy45MTcsIDE1MDkuMjYzIDEyMTAuMTU5LCAxNTExLjI3OCAxMjA5LjU0MSBDIDE1MTEuOTUwIDEyMDkuMzM1LCAxNTEzLjczMiAxMjA4Ljg5NywgMTUxNS4yMzcgMTIwOC41NjggQyAxNTE4LjY5OCAxMjA3LjgxMCwgMTUyMC44OTcgMTIwNC40NjQsIDE1MjIuNzAxIDExOTcuMjEyIEMgMTUyNy40MjIgMTE3OC4yMzQsIDE1MjkuMTg4IDExNjkuNzEzLCAxNTI5LjY4OCAxMTYzLjQ5NiBMIDE1MzAuMjUyIDExNTYuNDkxIDE1MjMuNjY5IDExNDkuOTk2IEMgMTUxNS41MjYgMTE0MS45NjAsIDE1MTAuNDQ0IDExMzcuNzU2LCAxNTA2LjM0MCAxMTM1LjY1NyBDIDE1MDQuNjAzIDExMzQuNzY5LCAxNTAzLjAyOCAxMTMzLjYyNywgMTUwMi44NDAgMTEzMy4xMTkgQyAxNTAyLjUyNSAxMTMyLjI2MiwgMTQ5MC43ODQgMTEyNi41MjIsIDE0ODEuNTAwIDExMjIuNjg0IEMgMTQ2NC43MDEgMTExNS43NDEsIDE0MzQuNjkyIDExMTIuNTc5LCAxNDEwIDExMTUuMTUxIi8+PHBhdGggZmlsbD0iIzIxMGU0ZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNIDE3OTUuNTAwIDEwMTcuMDAyIEMgMTc3Ny41NzAgMTAxOS42OTgsIDE3NjYuMDQyIDEwMjYuOTMzLCAxNzY3LjQzNSAxMDM0LjYxNCBDIDE3NjcuOTc1IDEwMzcuNTk0LCAxNzY5LjExNCAxMDM5LCAxNzc3LjM3OCAxMDQ2Ljg4OSBDIDE3OTIuMzY3IDEwNjEuMTk3LCAxNzkzLjQzNyAxMDY5Ljk1MCwgMTc4NS4wOTYgMTExMCBDIDE3ODQuMDA4IDExMTUuMjI1LCAxNzgxLjkzMiAxMTIzLjc3NSwgMTc4MC40ODIgMTEyOSBDIDE3NzkuMDMyIDExMzQuMjI1LCAxNzc3LjYxNCAxMTM5LjQwMCwgMTc3Ny4zMzEgMTE0MC41MDAgQyAxNzc2Ljg3MyAxMTQyLjI4MywgMTc3NC42MjYgMTE1MC40ODgsIDE3NzAuNDg3IDExNjUuNTAwIEMgMTc2OS43MjkgMTE2OC4yNTAsIDE3NjcuOTkyIDExNzQuMzI1LCAxNzY2LjYyOCAxMTc5IEMgMTc2NS4yNjQgMTE4My42NzUsIDE3NjEuNjA3IDExOTYuNzI1LCAxNzU4LjUwMyAxMjA4IEMgMTc1NS4zOTkgMTIxOS4yNzUsIDE3NTAuODM4IDEyMzUuNzAwLCAxNzQ4LjM2OCAxMjQ0LjUwMCBDIDE3MzguNjQzIDEyNzkuMTUzLCAxNzM3LjAxMyAxMjg1LjAwNywgMTczMy4xOTYgMTI5OSBDIDE3MjIuNTk2IDEzMzcuODU4LCAxNzE5LjA3MiAxMzU3LjI5NiwgMTcxOS4wNTcgMTM3NyBDIDE3MTkuMDQyIDEzOTUuOTQ4LCAxNzIyLjI4OCAxNDAzLjc3NSwgMTczMyAxNDEwLjYyMyBMIDE3MzcuNTAwIDE0MTMuNTAwIDE3NTkgMTQxMy40NzkgQyAxNzk0Ljk1NSAxNDEzLjQ0NSwgMTgxOS41NTUgMTQwNy4xNDksIDE4NDguNzg2IDEzOTAuNTAwIEMgMTg0OS43NTEgMTM4OS45NTAsIDE4NTEuOTUyIDEzODguNDg3LCAxODUzLjY3NSAxMzg3LjI1MCBDIDE4NTUuMzk5IDEzODYuMDEzLCAxODU3LjE0NSAxMzg1LCAxODU3LjU1NSAxMzg1IEMgMTg1OS4yNTIgMTM4NSwgMTg3Ny40MjYgMTM2OS4zMTksIDE4ODQuOTgzIDEzNjEuMzM3IEMgMTg5Mi45MzggMTM1Mi45MzIsIDE5MDQuOTU4IDEzMzUuOTY5LCAxOTA2LjQ3OSAxMzMxIEMgMTkwNi45MDAgMTMyOS42MjUsIDE5MDcuNjAwIDEzMjguMDUwLCAxOTA4LjAzNCAxMzI3LjUwMCBDIDE5MTQuMDAxIDEzMTkuOTM3LCAxOTE5Ljk1OSAxMjg2LjE1NSwgMTkxOC41MjYgMTI2OC4wMDEgQyAxOTE2LjI3MyAxMjM5LjQ1MSwgMTkwNC45MDUgMTIyMy4wMDcsIDE4ODQuMjQxIDEyMTguNDEwIEMgMTg2Ny40ODYgMTIxNC42ODMsIDE4NTUuMjgwIDEyMTkuNDc1LCAxODI1LjY2NSAxMjQxLjQwNyBDIDE4MDYuOTY4IDEyNTUuMjU0LCAxNzk3LjkxOSAxMjYwLjMwNiwgMTc5MC45MDYgMTI2MC44MTMgQyAxNzgyLjEyNCAxMjYxLjQ0OCwgMTc4MC41NTkgMTI1OS43NzEsIDE3ODEuNDAzIDEyNTAuNjI3IEMgMTc4MS45NjggMTI0NC40OTksIDE3ODkuNTcxIDEyMTIuMzExLCAxNzk5LjUwMiAxMTc0LjAwNSBDIDE4MDEuNDI2IDExNjYuNTgyLCAxODAzIDExNTkuMDgyLCAxODAzIDExNTcuMzM4IEMgMTgwMyAxMTU1LjU5NCwgMTgwMy40NDEgMTE1NC4wMTcsIDE4MDMuOTc5IDExNTMuODMzIEMgMTgwNC41MTggMTE1My42NTAsIDE4MDUuOTA2IDExNDkuOTAwLCAxODA3LjA2NSAxMTQ1LjUwMCBDIDE4MTguODc2IDExMDAuNjU0LCAxODIzLjA0MCAxMDg3LjAyOCwgMTgyOS45ODYgMTA3MC41MDAgQyAxODQwLjYwMyAxMDQ1LjI0MSwgMTgzOS40MzEgMTAzMC42MTksIDE4MjYuMTA3IDEwMjIuMDY4IEMgMTgxOC42NzMgMTAxNy4yOTgsIDE4MDYuNzAzIDEwMTUuMzE3LCAxNzk1LjUwMCAxMDE3LjAwMiBNIDk1NS42NDMgMTE3NC45NzggQyA5NDkuNzIwIDExNzYuODU3LCA5NDcuMzM0IDExODAuNTI4LCA5NDEuOTgyIDExOTYgQyA5MzUuNjA4IDEyMTQuNDI0LCA5MzIuMzQyIDEyMTcuNTE5LCA5MTguMjM1IDEyMTguNDk5IEMgOTAzLjU1OCAxMjE5LjUxOSwgOTAwLjUyMSAxMjIwLjA5MiwgODk2Ljc3OCAxMjIyLjU0OSBDIDg4OS4zMjYgMTIyNy40MzksIDg4Ny4wMjcgMTIzOC4yMTAsIDg5Mi41MDAgMTI0Mi41OTAgQyA4OTUuMjU4IDEyNDQuNzk2LCA4OTYuMzkwIDEyNDQuOTkwLCA5MDYuNTI3IDEyNDQuOTk1IEMgOTI0LjA2MCAxMjQ1LjAwMywgOTI0Ljg2MiAxMjQ2LjkxMCwgOTE3LjAzOCAxMjcwIEMgOTE2LjAxMyAxMjczLjAyNSwgOTEyLjQwNiAxMjg1LjQwMCwgOTA5LjAyMiAxMjk3LjUwMCBDIDkwNS42MzggMTMwOS42MDAsIDkwMi4wMjcgMTMyMi40MjUsIDkwMC45OTggMTMyNiBDIDg5NC40NTYgMTM0OC43MTEsIDg4OCAxMzc4Ljc3MSwgODg4IDEzODYuNTE1IEMgODg4IDE0MDQuNzcwLCA5MDguNDc2IDE0MTcuNzI5LCA5MzEuNjI4IDE0MTQuMTI4IEMgOTQxLjA3OSAxNDEyLjY1OCwgOTU0LjYwOCAxNDA3LjAwMywgOTU0LjIwNiAxNDA0LjY5MCBDIDk1My45OTkgMTQwMy40OTcsIDk1NC42MDggMTQwMywgOTU2LjI3NiAxNDAzIEMgOTYzLjkwMCAxNDAzLCA5ODMuMDAzIDEzNzYuMDI0LCA5ODYuMjEyIDEzNjAuNzI3IEMgOTg4LjE5MSAxMzUxLjI5MSwgOTgyLjUxOSAxMzQ0LjYyOSwgOTc0LjA4NSAxMzQ2LjQ4MSBDIDk3MC42NTAgMTM0Ny4yMzYsIDk2Mi44NzEgMTM1NS4xNTUsIDk1Ny44NTggMTM2MyBDIDk0OC40MTQgMTM3Ny43ODAsIDkzNy4xNDkgMTM4NC4xNTUsIDkyOC45OTAgMTM3OS4zMzUgQyA5MjIuMzk2IDEzNzUuNDQwLCA5MjIuNDgxIDEzNzAuMTMxLCA5MjkuNTY5IDEzNDIuODk3IEMgOTMyLjYzMyAxMzMxLjEyOSwgOTM1Ljk4MiAxMzE4LjEyNSwgOTM3LjAxMyAxMzE0IEMgOTQ5Ljg0NCAxMjYyLjY3MSwgOTUzLjI1NiAxMjUxLjkwNSwgOTU4LjA2NyAxMjQ3LjU1OCBDIDk2My44MDYgMTI0Mi4zNzMsIDk2Ny44MTYgMTI0MS42NjgsIDk4My42NzQgMTI0My4wNTEgQyA5OTcuNzAwIDEyNDQuMjc1LCAxMDAxLjA0MyAxMjQ0LjA3OCwgMTAwOS42MzYgMTI0MS41MTkgQyAxMDE4LjczNyAxMjM4LjgxMCwgMTAyNC45NDkgMTIyOS4xMjAsIDEwMjIuMDU5IDEyMjIuMTQyIEMgMTAyMC4yNjYgMTIxNy44MTQsIDEwMTcuODIwIDEyMTcuMTk3LCAxMDA2IDEyMTguMDkyIEMgOTgzLjI0NCAxMjE5LjgxNiwgOTc1Ljg1MSAxMjE5LjM3MCwgOTcyLjIyMyAxMjE2LjA1NiBDIDk2OS42NzggMTIxMy43MzIsIDk2OSAxMjEyLjMxNiwgOTY5IDEyMDkuMzI4IEMgOTY5IDEyMDUuNzU4LCA5NzMuMjA0IDExOTIuODg4LCA5NzUuMjA4IDExOTAuMzE5IEMgOTc1LjcxNSAxMTg5LjY3MCwgOTc2LjM3NiAxMTg2Ljc0NSwgOTc2LjY3NiAxMTgzLjgxOSBDIDk3Ny40NDEgMTE3Ni4zNjgsIDk3NS40MTAgMTE3NC42MTMsIDk2NS42NjIgMTE3NC4zMDEgQyA5NjEuNzIzIDExNzQuMTc1LCA5NTcuMjE0IDExNzQuNDgwLCA5NTUuNjQzIDExNzQuOTc4IE0gMTIwOSAxMjAzLjc0MCBDIDEyMDguMTc1IDEyMDQuMDYwLCAxMjA1LjI1MCAxMjA1Ljk2MSwgMTIwMi41MDAgMTIwNy45NjQgQyAxMTk1Ljk1OSAxMjEyLjcyOCwgMTE5MS42MTIgMTIxNC42NjcsIDExODUuNTAwIDEyMTUuNTQ3IEMgMTE3OS4yMTggMTIxNi40NTMsIDExNjEuNDEzIDEyMjAuMzM4LCAxMTUzLjUxMCAxMjIyLjUyOCBDIDExMjkuODk3IDEyMjkuMDcxLCAxMTAxLjY3MSAxMjUxLjQ5MywgMTA3Ni43NTUgMTI4My41MDAgQyAxMDY2LjQ2MiAxMjk2LjcyMSwgMTA1Ni4wNjAgMTMxMy4yNDAsIDEwNDkuOTkyIDEzMjYgQyAxMDQ4LjI5MSAxMzI5LjU3NSwgMTA0Ni4wMjMgMTMzNC4xMzYsIDEwNDQuOTUwIDEzMzYuMTM2IEMgMTA0My44NzggMTMzOC4xMzYsIDEwNDMgMTM0MC4zMTgsIDEwNDMgMTM0MC45ODUgQyAxMDQzIDEzNDEuNjUyLCAxMDQyLjM2OCAxMzQzLjYxNiwgMTA0MS41OTUgMTM0NS4zNDkgQyAxMDM1Ljg0NiAxMzU4LjI0NywgMTAzMy42MzQgMTM4NC44OTAsIDEwMzcuNTQyIDEzOTQuMTc2IEMgMTA0Mi44MzYgMTQwNi43NTIsIDEwNTAuNTUzIDE0MTIuOTY3LCAxMDYxLjgyNSAxNDEzLjcyOSBDIDEwNzQuMTA5IDE0MTQuNTYwLCAxMDg2LjczMyAxNDA2LjE1NCwgMTExNSAxMzc4LjMyMSBDIDExMjQuMDc1IDEzNjkuMzg1LCAxMTMyLjk2MyAxMzYwLjc4MCwgMTEzNC43NTAgMTM1OS4xOTggQyAxMTM2LjUzNyAxMzU3LjYxNiwgMTEzOC4wMTEgMTM1NS45MTIsIDExMzguMDI1IDEzNTUuNDExIEMgMTEzOC4wNzAgMTM1My43NDEsIDExNDUuMTg5IDEzNTAuNzg5LCAxMTQ2LjM1NiAxMzUxLjk1NiBDIDExNDcuNzU0IDEzNTMuMzU0LCAxMTQ3LjMxNSAxMzYzLjM3MywgMTE0NS40NzEgMTM3Mi4xMzkgQyAxMTQyLjc5NiAxMzg0Ljg1NSwgMTE0My40MzggMTM5NS42NDksIDExNDcuMjUwIDE0MDIuMDI1IEMgMTE1My43ODMgMTQxMi45NTQsIDExNjUuOTE5IDE0MTUuNjQ5LCAxMTc5LjMxMiAxNDA5LjE0NiBDIDExODMuMDU5IDE0MDcuMzI3LCAxMTg2LjM3MCAxNDA1LjIwMCwgMTE4Ni42NjkgMTQwNC40MTkgQyAxMTg2Ljk2OSAxNDAzLjYzOSwgMTE4Ny44OTggMTQwMywgMTE4OC43MzQgMTQwMyBDIDExOTAuNjUzIDE0MDMsIDEyMTMuMDc1IDEzODAuNTIyLCAxMjE5LjIxNiAxMzcyLjQ0MyBDIDEyMzAuNDU2IDEzNTcuNjU1LCAxMjM0LjEyNyAxMzQyLCAxMjI2LjM1NSAxMzQyIEMgMTIyNC4yNDEgMTM0MiwgMTIyMC44NDcgMTM0NC43ODksIDEyMTAuNTgwIDEzNTQuOTY3IEMgMTE5MC45NDMgMTM3NC40MzQsIDExODguNDY3IDEzNzUuODkzLCAxMTgwLjYyMCAxMzcyLjYxNSBDIDExNjkuNzQxIDEzNjguMDY5LCAxMTcwLjIyNiAxMzQ3Ljk4OCwgMTE4Mi4wNzUgMTMxMi41MDAgQyAxMTg0LjI3OSAxMzA1LjkwMCwgMTE4Ni41MDAgMTI5OS42MDAsIDExODcuMDEyIDEyOTguNTAwIEMgMTE4Ny41MjQgMTI5Ny40MDAsIDExODkuNTY5IDEyOTIsIDExOTEuNTU3IDEyODYuNTAwIEMgMTE5My41NDUgMTI4MSwgMTE5NS43NzQgMTI3NS4xNTAsIDExOTYuNTEwIDEyNzMuNTAwIEMgMTE5Ny4yNDYgMTI3MS44NTAsIDExOTguODQwIDEyNjcuODAwLCAxMjAwLjA1MiAxMjY0LjUwMCBDIDEyMDEuMjY1IDEyNjEuMjAwLCAxMjAzLjA1NyAxMjU2LjcwMCwgMTIwNC4wMzYgMTI1NC41MDAgQyAxMjA2LjA0OSAxMjQ5Ljk3NiwgMTIxMC4wMDIgMTIzOC41MjAsIDEyMTAuNTkwIDEyMzUuNTAzIEMgMTIxMC44MDUgMTIzNC40MDUsIDEyMTEuNDM1IDEyMzMuMzU1LCAxMjExLjk5MCAxMjMzLjE3MCBDIDEyMTIuNTQ2IDEyMzIuOTg1LCAxMjEzLjAwMyAxMjMyLjMwOCwgMTIxMy4wMDYgMTIzMS42NjcgQyAxMjEzLjAxMCAxMjMxLjAyNSwgMTIxMy42ODcgMTIyOS4yMDcsIDEyMTQuNTExIDEyMjcuNjI3IEMgMTIxNi4zNDEgMTIyNC4xMTgsIDEyMTkgMTIxNC4xMTUsIDEyMTkgMTIxMC43NDEgQyAxMjE5IDEyMDUuNDUxLCAxMjEzLjg2MSAxMjAxLjg1NCwgMTIwOSAxMjAzLjc0MCBNIDIyOTQuMjIyIDEyMTAuNDczIEMgMjI4Ni40MDQgMTIxNS4xODYsIDIyODMuNzA5IDEyMTYuMjMwLCAyMjc0LjgyMSAxMjE3Ljk4NCBDIDIyNjkuMTQ1IDEyMTkuMTA1LCAyMjYwLjkwMCAxMjIwLjczNywgMjI1Ni41MDAgMTIyMS42MTAgQyAyMjQ1Ljc3OSAxMjIzLjczOSwgMjIzNS4yNDggMTIyNy40MDMsIDIyMjcuODc2IDEyMzEuNTcwIEMgMjIyNC41MzkgMTIzMy40NTYsIDIyMjEuNTU2IDEyMzUsIDIyMjEuMjQ4IDEyMzUgQyAyMjIwLjk0MSAxMjM1LCAyMjE5LjIxNCAxMjM2LjEyNSwgMjIxNy40MTEgMTIzNy41MDAgQyAyMjE1LjYwOCAxMjM4Ljg3NSwgMjIxMy42OTEgMTI0MCwgMjIxMy4xNTAgMTI0MCBDIDIyMTIuNjA5IDEyNDAsIDIyMTIuMDE3IDEyNDAuMzM5LCAyMjExLjgzMyAxMjQwLjc1MiBDIDIyMTEuNjUwIDEyNDEuMTY2LCAyMjA4LjM4OSAxMjQzLjkzMSwgMjIwNC41ODcgMTI0Ni44OTcgQyAyMTcyLjMwNiAxMjcyLjA3OSwgMjEzOC4zNTEgMTMyMS42MDYsIDIxMjguNzk0IDEzNTcuNDQ5IEMgMjEyNS4yODIgMTM3MC42MjIsIDIxMjUuNTUxIDEzOTAuNTY4LCAyMTI5LjM0NSAxMzk4LjI5NCBDIDIxMzQuNDExIDE0MDguNjEyLCAyMTQxLjM2OSAxNDEzLjg2MCwgMjE1MS4xNTYgMTQxNC43NDggQyAyMTY0LjEwOCAxNDE1LjkyMiwgMjE3Ni45NzkgMTQwNy40OTcsIDIyMDcuNDc2IDEzNzcuODgwIEMgMjIzNS42MzMgMTM1MC41MzUsIDIyMzcuMjQxIDEzNDkuNDkwLCAyMjM3LjgwMiAxMzU4LjE3MCBDIDIyMzcuOTY3IDEzNjAuNzM5LCAyMjM3LjE4MCAxMzY3LjYyNCwgMjIzNi4wNTIgMTM3My40NzEgQyAyMjM0LjkyMyAxMzc5LjMxOCwgMjIzNCAxMzg2LjcyMiwgMjIzNCAxMzg5LjkyNSBDIDIyMzQgMTQwNy4xNjYsIDIyNDYuNzgzIDE0MTcuODUzLCAyMjYyLjYzMyAxNDEzLjg2MiBDIDIyNzcuOTI0IDE0MTAuMDEzLCAyMzA2LjQ4MiAxMzgzLjQzNiwgMjMxNy4wNTUgMTM2My4yMTYgQyAyMzIyLjg4MCAxMzUyLjA3NywgMjMyMi4wMjYgMTM0Mi4wNzUsIDIzMTUuNDYzIDEzNDQuNTc4IEMgMjMxNC4xMzMgMTM0NS4wODUsIDIzMDcuMDAxIDEzNTEuMzUwLCAyMjk5LjYxNCAxMzU4LjUwMCBDIDIyODUuMDIwIDEzNzIuNjI2LCAyMjg0LjM5NCAxMzczLjE4NCwgMjI4MS4yNTMgMTM3NC44NjUgQyAyMjc1Ljg4NyAxMzc3LjczNiwgMjI2OC4wODkgMTM3NC40OTcsIDIyNjQuNjc5IDEzNjcuOTgwIEMgMjI2MC4zNTIgMTM1OS43MTMsIDIyNjUuNDY4IDEzMzMuNzg5LCAyMjc3Ljc5OCAxMzAxLjUwMCBDIDIyODAuNzkxIDEyOTMuNjYzLCAyMjkwLjc1MiAxMjY4LjQ3MSwgMjI5NC45OTkgMTI1OCBDIDIyOTcuMTE5IDEyNTIuNzc1LCAyMjk5LjE1NSAxMjQ3LjM3NSwgMjI5OS41MjUgMTI0NiBDIDIyOTkuODk1IDEyNDQuNjI1LCAyMzAxLjUyMSAxMjQwLjY0OSwgMjMwMy4xMzggMTIzNy4xNjQgQyAyMzA2Ljg2OSAxMjI5LjEyNiwgMjMxMC45NzEgMTIxNi4zNDMsIDIzMTAuOTg3IDEyMTIuNzA1IEMgMjMxMS4wMDEgMTIwOS43NDMsIDIzMDcuMTI4IDEyMDUsIDIzMDQuNjk2IDEyMDUgQyAyMzAzLjkyOCAxMjA1LCAyMjk5LjIxNSAxMjA3LjQ2MywgMjI5NC4yMjIgMTIxMC40NzMgTSAxNjUxIDEyMTYuNzY0IEMgMTY0NC44ODQgMTIxNy4xNjUsIDE2MzIgMTIyMC4wMTksIDE2MzIgMTIyMC45NzMgQyAxNjMyIDEyMjEuMzk3LCAxNjMwLjMwNSAxMjIyLjAxNSwgMTYyOC4yMzMgMTIyMi4zNDcgQyAxNjE5LjkyNSAxMjIzLjY3NSwgMTYwNS42MTcgMTIzMi43MTYsIDE1OTUuMjMyIDEyNDMuMTk4IEMgMTU4Ny4wNDkgMTI1MS40NTksIDE1NzYuMjUxIDEyNjUuMzQ4LCAxNTc1LjM2NyAxMjY4Ljc1MCBDIDE1NzUuMDQ2IDEyNjkuOTg3LCAxNTc0LjQ2NSAxMjcxLCAxNTc0LjA3NSAxMjcxIEMgMTU3My4xMDAgMTI3MSwgMTU2NS41MjQgMTI4Ny4xNzYsIDE1NjMuMDcwIDEyOTQuNTAwIEMgMTU1Mi43NzEgMTMyNS4yMzMsIDE1NTMuNDM4IDEzNjIuNDA3LCAxNTY0LjY4OSAxMzg0Ljc3MiBDIDE1NjguODAyIDEzOTIuOTQ3LCAxNTc4LjUxMCAxNDA0LjQwMiwgMTU4MC42MzQgMTQwMy41ODcgQyAxNTgxLjM4NSAxNDAzLjI5OSwgMTU4MiAxNDAzLjQ2OCwgMTU4MiAxNDAzLjk2MyBDIDE1ODIgMTQwNS42MzcsIDE1ODcuNjgxIDE0MDguOTIzLCAxNTkyLjYwNSAxNDEwLjA5OSBDIDE1OTUuMjk3IDE0MTAuNzQxLCAxNTk4LjQ3MCAxNDExLjcxMSwgMTU5OS42NTYgMTQxMi4yNTIgQyAxNjAzLjQyMCAxNDEzLjk3MiwgMTYyNy42MDUgMTQxMi41MTEsIDE2MzQuNzYwIDE0MTAuMTMxIEMgMTY1NS42ODAgMTQwMy4xNzMsIDE2ODAuNzgyIDEzODMuNjY2LCAxNjgzLjE4OSAxMzcyLjQ5NSBDIDE2ODMuNDI1IDEzNzEuMzk4LCAxNjg0LjA5MiAxMzcwLjU5MiwgMTY4NC42NzAgMTM3MC43MDQgQyAxNjg2LjA0NSAxMzcwLjk3MCwgMTY5MSAxMzYwLjgxOSwgMTY5MSAxMzU3LjczNyBDIDE2OTEgMTM1NC4yNjcsIDE2ODcuMDg2IDEzNTEuMTA3LCAxNjgxLjk0MyAxMzUwLjQyNiBDIDE2NzcuNTk1IDEzNDkuODUxLCAxNjc3LjI5NyAxMzUwLjAwMSwgMTY2OCAxMzU3LjQ0NiBDIDE2NTYuMDkxIDEzNjYuOTg0LCAxNjQzLjQzMCAxMzc0Ljg5MiwgMTYzNSAxMzc4LjA1OCBDIDE2MjUuMDEyIDEzODEuODEwLCAxNjA5LjkwNiAxMzgxLjYxMSwgMTYwMS4yNTAgMTM3Ny42MTMgQyAxNTk3LjgxMyAxMzc2LjAyNiwgMTU5NSAxMzc0LjQwNCwgMTU5NSAxMzc0LjAwOSBDIDE1OTUgMTM3My42MTUsIDE1OTMuOTE5IDEzNzIuMTI2LCAxNTkyLjU5OSAxMzcwLjcwMSBDIDE1ODQuMjU5IDEzNjEuNzAzLCAxNTg0LjE1MCAxMzMzLjU5MiwgMTU5Mi40MDUgMTMyMSBDIDE1OTcuMjE2IDEzMTMuNjYzLCAxNjA1LjI2MSAxMzExLjc0NCwgMTYxOS42NjIgMTMxNC41MDAgQyAxNjM4Ljc1NSAxMzE4LjE1MywgMTY1Ny4yOTkgMTMxMy41MDEsIDE2NzYuODA0IDEzMDAuMTYzIEMgMTY5Ny4yMzkgMTI4Ni4xODksIDE3MDYuNDE1IDEyNjguNzIyLCAxNzAzLjA5MiAxMjUwLjEyNiBDIDE3MDIuMzkyIDEyNDYuMjEwLCAxNzAxLjQyMiAxMjQyLjc2MSwgMTcwMC45MzcgMTI0Mi40NjEgQyAxNzAwLjQ1MSAxMjQyLjE2MSwgMTY5OS4zMTQgMTI0MC4zNTYsIDE2OTguNDEwIDEyMzguNDUxIEMgMTY5Ni40MjUgMTIzNC4yNjgsIDE2ODcuNzQ2IDEyMjYuMTQ3LCAxNjgxLjU3NyAxMjIyLjY5OSBDIDE2NzIuOTYyIDEyMTcuODg0LCAxNjYzLjA5OCAxMjE1Ljk2OSwgMTY1MSAxMjE2Ljc2NCBNIDE5OTUuMjcxIDEyMTguNDg5IEMgMTk4Mi4wMzIgMTIyMi4xODQsIDE5NzAgMTIzMy44MjAsIDE5NzAgMTI0Mi45MjcgQyAxOTcwIDEyNDguNjQ1LCAxOTczLjIzNSAxMjUwLjc2NCwgMTk3OS4yNTcgMTI0OC45OTAgQyAxOTg3Ljc3NCAxMjQ2LjQ4MSwgMTk5MS4yNjkgMTI0Ny4wMjcsIDE5OTMuMzAxIDEyNTEuMTg1IEMgMTk5NS40OTcgMTI1NS42NzYsIDE5OTUuODIzIDEyNjcuNTE0LCAxOTk0LjAxMyAxMjc3IEMgMTk5Mi4zNTUgMTI4NS42OTIsIDE5ODUuMzkxIDEzMDkuMzg5LCAxOTgyLjk5MyAxMzE0LjUwMCBDIDE5ODIuNDc2IDEzMTUuNjAwLCAxOTgxLjQwMyAxMzE4LjMwMCwgMTk4MC42MDYgMTMyMC41MDAgQyAxOTc5LjAwMSAxMzI0LjkzNiwgMTk3NC42NTIgMTMzNi41ODMsIDE5NzIuNTc4IDEzNDIgQyAxOTcxLjg0MSAxMzQzLjkyNSwgMTk3MC42OTAgMTM0Ny4wNzUsIDE5NzAuMDE5IDEzNDkgQyAxOTY5LjM0OSAxMzUwLjkyNSwgMTk2Ny45NjkgMTM1NC4zNTcsIDE5NjYuOTUzIDEzNTYuNjI3IEMgMTk2NS45MzYgMTM1OC44OTcsIDE5NjMuMTkyIDEzNjYuNTQ3LCAxOTYwLjg1NCAxMzczLjYyNyBDIDE5NTQuMDQ0IDEzOTQuMjQ5LCAxOTU1LjE1NCAxNDAzLjY3NywgMTk2NS4zMDcgMTQxMS40MjAgQyAxOTcxLjI2OSAxNDE1Ljk2OCwgMTk4NC4yNDMgMTQxNC44MDksIDE5ODkuMjQ2IDE0MDkuMjgwIEMgMTk5MS4wNDEgMTQwNy4yOTcsIDE5OTEuODUzIDE0MDUuMDU2LCAyMDA0LjU1MyAxMzY3IEMgMjAxMy4xNjcgMTM0MS4xODcsIDIwMTcuOTYxIDEzMjcuOTEzLCAyMDE5LjE2MyAxMzI2LjU1MCBDIDIwMTkuNjIzIDEzMjYuMDI3LCAyMDIwIDEzMjQuODI3LCAyMDIwIDEzMjMuODgzIEMgMjAyMCAxMzIyLjkzOSwgMjAyMC4zMzggMTMyMi4wMTcsIDIwMjAuNzUwIDEzMjEuODMzIEMgMjAyMS4xNjIgMTMyMS42NTAsIDIwMjMuMDE5IDEzMTguNTc1LCAyMDI0Ljg3NSAxMzE1IEMgMjAyNi43MzIgMTMxMS40MjUsIDIwMjguODY5IDEzMDcuNzkwLCAyMDI5LjYyNSAxMzA2LjkyMSBDIDIwMzAuMzgxIDEzMDYuMDUzLCAyMDMxIDEzMDUuMDE3LCAyMDMxIDEzMDQuNjE5IEMgMjAzMSAxMzAzLjkzNiwgMjA0My4wMDcgMTI4NC42NDQsIDIwNDQuNzY3IDEyODIuNTAwIEMgMjA0NS4yMTggMTI4MS45NTAsIDIwNDcuNDE1IDEyNzkuMDIxLCAyMDQ5LjY0OCAxMjc1Ljk5MCBDIDIwNTkuNTAyIDEyNjIuNjE4LCAyMDcwLjQxMyAxMjUzLCAyMDc1LjcyOSAxMjUzIEMgMjA3Ny45MDMgMTI1MywgMjA4NC45OTkgMTI1OC45MDYsIDIwODUuMDAxIDEyNjAuNzE3IEMgMjA4NS4wMDIgMTI2MS4xNDgsIDIwODcuMjY4IDEyNjMuODYyLCAyMDkwLjAzOCAxMjY2Ljc1MCBDIDIwOTQuMTY4IDEyNzEuMDU2LCAyMDk1LjY4MyAxMjcyLCAyMDk4LjQ1NiAxMjcyIEMgMjEwMi4yNjMgMTI3MiwgMjEwNy45ODQgMTI2OS4xNTEsIDIxMDcuOTk0IDEyNjcuMjUwIEMgMjEwNy45OTcgMTI2Ni41NjMsIDIxMDguNTYzIDEyNjUuOTg2LCAyMTA5LjI1MCAxMjY1Ljk2OSBDIDIxMTIuMzg5IDEyNjUuODkwLCAyMTE4LjY2OCAxMjUxLjI3NywgMjExOS45MzcgMTI0MS4wOTcgQyAyMTIyLjUyNyAxMjIwLjMxNywgMjEwNC4zMjUgMTIxMS42MDIsIDIwODAuOTUyIDEyMjIuNDMxIEMgMjA3Mi4xODQgMTIyNi40OTMsIDIwNTUgMTI0MS4yMTcsIDIwNTUgMTI0NC42NjggQyAyMDU1IDEyNDUuNDY1LCAyMDU0LjYwMCAxMjQ1Ljg3MSwgMjA1NC4xMTEgMTI0NS41NjkgQyAyMDUzLjM1OCAxMjQ1LjEwMywgMjA0Ny45ODggMTI1MS4wMzIsIDIwNDcuOTA5IDEyNTIuNDE3IEMgMjA0Ny44OTQgMTI1Mi42NzMsIDIwNDYuMjIxIDEyNTQuNjM2LCAyMDQ0LjE5MSAxMjU2Ljc3OSBDIDIwNDIuMTYxIDEyNTguOTIyLCAyMDM4LjkyNSAxMjYyLjg3NCwgMjAzNyAxMjY1LjU2MiBDIDIwMzIuMjk3IDEyNzIuMTI5LCAyMDI0Ljc3NSAxMjc5LjU2NCwgMjAyMi4xMzggMTI4MC4yNTQgQyAyMDE1LjM1OCAxMjgyLjAyNywgMjAxMy43MzQgMTI3My40ODUsIDIwMTcuNTI3IDEyNTYgQyAyMDIxLjQyOSAxMjM4LjAxMCwgMjAyMS43MDMgMTIzMS42MjIsIDIwMTguODEzIDEyMjYgQyAyMDE1LjAyNCAxMjE4LjYyOCwgMjAwNS41NzMgMTIxNS42MTMsIDE5OTUuMjcxIDEyMTguNDg5IE0gMTY0MCAxMjQ2LjYwMyBDIDE2MjMuODYyIDEyNTIuNDE4LCAxNjA3LjE2MyAxMjc2LjY3OSwgMTYxMi4zNjggMTI4Ni43NDYgQyAxNjE1Ljc0OSAxMjkzLjI4MywgMTYyMC40NjcgMTI5NS41MDAsIDE2MzEgMTI5NS41MDAgQyAxNjQwLjE3OSAxMjk1LjUwMCwgMTY0MC44MDQgMTI5NS4zNTIsIDE2NDkuNTAwIDEyOTEuMTI4IEMgMTY2OS44ODAgMTI4MS4yMjcsIDE2NzYuMzAwIDEyNjcuMjg2LCAxNjY2LjIyMCAxMjU0LjgxNyBDIDE2NTkuNjUwIDEyNDYuNjkwLCAxNjQ5LjAxMCAxMjQzLjM1NiwgMTY0MCAxMjQ2LjYwMyBNIDExNTYgMTI1MS4xMDkgQyAxMTQzLjE3NCAxMjUyLjE4OSwgMTEzNi4xNzMgMTI1NC45NzMsIDExMjQuMjY5IDEyNjMuNzMxIEMgMTEwNS4wNTcgMTI3Ny44NjUsIDEwNzguNzU2IDEzMTAuOTg4LCAxMDcxLjIzMiAxMzMwLjUyNSBDIDEwNzAuMTc5IDEzMzMuMjYxLCAxMDY4Ljk1OCAxMzM2LjQwMCwgMTA2OC41MTkgMTMzNy41MDAgQyAxMDY3LjU4MyAxMzM5Ljg0OSwgMTA2Ny40OTEgMTM0MC4zMzEsIDEwNjYuMjE4IDEzNDkuNTE2IEMgMTA2MS43ODYgMTM4MS40OTksIDEwODguMjYyIDEzODEuNDY1LCAxMTE5IDEzNDkuNDQ5IEMgMTEzMi41MTAgMTMzNS4zNzgsIDExMzQgMTMzMy43NzAsIDExMzQgMTMzMy4yNzEgQyAxMTM0IDEzMzMsIDExMzUuNzEzIDEzMzAuNjkwLCAxMTM3LjgwNiAxMzI4LjEzOSBDIDExNDMuMDU5IDEzMjEuNzM4LCAxMTU1IDEzMDUuMjI2LCAxMTU1IDEzMDQuMzY0IEMgMTE1NSAxMzAzLjk3NSwgMTE1NS42MjggMTMwMi45NDcsIDExNTYuMzk1IDEzMDIuMDc5IEMgMTE1OC44OTQgMTI5OS4yNTAsIDExNjcuMjA3IDEyODIuNzYwLCAxMTY5LjUxNiAxMjc2LjA0OSBDIDExNzYuMjI4IDEyNTYuNTQzLCAxMTcyLjUzMCAxMjQ5LjcxOCwgMTE1NiAxMjUxLjEwOSBNIDE4NTkuMzY0IDEyNTEuNjA1IEMgMTg0My41MzUgMTI1NC45MTAsIDE4MTAuOTcxIDEyNzMuMTkwLCAxNzk0LjY1OCAxMjg3LjkyOCBDIDE3OTAuOTEwIDEyOTEuMzE0LCAxNzgxLjcyNCAxMzAyLjI5MCwgMTc3Ny40MzUgMTMwOC41MDYgQyAxNzc0LjgxOCAxMzEyLjI5OCwgMTc2Ny42MjMgMTMyNy4wODgsIDE3NjUuNTE4IDEzMzMgQyAxNzUyLjgwOSAxMzY4LjY5NSwgMTc1My45NjYgMTM4Mi40NjgsIDE3NjkuOTYzIDEzODUuODk5IEMgMTc3Ni4zNzYgMTM4Ny4yNzQsIDE3OTAuMjUyIDEzODUuMzE2LCAxODAxLjkxMyAxMzgxLjM5MCBDIDE4NTAuOTM5IDEzNjQuODgzLCAxODgzLjA0MyAxMzI2LjcxNCwgMTg4My40MDYgMTI4NC41MDAgQyAxODgzLjYyNyAxMjU4Ljc0NSwgMTg3NS44ODcgMTI0OC4xNTQsIDE4NTkuMzY0IDEyNTEuNjA1IE0gMjIzNC43MzQgMTI1NC45OTQgQyAyMjAyLjEyNiAxMjY2LjUzNiwgMjE1OS4wNzggMTMyMC44MjAsIDIxNTYuMzA2IDEzNTMuODk1IEMgMjE1My4yNzkgMTM4OS45OTQsIDIxOTIuODgyIDEzNzYuOTQxLCAyMjI4LjUwMCAxMzMwLjEwMSBDIDIyMzAuNzAwIDEzMjcuMjA4LCAyMjMzLjg3MSAxMzIzLjE4OSwgMjIzNS41NDYgMTMyMS4xNzAgQyAyMjM5LjY0OSAxMzE2LjIyOCwgMjI1MS4xMjIgMTI5OC42OTUsIDIyNTQuMzA3IDEyOTIuNTAwIEMgMjI2My45ODkgMTI3My42NzIsIDIyNjYuNTU3IDEyNjEuMTAzLCAyMjYxLjcxMyAxMjU2LjI1OSBDIDIyNTcuOTg4IDEyNTIuNTM0LCAyMjQzLjU5MiAxMjUxLjg1OSwgMjIzNC43MzQgMTI1NC45OTQiLz48L3N2Zz4=" alt="" width="85" height="46"></a>
+  <nav aria-label="Sitio"><a href="https://etagebra.com/laboratorios/">Laboratorios</a><a href="https://etagebra.com/#clases">Clases</a><a class="soloAncho" href="https://etagebra.com/#entrenadores">Simuladores</a></nav>
+</header>
+
+<main>
+<section class="escena"><div class="ancho">
+  <div class="titulo"><h1 id="titulo">Integrales trigonométricas</h1></div>
+  <div class="grafica">
+    <canvas id="lienzo" role="img" aria-label="La función que se integra, la misma escrita de otra manera y sus pedazos"></canvas>
+    <div class="vista" id="vista"></div>
+    <div class="pasos" id="pasos" role="group" aria-label="Pasos"></div>
+    <p id="explica" aria-live="polite"></p>
+    <p id="integral"></p>
+  </div>
+  <div class="mandos">
+    <label class="rotulo2" for="ejercicio" style="margin:0">Elige un ejercicio</label>
+    <select id="ejercicio"></select>
+
+    <p class="rotulo2">O arma la tuya: toca un recuadro</p>
+    <div class="dato"><span class="cf">La función<br><em>f</em>(<em>x</em>) =</span><div class="campo" id="f" aria-label="La función que se integra"></div></div>
+    <div class="dato"><span class="cg">De otra<br>manera =</span><div class="campo" id="g" aria-label="La misma función escrita de otra manera"></div></div>
+    <div class="limites"><div class="dato"><span><em>x</em> de</span><div class="campo" id="a" aria-label="Desde"></div></div><div class="dato"><span>hasta</span><div class="campo" id="b" aria-label="Hasta"></div></div></div>
+    <p id="ayuda">Escribe tu función y cómo la cambiaste: aquí se ve si son la misma. Si aún no la cambias, deja vacío el segundo recuadro.</p>
+    <div class="teclado" id="teclado" hidden></div>
+    <div class="aviso" id="aviso" role="status" hidden></div>
+
+    <div class="control" id="cpos" style="--k:var(--g)"><label for="pos">Lugar</label><input id="pos" type="range" min="0" max="1" step="0.005"><output id="opos" for="pos"></output></div>
+  </div>
+</div></section>
+
+<div class="ancho abajo">
+  <section aria-labelledby="tSuma">
+    <h2 id="tSuma">Pedazo por pedazo</h2>
+    <p>Lo que vale la integral de cada pedazo entre los límites.</p>
+    <dl id="sumas"></dl>
+  </section>
+  <section aria-labelledby="tFormula">
+    <h2 id="tFormula">Con qué se cambia</h2>
+    <dl id="datos"></dl>
+  </section>
+</div>
+</main>
+<footer class="pie"><div class="ancho"><strong>EtaGebra</strong><span>Clases de matemáticas, física y química en línea</span><a href="https://etagebra.com/">etagebra.com</a></div></footer>
+
+<script>
+// Piezas que comparten los laboratorios: cuentas de la cuadrícula, puntos que se arrastran, controles y retos.
+const $ = id => document.getElementById(id);
+const LIM = 8, U = 40;                       // se ve de -8 a 8; 40 unidades de SVG por cuadro
+const X = x => (x + LIM) * U, Y = y => (LIM - y) * U;
+const limpio = n => Math.round(n * 1e9) / 1e9 + 0;  // quita el error de punto flotante y el -0
+const num = (n, d = 2) => String(+n.toFixed(d) + 0).replace('-', '−');
+const igual = n => Math.abs(n - n.toFixed(2)) < 1e-9 ? '=' : '≈';
+const par = ([x, y]) => `(${num(x)}, ${num(y)})`;
+const medio = n => Math.max(-7, Math.min(7, Math.round(n * 2) / 2));  // al arrastrar, de medio en medio
+const visible = ([x, y]) => Math.abs(x) <= LIM && Math.abs(y) <= LIM;
+const sinHtml = s => s.replace(/<[^>]+>/g, '');
+
+// Curva de f hasta x = hasta. Se corta donde f no existe y donde salta de un extremo al otro (asíntotas).
+function trazo(f, hasta = LIM) {
+  let d = '', previo = NaN;
+  for (let i = -LIM * 20; i / 20 <= hasta; i++) {
+    const y = f(i / 20);
+    if (!Number.isFinite(y)) { previo = NaN; continue; }
+    const salto = Math.abs(y) > LIM && Math.abs(previo) > LIM && y * previo < 0;
+    d += (Number.isNaN(previo) || salto ? 'M' : 'L') + X(i / 20) + ' ' + Y(Math.max(-1000, Math.min(1000, y))).toFixed(1);
+    previo = y;
+  }
+  return d;
+}
+
+function pintarCuadricula() {
+  let g = '';
+  for (let i = -LIM; i <= LIM; i++) {
+    g += `<path d="M${X(i)} 0V640M0 ${Y(i)}H640" stroke="${i ? '#2c1b70' : '#8c80c4'}" stroke-width="${i ? 1.5 : 2.5}"/>`;
+    if (i && i % 2 === 0 && Math.abs(i) < LIM) g += `<text x="${X(i)}" y="${Y(0) + 26}" text-anchor="middle">${num(i)}</text><text x="${X(0) - 10}" y="${Y(i) + 7}" text-anchor="end">${num(i)}</text>`;
+  }
+  $('cuadricula').innerHTML = g;
+}
+
+// lista: [id, nombre, color, seArrastra]. Se crean una vez y luego solo se mueven: si se redibujaran, el dedo
+// soltaría la que arrastra.
+function crearMarcas(lista) {
+  $('marcas').innerHTML = lista.map(([id, nombre, color, asa]) =>
+    `<g id="m${id}" ${asa ? 'class="asa"' : ''}>${asa ? '<circle r="46" fill="transparent"/><circle class="halo" r="21"/>' : ''}` +
+    `<circle r="10" fill="${color}"/><text class="nombre" text-anchor="middle" style="fill:${color}">${nombre}</text></g>`).join('');
+}
+
+function marcar(id, p, dx, dy, nombre) {
+  const g = $('m' + id), ver = !!p && visible(p);
+  g.style.display = ver ? '' : 'none';
+  if (!ver) return;
+  g.setAttribute('transform', `translate(${X(p[0])} ${Y(p[1])})`);
+  const t = g.lastElementChild;
+  if (nombre) t.textContent = nombre;
+  const tx = X(p[0]) + dx, borde = 6 + t.textContent.length * 8;  // que la letra no se corte en la orilla
+  t.setAttribute('x', tx > 640 - borde || tx < borde ? (Math.abs(dx) > 20 ? -dx : Math.max(borde, Math.min(640 - borde, tx)) - X(p[0])) : dx);
+  t.setAttribute('y', Y(p[1]) + dy < 24 ? 36 : Y(p[1]) + dy > 630 ? -20 : dy);
+}
+
+function arrastrable(id, mover) {  // mover(x, y) en coordenadas de la gráfica
+  const g = $('m' + id);
+  g.addEventListener('pointerdown', ev => { ev.preventDefault(); g.setPointerCapture(ev.pointerId); });
+  g.addEventListener('pointermove', ev => {
+    if (!g.hasPointerCapture(ev.pointerId)) return;
+    const q = $('grafica').getBoundingClientRect();
+    mover((ev.clientX - q.left) / q.width * 2 * LIM - LIM, LIM - (ev.clientY - q.top) / q.height * 2 * LIM);
+  });
+}
+
+const BOTON_ANIMAR = '<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path class="play" d="M4 2l12 7-12 7z"/><path class="pausa" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>';
+
+// letras: { a: [mín, máx, paso, vaivén al animar] }. e es el estado y cambiar(nuevo, letra) lo actualiza y pinta.
+function crearControles(letras, e, cambiar, pintar) {
+  let cuadro = 0, antes = null;
+  $('controles').innerHTML = Object.entries(letras).map(([l, [min, max, paso]]) =>
+    `<div class="control" style="--k:var(--${l})"><label for="${l}">${l}</label>` +
+    `<input id="${l}" type="range" min="${min}" max="${max}" step="${paso}"><output id="o${l}" for="${l}"></output>` +
+    `<button type="button" class="animar" id="an${l}" aria-pressed="false" aria-label="Animar ${l}">${BOTON_ANIMAR}</button></div>`).join('');
+
+  function parar() {
+    if (!cuadro) return;
+    cancelAnimationFrame(cuadro); cuadro = 0; Object.assign(e, antes);
+    for (const l in letras) $('an' + l).setAttribute('aria-pressed', false);
+  }
+  function animar(l) {
+    const seguia = $('an' + l).getAttribute('aria-pressed') === 'true';
+    cambiar({}, l);
+    if (seguia) return;
+    antes = { ...e };
+    $('an' + l).setAttribute('aria-pressed', true);
+    const [min, max, grueso, amplitud] = letras[l], fino = grueso / 5;
+    let t0;
+    const paso = t => {  // un vaivén de 5 segundos que termina donde empezó
+      t0 ??= t;
+      const s = (t - t0) / 5000;
+      if (s >= 1) { parar(); return pintar(); }
+      const v = limpio(antes[l] + Math.round(amplitud * Math.sin(2 * Math.PI * s) / fino) * fino);
+      e[l] = Math.max(Math.min(min, antes[l]), Math.min(Math.max(max, antes[l]), v));  // sin salirse del control
+      cuadro = requestAnimationFrame(paso);
+      pintar();
+    };
+    cuadro = requestAnimationFrame(paso);
+  }
+  for (const l in letras) {
+    $(l).addEventListener('input', ev => cambiar({ [l]: +ev.target.value }, l));
+    $('an' + l).addEventListener('click', () => animar(l));
+  }
+  return {
+    parar, animando: () => cuadro !== 0,
+    mostrar() { for (const l in letras) { $(l).value = e[l]; $(l).setAttribute('aria-valuetext', num(e[l], 4)); $('o' + l).value = num(e[l], 4); } },
+  };
+}
+
+// retos: [texto, explicación al lograrlo, ...]; boton(i) agrega algo a la derecha
+function pintarRetos(retos, hechos, boton = () => '') {
+  $('avance').textContent = hechos.size === retos.length ? 'Completaste los cinco.' : `Llevas ${hechos.size} de ${retos.length}. Se marcan solos cuando lo logras.`;
+  $('retos').innerHTML = retos.map(([texto, porque], i) => `<li class="${hechos.has(i) ? 'hecho' : ''}"><span class="marca"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg></span>` +
+    `<div>${texto}${hechos.has(i) ? `<span class="oculto"> Logrado.</span><small>${porque}</small>` : ''}</div>${boton(i)}</li>`).join('');
+}
+
+const pintarDatos = filas => { $('datos').innerHTML = filas.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join(''); };
+
+// Botón que avanza de 0 a 1 en ms milisegundos: avanzar(s) en cada cuadro y alParar(terminó) al final o al tocarlo.
+function crearRecorrido(id, ms, avanzar, alParar) {
+  let cuadro = 0;
+  const detener = () => { cancelAnimationFrame(cuadro); cuadro = 0; $(id).setAttribute('aria-pressed', false); };
+  $(id).innerHTML = BOTON_ANIMAR;
+  $(id).addEventListener('click', () => {
+    if (cuadro) { detener(); return alParar(false); }
+    $(id).setAttribute('aria-pressed', true);
+    let inicio;
+    const paso = ahora => {
+      inicio ??= ahora;
+      const s = (ahora - inicio) / ms;
+      if (s >= 1) { detener(); return alParar(true); }
+      cuadro = requestAnimationFrame(paso);
+      avanzar(s);
+    };
+    cuadro = requestAnimationFrame(paso);
+  });
+  return { detener, activo: () => cuadro !== 0 };
+}
+
+// Nombre escrito junto a una línea; con texto vacío se quita.
+function letrero(id, texto, x = 0, y = 0, ancla = 'start') {
+  $(id).textContent = texto; $(id).setAttribute('x', x); $(id).setAttribute('y', y); $(id).setAttribute('text-anchor', ancla);
+}
+
+// Letreros de dos valores en la misma vertical (el hueco y el lleno), separados para que no se encimen.
+function rotular(x, aLaIzquierda, yHueco, yLleno, idHueco, idLleno, dos) {
+  const falta = dos ? Math.max(0, 28 - Math.abs(yHueco - yLleno)) / 2 : 0, signo = yHueco <= yLleno ? -1 : 1;
+  const ys = [yHueco + signo * falta, yLleno - signo * falta], vistos = dos ? ys : [ys[1]];
+  const mover = Math.max(0, 395 - Math.min(...vistos)) - Math.max(0, Math.max(...vistos) - 623);  // los dos juntos, para que no se corten
+  for (const [id, y] of [[idHueco, ys[0] + mover], [idLleno, ys[1] + mover]]) {
+    $(id).setAttribute('x', x + (aLaIzquierda ? -18 : 18)); $(id).setAttribute('y', y + 7);
+    $(id).setAttribute('text-anchor', aLaIzquierda ? 'end' : 'start');
+  }
+}
+</script>
+<script>
+// Teclado de ecuaciones: la función se arma con botones y huecos y se ve escrita como en el libro.
+// Una fila es una lista de signos ('x', '3', '+') y piezas { k, h } con una fila en cada hueco.
+// Por escrito: \f{1}{2} fracción, \r{x} raíz, x^{2} potencia, \p{x+1} paréntesis, \abs{x}, \sen{x}, \ln{x}...
+const HUECOS = { f: 2, r: 1, p: 1, abs: 1, '^': 1, sen: 1, cos: 1, tan: 1, sec: 1, cot: 1, csc: 1, ln: 1, arctan: 1, arcsen: 1 };
+const FUNCIONES = { sen: Math.sin, cos: Math.cos, tan: Math.tan, sec: t => 1 / Math.cos(t), cot: t => 1 / Math.tan(t), csc: t => 1 / Math.sin(t), ln: Math.log, arctan: Math.atan, arcsen: Math.asin, r: Math.sqrt, abs: Math.abs, p: t => t };
+
+function leerEcuacion(t) {
+  let i = 0;
+  const fila = () => {
+    const r = [];
+    while (i < t.length && t[i] !== '}') {
+      if (t[i] !== '\\' && t[i] !== '^') { r.push(t[i++]); continue; }
+      const k = t[i] === '^' ? '^' : /^\\([a-z]+)/.exec(t.slice(i))[1], h = [];
+      i += k === '^' ? 1 : k.length + 1;
+      for (let n = 0; n < HUECOS[k]; n++) { i++; h.push(fila()); i++; }
+      r.push({ k, h });
+    }
+    return r;
+  };
+  return fila();
+}
+
+// De la fila a una función de la variable v. Si algo falta, lanza un Error con el mensaje para el usuario.
+function compilarEcuacion(fila, v) {
+  if (!fila.length) throw new Error('falta llenar un cuadrito');
+  let i = 0;
+  const es = s => fila[i] === s;
+  const atomo = () => {
+    const c = fila[i];
+    if (c === undefined) throw new Error('falta un número o una letra al final');
+    if (typeof c === 'object') {
+      if (c.k === '^') throw new Error('el exponente no tiene base');
+      i++;
+      const h = c.h.map(q => compilarEcuacion(q, v));
+      if (c.k === 'f') return x => h[0](x) / h[1](x);
+      return x => FUNCIONES[c.k](h[0](x));
+    }
+    if (/[\d.]/.test(c)) {
+      let s = '';
+      while (typeof fila[i] === 'string' && /[\d.]/.test(fila[i])) s += fila[i++];
+      if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) throw new Error(`"${s}" no es un número`);
+      return () => +s;
+    }
+    i++;
+    if (c === v) return x => x;
+    if (c === 'e') return () => Math.E;
+    if (c === 'π') return () => Math.PI;
+    if (v && (c === 'x' || c === 'y')) throw new Error(`aquí la variable es ${v}, no ${c}`);
+    if (c === 'x' || c === 'y') throw new Error('aquí va un número, sin letras');
+    throw new Error(/[+*-]/.test(c) ? 'hay dos signos seguidos' : `no se entiende "${c}"`);
+  };
+  const potencia = () => {
+    let b = atomo();
+    while (fila[i]?.k === '^') {
+      const base = b, p = compilarEcuacion(fila[i++].h[0], v);
+      b = x => { const u = base(x), q = p(x), r = u ** q; return Number.isNaN(r) && Math.abs(q * 3 - Math.round(q * 3)) < 1e-12 && u < 0 ? (Math.round(q * 3) % 2 ? -1 : 1) * (-u) ** q : r; };  // raíz cúbica de negativos
+    }
+    return b;
+  };
+  const factor = () => { if (es('-')) { i++; const u = factor(); return x => -u(x); } return potencia(); };
+  const producto = () => {
+    let a = potencia();
+    while (i < fila.length && !es('+') && !es('-')) {
+      const conSigno = es('*'); if (conSigno) i++;
+      const u = a, w = conSigno ? factor() : potencia(); a = x => u(x) * w(x);
+    }
+    return a;
+  };
+  const menos = es('-'); if (menos || es('+')) i++;
+  const uno = producto();
+  let s = menos ? x => -uno(x) : uno;
+  while (i < fila.length) { const resta = fila[i++] === '-', u = s, w = producto(); s = resta ? x => u(x) - w(x) : x => u(x) + w(x); }
+  return s;
+}
+
+const SIGNOS = { '-': '−', '*': '·' };
+// filas y cursor solo se usan al editar: filas junta cada hueco para saber dónde se tocó
+function verEcuacion(fila, filas, cursor) {
+  const f = filas ? filas.push(fila) - 1 : 0, punto = '<i class="cursor"></i>';
+  const dentro = (c, i) => {
+    if (typeof c === 'string') return /[+*-]/.test(c) ? `<span class="${i && !/[+*-]/.test(fila[i - 1]) ? 'op' : ''}">${SIGNOS[c] || c}</span>` : /[a-z]/.test(c) ? `<em>${c}</em>` : c;
+    const h = c.h.map(q => verEcuacion(q, filas, cursor));
+    if (c.k === 'f') return `<span class="frac"><span>${h[0]}</span><span>${h[1]}</span></span>`;
+    if (c.k === '^') return `<sup>${h[0]}</sup>`;
+    if (c.k === 'r') return `<span class="raiz"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 11L5.5 19L9.5 0"/></svg><span>${h[0]}</span></span>`;
+    if (c.k === 'abs') return `|${h[0]}|`;
+    return `${c.k === 'p' ? '' : c.k}(${h[0]})`;
+  };
+  let s = '';
+  fila.forEach((c, i) => { s += (cursor?.fila === fila && cursor.i === i ? punto : '') + (filas ? `<span data-f="${f}" data-i="${i}">${dentro(c, i)}</span>` : dentro(c, i)); });
+  if (cursor?.fila === fila && cursor.i === fila.length) s += punto;
+  return filas ? `<span class="fila${fila.length ? '' : ' hueco'}" data-f="${f}">${s}</span>` : s;
+}
+
+// Botones: [lo que se ve, qué hace, nombre para lector de pantalla, clase]
+const TECLAS = v => [[`<em>${v}</em>`, v], ['7', '7'], ['8', '8'], ['9', '9'], ['<span class="frac"><span>□</span><span>□</span></span>', '/', 'fracción'], ['□<sup>2</sup>', 'cuadrado', 'al cuadrado'], ['□<sup>□</sup>', '^', 'potencia'], ['⌫', 'Backspace', 'borrar'],
+  ['π', 'π', 'pi'], ['4', '4'], ['5', '5'], ['6', '6'], ['·', '*', 'por'], ['√□', 'raiz', 'raíz'], ['(□)', '(', 'paréntesis'], ['◀', 'ArrowLeft', 'izquierda'],
+  ['<em>e</em>', 'e'], ['1', '1'], ['2', '2'], ['3', '3'], ['−', '-', 'menos'], ['sen', 'sen', 'seno'], ['cos', 'cos', 'coseno'], ['▶', 'ArrowRight', 'derecha'],
+  ['|□|', 'abs', 'valor absoluto'], ['0', '0'], ['.', '.', 'punto'], ['+', '+', 'más'], ['<em>e</em><sup>□</sup>', 'exp', 'exponencial'], ['tan', 'tan', 'tangente'], ['ln', 'ln', 'logaritmo natural'], ['Vaciar', 'vaciar'],
+  ['arctan', 'arctan', 'arco tangente'], ['arcsen', 'arcsen', 'arco seno'], ['sec', 'sec', 'secante'], ['cot', 'cot', 'cotangente'], ['csc', 'csc', 'cosecante']];
+
+// campos: { id: escritura inicial }; cada id es un <div> vacío. alCambiar(id) avisa en cada tecla.
+function crearTeclado(contenedor, campos, variable, alCambiar) {
+  const valor = {}, filasDe = {};
+  let activo = null, cursor = null;
+  const pintar = id => {
+    filasDe[id] = [];
+    $(id).innerHTML = verEcuacion(valor[id], filasDe[id], id === activo ? cursor : null);
+    const c = $(id).querySelector('.cursor'), r = $(id).getBoundingClientRect(), x = c && c.getBoundingClientRect().left;  // el cursor siempre a la vista
+    if (c) $(id).scrollLeft += Math.max(0, x - r.right + 24) + Math.min(0, x - r.left - 24);
+    $(id).classList.toggle('activo', id === activo);
+  };
+  const lugares = fila => {  // todos los sitios donde cabe el cursor, en orden de lectura
+    const r = [{ fila, i: 0 }];
+    fila.forEach((c, i) => { if (c.h) c.h.forEach(q => r.push(...lugares(q))); r.push({ fila, i: i + 1 }); });
+    return r;
+  };
+  const mover = d => { const l = lugares(valor[activo]), j = l.findIndex(p => p.fila === cursor.fila && p.i === cursor.i) + d; if (l[j]) cursor = l[j]; };
+  const padre = (fila, en) => { for (const [i, c] of en.entries()) for (const q of c.h || []) { if (q === fila) return { fila: en, i }; const p = padre(fila, q); if (p) return p; } };
+  const meter = (...cs) => { cursor.fila.splice(cursor.i, 0, ...cs); cursor.i += cs.length; };
+  const pieza = (k, ...h) => { while (h.length < HUECOS[k]) h.push([]); meter({ k, h }); const vacio = h.find(q => !q.length); if (vacio) cursor = { fila: vacio, i: 0 }; };
+
+  function tecla(t) {
+    if (t === 'Escape' || t === 'Enter') return soltar();
+    const { fila } = cursor;
+    if (t === 'ArrowLeft') mover(-1);
+    else if (t === 'ArrowRight') mover(1);
+    else if (t === 'vaciar') { valor[activo] = []; cursor = { fila: valor[activo], i: 0 }; }
+    else if (t === 'Backspace') {
+      if (cursor.i) {
+        const c = fila[cursor.i - 1];
+        if (c.h && c.h.some(q => q.length)) { const q = c.h.at(-1); cursor = { fila: q, i: q.length }; }
+        else { fila.splice(cursor.i - 1, 1); cursor.i--; }
+      } else { const p = padre(fila, valor[activo]); if (p) { const c = p.fila[p.i]; cursor = p; if (c.h.every(q => !q.length)) p.fila.splice(p.i, 1); } }
+    } else if (t === '/') {  // lo que ya estaba escrito pasa a ser el numerador
+      let j = cursor.i; while (j && !/^[+*-]$/.test(fila[j - 1])) j--;
+      const arriba = fila.splice(j, cursor.i - j); cursor.i = j; pieza('f', arriba);
+    } else if (t === '(') pieza('p');
+    else if (t === 'raiz') pieza('r');
+    else if (t === ')') { const p = padre(fila, valor[activo]); if (p) cursor = { fila: p.fila, i: p.i + 1 }; }
+    else if (t === 'cuadrado') meter({ k: '^', h: [['2']] });
+    else if (t === 'exp') { meter('e'); pieza('^'); }
+    else if (HUECOS[t] && (t.length > 1 || t === '^')) pieza(t);  // una letra suelta es algo que se está escribiendo
+    else if (/^[a-z\d.+*π-]$/i.test(t)) {
+      meter(t.toLowerCase());
+      const antes = fila.slice(0, cursor.i).map(c => c.h ? ' ' : c).join('');
+      for (const [n, k] of [['arctan', 'arctan'], ['arcsen', 'arcsen'], ['raiz', 'r'], ['sqrt', 'r'], ['sen', 'sen'], ['sin', 'sen'], ['cos', 'cos'], ['tan', 'tan'], ['sec', 'sec'], ['cot', 'cot'], ['csc', 'csc'], ['ln', 'ln'], ['pi', '']])
+        if (antes.endsWith(n)) { fila.splice(cursor.i - n.length, n.length); cursor.i -= n.length; k ? pieza(k) : meter('π'); break; }
+    } else return;
+    pintar(activo);
+    if (!/^Arrow/.test(t)) alCambiar(activo);
+  }
+  function tomar(id, lugar) {
+    const antes = activo;
+    activo = id; cursor = lugar || { fila: valor[id], i: valor[id].length };
+    if (antes && antes !== id) pintar(antes);
+    pintar(id);
+    const v = variable(id);
+    contenedor.innerHTML = TECLAS(v || 'π').filter((_, i) => v || i !== 0).map(([ver, t, nombre]) => `<button type="button" data-t="${t}" aria-label="${nombre || t}">${ver}</button>`).join('') + '<button type="button" class="listo" data-t="Enter">Listo</button>';
+    contenedor.hidden = false;
+  }
+  function soltar() { const id = activo; activo = cursor = null; contenedor.hidden = true; if (id) { pintar(id); $(id).blur(); } }
+
+  contenedor.hidden = true;
+  contenedor.addEventListener('pointerdown', ev => ev.preventDefault());  // que el campo no pierda el foco
+  contenedor.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b && activo) tecla(b.dataset.t); });
+  for (const id in campos) {
+    const el = $(id);
+    valor[id] = leerEcuacion(campos[id]); el.tabIndex = 0; el.setAttribute('role', 'textbox'); pintar(id);
+    el.addEventListener('focus', () => { if (activo !== id) tomar(id); });
+    el.addEventListener('pointerdown', ev => {
+      const q = ev.target.closest('[data-f]');
+      if (!q) return tomar(id);
+      const fila = filasDe[id][q.dataset.f], r = q.getBoundingClientRect(), derecha = ev.clientX > r.left + r.width / 2;
+      tomar(id, { fila, i: q.dataset.i === undefined ? (derecha ? fila.length : 0) : +q.dataset.i + derecha });
+    });
+    el.addEventListener('keydown', ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.key === 'Tab') return;
+      if (activo !== id) tomar(id);
+      if (/^(.|Backspace|Enter|Escape|ArrowLeft|ArrowRight)$/.test(ev.key)) { ev.preventDefault(); tecla(ev.key); }
+    });
+  }
+  return { valor, soltar, poner(id, texto) { valor[id] = leerEcuacion(texto); if (activo === id) soltar(); pintar(id); } };
+}
+
+// La ecuación en un renglón de texto: una lista desplegable no acepta fracciones ni raíces dibujadas.
+const POTENCIAS = { 2: '²', 3: '³', 4: '⁴' };
+function enTexto(fila) {
+  const junto = q => { const s = enTexto(q); return /^(\d+|.[²³⁴]?)$/.test(s) ? s : `(${s})`; };
+  return fila.map((c, i) => !c.h ? (/[+-]/.test(c) && i ? ` ${SIGNOS[c] || c} ` : SIGNOS[c] || c)
+    : c.k === 'f' ? `${junto(c.h[0])}/${junto(c.h[1])}` : c.k === '^' ? POTENCIAS[enTexto(c.h[0])] || (c.h[0].length > 1 ? `^(${enTexto(c.h[0])})` : '^' + junto(c.h[0]))
+      : c.k === 'r' ? '√' + junto(c.h[0]) + (i + 1 < fila.length && !/^[+*-]$/.test(fila[i + 1]) ? '·' : '') : c.k === 'abs' ? `|${enTexto(c.h[0])}|` : `${c.k === 'p' ? '' : c.k}(${enTexto(c.h[0])})`).join('');
+}
+// ¿Lleva paréntesis al multiplicarla o restarla?
+const suelta = fila => fila.some((c, i) => i && (c === '+' || c === '-')) || fila[0] === '-';
+
+// Integral con sus límites, para escribirla en una fórmula
+const INTE = (a, b) => `<span class="inte"><span>∫</span><span class="lims"><span>${b}</span><span>${a}</span></span></span>`;
+
+// Acercar y alejar un dibujo: botones, rueda del ratón (hacia donde apunta) y dos dedos. El dibujo multiplica su escala por z.k y
+// se recorre z.x, z.y pixeles. Si unDedo es verdadero, arrastrar también lo recorre cuando está acercado.
+function crearZoom(lienzo, caja, pintar, unDedo) {
+  const z = { k: 1, x: 0, y: 0 }, dedos = new Map();
+  caja.insertAdjacentHTML('beforeend', '<button type="button" data-z="ajustar" hidden>Ajustar</button><button type="button" data-z="menos" aria-label="Alejar">−</button><button type="button" data-z="mas" aria-label="Acercar">+</button>');
+  const listo = () => {
+    caja.querySelector('[data-z=ajustar]').hidden = z.k === 1 && !z.x && !z.y;
+    if (unDedo) { lienzo.style.touchAction = z.k > 1 ? 'none' : ''; lienzo.style.cursor = z.k > 1 ? 'grab' : ''; }
+    pintar();
+  };
+  const poner = (k, px = 0, py = 0) => {  // px, py: punto que se queda fijo, medido desde el centro
+    k = Math.max(.25, Math.min(40, k)); const r = k / z.k;
+    z.x = px - (px - z.x) * r; z.y = py - (py - z.y) * r; z.k = Math.abs(k - 1) < 1e-6 ? 1 : k; listo();
+  };
+  const centro = (x, y) => { const q = lienzo.getBoundingClientRect(); return [x - q.left - q.width / 2, y - q.top - q.height / 2]; };
+  z.ajustar = () => { z.k = 1; z.x = z.y = 0; listo(); };
+  z.dedos = () => dedos.size;
+  caja.addEventListener('click', ev => { const b = ev.target.closest('[data-z]')?.dataset.z; if (b === 'ajustar') z.ajustar(); else if (b) poner(z.k * (b === 'mas' ? 1.5 : 1 / 1.5)); });
+  lienzo.addEventListener('wheel', ev => { ev.preventDefault(); poner(z.k * Math.exp(-Math.max(-60, Math.min(60, ev.deltaMode ? ev.deltaY * 20 : ev.deltaY)) * .004), ...centro(ev.clientX, ev.clientY)); }, { passive: false });
+  // con dos dedos el dibujo se acerca; sin esto el navegador se queda con el gesto
+  lienzo.addEventListener('touchstart', ev => { if (ev.touches.length > 1) ev.preventDefault(); }, { passive: false });
+  lienzo.addEventListener('touchmove', ev => { if (ev.touches.length > 1) ev.preventDefault(); }, { passive: false });
+  lienzo.addEventListener('pointerdown', ev => { dedos.set(ev.pointerId, [ev.clientX, ev.clientY]); lienzo.setPointerCapture(ev.pointerId); });
+  lienzo.addEventListener('pointermove', ev => {
+    if (!dedos.has(ev.pointerId)) return;
+    const antes = [...dedos.values()]; dedos.set(ev.pointerId, [ev.clientX, ev.clientY]); const ahora = [...dedos.values()];
+    if (ahora.length === 2) {
+      const medio = q => [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2], ancho = q => Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1, [a, b] = [medio(antes), medio(ahora)];
+      z.x += b[0] - a[0]; z.y += b[1] - a[1]; poner(z.k * ancho(ahora) / ancho(antes), ...centro(...b));
+    } else if (unDedo && z.k > 1 && ahora.length === 1) { z.x += ahora[0][0] - antes[0][0]; z.y += ahora[0][1] - antes[0][1]; listo(); }
+  });
+  for (const t of ['pointerup', 'pointercancel']) lienzo.addEventListener(t, ev => dedos.delete(ev.pointerId));
+  return z;
+}
+</script>
+<script>
+// Lo escribe exportar_trigonometricas.py; no se edita a mano.
+const EJERCICIOS = [
+{"t": "IMPAR", "n": "Ejemplo 3.93", "f": "\\sen{x}^{4}\\cos{x}", "g": "\\sen{x}^{4}\\cos{x}", "k": 1, "r": "\\f{\\sen{x}^{5}}{5}", "a": "0", "b": "\\f{π}{2}", "c": 0.2, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.94", "f": "\\cos{x}^{3}", "g": "\\cos{x}-\\sen{x}^{2}\\cos{x}", "k": 2, "r": "\\sen{x}-\\f{\\sen{x}^{3}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.66666667, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.95", "f": "\\sen{2x}^{3}", "g": "\\sen{2x}-\\sen{2x}\\cos{2x}^{2}", "k": 2, "r": "\\f{\\cos{2x}^{3}}{6}-\\f{\\cos{2x}}{2}", "a": "0", "b": "\\f{π}{2}", "c": 0.66666667, "u": "\\cos{2x}", "du": "-2\\sen{2x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.96", "f": "\\sen{x}^{2}\\cos{x}^{3}", "g": "\\sen{x}^{2}\\cos{x}-\\sen{x}^{4}\\cos{x}", "k": 2, "r": "\\f{\\sen{x}^{3}}{3}-\\f{\\sen{x}^{5}}{5}", "a": "0", "b": "\\f{π}{2}", "c": 0.13333333, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.97", "f": "\\sen{x}^{3}\\cos{x}^{2}", "g": "\\sen{x}\\cos{x}^{2}-\\sen{x}\\cos{x}^{4}", "k": 2, "r": "\\f{\\cos{x}^{5}}{5}-\\f{\\cos{x}^{3}}{3}", "a": "0", "b": "π", "c": 0.26666667, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.98", "f": "\\cos{x}^{5}", "g": "\\cos{x}-2\\sen{x}^{2}\\cos{x}+\\sen{x}^{4}\\cos{x}", "k": 3, "r": "\\sen{x}+\\f{\\sen{x}^{5}}{5}-\\f{2\\sen{x}^{3}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.53333333, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.99", "f": "\\sen{x}^{3}\\cos{x}^{3}", "g": "\\sen{x}^{3}\\cos{x}-\\sen{x}^{5}\\cos{x}", "k": 2, "r": "\\f{\\sen{x}^{4}}{4}-\\f{\\sen{x}^{6}}{6}", "a": "0", "b": "\\f{π}{2}", "c": 0.08333333, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.100", "f": "\\f{\\cos{x}^{3}}{\\sen{x}^{2}}", "g": "\\f{\\cos{x}}{\\sen{x}^{2}}-\\cos{x}", "k": 2, "r": "-\\f{1}{\\sen{x}}-\\sen{x}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.12132034, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.101", "f": "\\f{\\sen{x}^{3}}{\\cos{x}}", "g": "\\f{\\sen{x}}{\\cos{x}}-\\sen{x}\\cos{x}", "k": 2, "r": "\\f{\\cos{x}^{2}}{2}-\\ln{\\abs{\\cos{x}}}", "a": "0", "b": "\\f{π}{4}", "c": 0.09657359, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejemplo 3.102", "f": "\\f{\\cos{x}^{3}}{1-\\sen{x}}", "g": "\\cos{x}+\\sen{x}\\cos{x}", "k": 2, "r": "\\sen{x}+\\f{\\sen{x}^{2}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.95710678},
+{"t": "IMPAR", "n": "Ejercicio 1", "f": "\\sen{x}\\cos{x}^{6}", "g": "\\sen{x}\\cos{x}^{6}", "k": 1, "r": "-\\f{\\cos{x}^{7}}{7}", "a": "0", "b": "π", "c": 0.28571429, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 2", "f": "\\sen{x}^{5}\\cos{x}", "g": "\\sen{x}^{5}\\cos{x}", "k": 1, "r": "\\f{\\sen{x}^{6}}{6}", "a": "0", "b": "\\f{π}{2}", "c": 0.16666667, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 3", "f": "\\sen{x}^{3}", "g": "\\sen{x}-\\sen{x}\\cos{x}^{2}", "k": 2, "r": "\\f{\\cos{x}^{3}}{3}-\\cos{x}", "a": "0", "b": "π", "c": 1.33333333, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 4", "f": "\\cos{2x}^{3}", "g": "\\cos{2x}-\\sen{2x}^{2}\\cos{2x}", "k": 2, "r": "\\f{\\sen{2x}}{2}-\\f{\\sen{2x}^{3}}{6}", "a": "0", "b": "\\f{π}{4}", "c": 0.33333333, "u": "\\sen{2x}", "du": "2\\cos{2x}"},
+{"t": "IMPAR", "n": "Ejercicio 5", "f": "\\sen{3x}^{2}\\cos{3x}", "g": "\\sen{3x}^{2}\\cos{3x}", "k": 1, "r": "\\f{\\sen{3x}^{3}}{9}", "a": "0", "b": "\\f{π}{2}", "c": -0.11111111, "u": "\\sen{3x}", "du": "3\\cos{3x}"},
+{"t": "IMPAR", "n": "Ejercicio 6", "f": "\\sen{x}^{4}\\cos{x}^{3}", "g": "\\sen{x}^{4}\\cos{x}-\\sen{x}^{6}\\cos{x}", "k": 2, "r": "\\f{\\sen{x}^{5}}{5}-\\f{\\sen{x}^{7}}{7}", "a": "0", "b": "\\f{π}{2}", "c": 0.05714286, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 7", "f": "\\sen{x}^{3}\\cos{x}^{4}", "g": "\\sen{x}\\cos{x}^{4}-\\sen{x}\\cos{x}^{6}", "k": 2, "r": "\\f{\\cos{x}^{7}}{7}-\\f{\\cos{x}^{5}}{5}", "a": "0", "b": "π", "c": 0.11428571, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 8", "f": "\\sen{5x}^{3}", "g": "\\sen{5x}-\\sen{5x}\\cos{5x}^{2}", "k": 2, "r": "\\f{\\cos{5x}^{3}}{15}-\\f{\\cos{5x}}{5}", "a": "0", "b": "π", "c": 0.26666667, "u": "\\cos{5x}", "du": "-5\\sen{5x}"},
+{"t": "IMPAR", "n": "Ejercicio 9", "f": "\\cos{\\f{x}{2}}^{3}", "g": "\\cos{\\f{x}{2}}-\\sen{\\f{x}{2}}^{2}\\cos{\\f{x}{2}}", "k": 2, "r": "2\\sen{\\f{x}{2}}-\\f{2\\sen{\\f{x}{2}}^{3}}{3}", "a": "0", "b": "π", "c": 1.33333333, "u": "\\sen{\\f{x}{2}}", "du": "\\f{\\cos{\\f{x}{2}}}{2}"},
+{"t": "IMPAR", "n": "Ejercicio 10", "f": "\\f{\\cos{x}}{\\sen{x}^{3}}", "g": "\\f{\\cos{x}}{\\sen{x}^{3}}", "k": 1, "r": "-\\f{1}{2\\sen{x}^{2}}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.5, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 11", "f": "\\sen{x}^{5}", "g": "\\sen{x}-2\\sen{x}\\cos{x}^{2}+\\sen{x}\\cos{x}^{4}", "k": 3, "r": "\\f{2\\cos{x}^{3}}{3}-\\cos{x}-\\f{\\cos{x}^{5}}{5}", "a": "0", "b": "π", "c": 1.06666667, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 12", "f": "\\sen{x}^{3}\\cos{x}^{6}", "g": "\\sen{x}\\cos{x}^{6}-\\sen{x}\\cos{x}^{8}", "k": 2, "r": "\\f{\\cos{x}^{9}}{9}-\\f{\\cos{x}^{7}}{7}", "a": "0", "b": "π", "c": 0.06349206, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 13", "f": "\\sen{3x}^{2}\\cos{3x}^{3}", "g": "\\sen{3x}^{2}\\cos{3x}-\\sen{3x}^{4}\\cos{3x}", "k": 2, "r": "\\f{\\sen{3x}^{3}}{9}-\\f{\\sen{3x}^{5}}{15}", "a": "0", "b": "\\f{π}{2}", "c": -0.04444444, "u": "\\sen{3x}", "du": "3\\cos{3x}"},
+{"t": "IMPAR", "n": "Ejercicio 14", "f": "\\sen{2x}^{3}\\cos{2x}^{2}", "g": "\\sen{2x}\\cos{2x}^{2}-\\sen{2x}\\cos{2x}^{4}", "k": 2, "r": "\\f{\\cos{2x}^{5}}{10}-\\f{\\cos{2x}^{3}}{6}", "a": "0", "b": "\\f{π}{2}", "c": 0.13333333, "u": "\\cos{2x}", "du": "-2\\sen{2x}"},
+{"t": "IMPAR", "n": "Ejercicio 15", "f": "\\sen{x}\\cos{x}^{3}", "g": "\\sen{x}\\cos{x}-\\sen{x}^{3}\\cos{x}", "k": 2, "r": "\\f{\\sen{x}^{2}}{2}-\\f{\\sen{x}^{4}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.25, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 16", "f": "\\sen{x}^{2}\\cos{x}^{5}", "g": "\\sen{x}^{2}\\cos{x}-2\\sen{x}^{4}\\cos{x}+\\sen{x}^{6}\\cos{x}", "k": 3, "r": "\\f{\\sen{x}^{3}}{3}+\\f{\\sen{x}^{7}}{7}-\\f{2\\sen{x}^{5}}{5}", "a": "0", "b": "\\f{π}{2}", "c": 0.07619048, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 17", "f": "\\sen{x}^{5}\\cos{x}^{2}", "g": "\\sen{x}\\cos{x}^{2}-2\\sen{x}\\cos{x}^{4}+\\sen{x}\\cos{x}^{6}", "k": 3, "r": "\\f{2\\cos{x}^{5}}{5}-\\f{\\cos{x}^{3}}{3}-\\f{\\cos{x}^{7}}{7}", "a": "0", "b": "π", "c": 0.15238095, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 18", "f": "\\cos{2x}^{5}", "g": "\\cos{2x}-2\\sen{2x}^{2}\\cos{2x}+\\sen{2x}^{4}\\cos{2x}", "k": 3, "r": "\\f{\\sen{2x}}{2}+\\f{\\sen{2x}^{5}}{10}-\\f{\\sen{2x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 0.26666667, "u": "\\sen{2x}", "du": "2\\cos{2x}"},
+{"t": "IMPAR", "n": "Ejercicio 19", "f": "\\f{\\cos{x}^{3}}{\\sen{x}^{4}}", "g": "\\f{\\cos{x}}{\\sen{x}^{4}}-\\f{\\cos{x}}{\\sen{x}^{2}}", "k": 2, "r": "\\f{1}{\\sen{x}}-\\f{1}{3\\sen{x}^{3}}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.19526215, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 20", "f": "\\f{\\sen{x}^{3}}{\\cos{x}^{2}}", "g": "\\f{\\sen{x}}{\\cos{x}^{2}}-\\sen{x}", "k": 2, "r": "\\f{1}{\\cos{x}}+\\cos{x}", "a": "0", "b": "\\f{π}{4}", "c": 0.12132034, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 21", "f": "\\f{\\cos{x}^{3}}{\\sen{x}}", "g": "\\f{\\cos{x}}{\\sen{x}}-\\sen{x}\\cos{x}", "k": 2, "r": "\\ln{\\abs{\\sen{x}}}-\\f{\\sen{x}^{2}}{2}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.09657359, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 22", "f": "\\sen{\\f{x}{2}}^{5}", "g": "\\sen{\\f{x}{2}}-2\\sen{\\f{x}{2}}\\cos{\\f{x}{2}}^{2}+\\sen{\\f{x}{2}}\\cos{\\f{x}{2}}^{4}", "k": 3, "r": "\\f{4\\cos{\\f{x}{2}}^{3}}{3}-2\\cos{\\f{x}{2}}-\\f{2\\cos{\\f{x}{2}}^{5}}{5}", "a": "0", "b": "π", "c": 1.06666667, "u": "\\cos{\\f{x}{2}}", "du": "-\\f{\\sen{\\f{x}{2}}}{2}"},
+{"t": "IMPAR", "n": "Ejercicio 23", "f": "\\r{\\sen{x}}\\cos{x}^{3}", "g": "\\r{\\sen{x}}\\cos{x}-\\sen{x}^{\\f{5}{2}}\\cos{x}", "k": 2, "r": "\\f{2\\sen{x}^{\\f{3}{2}}}{3}-\\f{2\\sen{x}^{\\f{7}{2}}}{7}", "a": "0", "b": "\\f{π}{2}", "c": 0.38095238, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 24", "f": "\\sen{x}^{3}\\r{\\cos{x}}", "g": "\\sen{x}\\r{\\cos{x}}-\\sen{x}\\cos{x}^{\\f{5}{2}}", "k": 2, "r": "\\f{2\\cos{x}^{\\f{7}{2}}}{7}-\\f{2\\cos{x}^{\\f{3}{2}}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.38095238, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 25", "f": "\\cos{x}^{7}", "g": "\\cos{x}-3\\sen{x}^{2}\\cos{x}+3\\sen{x}^{4}\\cos{x}-\\sen{x}^{6}\\cos{x}", "k": 4, "r": "\\sen{x}+\\f{3\\sen{x}^{5}}{5}-\\sen{x}^{3}-\\f{\\sen{x}^{7}}{7}", "a": "0", "b": "\\f{π}{2}", "c": 0.45714286, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 26", "f": "\\f{\\cos{x}^{3}}{\\r{\\sen{x}}}", "g": "\\f{\\cos{x}}{\\r{\\sen{x}}}-\\sen{x}^{\\f{3}{2}}\\cos{x}", "k": 2, "r": "2\\r{\\sen{x}}-\\f{2\\sen{x}^{\\f{5}{2}}}{5}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.08638645, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 27", "f": "\\f{\\sen{x}^{3}}{\\cos{x}^{4}}", "g": "\\f{\\sen{x}}{\\cos{x}^{4}}-\\f{\\sen{x}}{\\cos{x}^{2}}", "k": 2, "r": "\\f{1}{3\\cos{x}^{3}}-\\f{1}{\\cos{x}}", "a": "0", "b": "\\f{π}{4}", "c": 0.19526215, "u": "\\cos{x}", "du": "-\\sen{x}"},
+{"t": "IMPAR", "n": "Ejercicio 28", "f": "\\f{\\cos{x}^{5}}{\\sen{x}^{2}}", "g": "\\f{\\cos{x}}{\\sen{x}^{2}}-2\\cos{x}+\\sen{x}^{2}\\cos{x}", "k": 3, "r": "\\f{\\sen{x}^{3}}{3}-\\f{1}{\\sen{x}}-2\\sen{x}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.04390933, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 29", "f": "\\sen{x}^{3}\\cos{x}^{5}", "g": "\\sen{x}^{3}\\cos{x}-2\\sen{x}^{5}\\cos{x}+\\sen{x}^{7}\\cos{x}", "k": 3, "r": "\\f{\\sen{x}^{4}}{4}+\\f{\\sen{x}^{8}}{8}-\\f{\\sen{x}^{6}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.04166667, "u": "\\sen{x}", "du": "\\cos{x}"},
+{"t": "IMPAR", "n": "Ejercicio 30", "f": "\\f{\\sen{x}^{3}}{1+\\cos{x}}", "g": "\\sen{x}-\\sen{x}\\cos{x}", "k": 2, "r": "-\\cos{x}-\\f{\\sen{x}^{2}}{2}", "a": "0", "b": "\\f{π}{2}", "c": 0.5},
+{"t": "PARES", "n": "Ejemplo 3.103", "f": "\\sen{x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejemplo 3.104", "f": "\\cos{3x}^{2}", "g": "\\f{1}{2}+\\f{\\cos{6x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{6x}}{12}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejemplo 3.105", "f": "\\sen{\\f{x}{2}}^{2}", "g": "\\f{1}{2}-\\f{\\cos{x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{x}}{2}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejemplo 3.106", "f": "\\sen{x}^{2}\\cos{x}^{2}", "g": "\\f{1}{8}-\\f{\\cos{4x}}{8}", "k": 2, "r": "\\f{x}{8}-\\f{\\sen{4x}}{32}", "a": "0", "b": "π", "c": 0.39269908},
+{"t": "PARES", "n": "Ejemplo 3.107", "f": "\\p{1+\\sen{x}}^{2}", "g": "\\f{3}{2}+2\\sen{x}-\\f{\\cos{2x}}{2}", "k": 3, "r": "\\f{3x}{2}-2\\cos{x}-\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 8.71238898},
+{"t": "PARES", "n": "Ejemplo 3.108", "f": "\\cos{x}^{4}", "g": "\\f{3}{8}+\\f{\\cos{2x}}{2}+\\f{\\cos{4x}}{8}", "k": 3, "r": "\\f{3x}{8}+\\f{\\sen{2x}}{4}+\\f{\\sen{4x}}{32}", "a": "0", "b": "π", "c": 1.17809725},
+{"t": "PARES", "n": "Ejemplo 3.109", "f": "\\sen{3x}^{4}", "g": "\\f{3}{8}-\\f{\\cos{6x}}{2}+\\f{\\cos{12x}}{8}", "k": 3, "r": "\\f{3x}{8}-\\f{\\sen{6x}}{12}+\\f{\\sen{12x}}{96}", "a": "0", "b": "π", "c": 1.17809725},
+{"t": "PARES", "n": "Ejemplo 3.110", "f": "\\sen{x}^{4}\\cos{x}^{2}", "g": "\\f{1}{16}-\\f{\\cos{4x}}{16}-\\f{\\sen{2x}^{2}\\cos{2x}}{8}", "k": 3, "r": "\\f{x}{16}-\\f{\\sen{4x}}{64}-\\f{\\sen{2x}^{3}}{48}", "a": "0", "b": "π", "c": 0.19634954},
+{"t": "PARES", "n": "Ejemplo 3.111", "f": "x\\sen{x}^{2}", "g": "\\f{x}{2}-\\f{x\\cos{2x}}{2}", "k": 2, "r": "\\f{x^{2}}{4}-\\f{x\\sen{2x}}{4}-\\f{\\cos{2x}}{8}", "a": "0", "b": "π", "c": 2.4674011},
+{"t": "PARES", "n": "Ejercicio 31", "f": "\\cos{x}^{2}", "g": "\\f{1}{2}+\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejercicio 32", "f": "\\sen{2x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{4x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{4x}}{8}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejercicio 33", "f": "\\cos{\\f{x}{2}}^{2}", "g": "\\f{1}{2}+\\f{\\cos{x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{x}}{2}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejercicio 34", "f": "\\sen{5x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{10x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{10x}}{20}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejercicio 35", "f": "\\cos{4x}^{2}", "g": "\\f{1}{2}+\\f{\\cos{8x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{8x}}{16}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejercicio 36", "f": "\\sen{\\f{x}{4}}^{2}", "g": "\\f{1}{2}-\\f{\\cos{\\f{x}{2}}}{2}", "k": 2, "r": "\\f{x}{2}-\\sen{\\f{x}{2}}", "a": "0", "b": "π", "c": 0.57079633},
+{"t": "PARES", "n": "Ejercicio 37", "f": "4\\cos{2x}^{2}", "g": "2+2\\cos{4x}", "k": 2, "r": "2x+\\f{\\sen{4x}}{2}", "a": "0", "b": "π", "c": 6.28318531},
+{"t": "PARES", "n": "Ejercicio 38", "f": "6\\sen{3x}^{2}", "g": "3-3\\cos{6x}", "k": 2, "r": "3x-\\f{\\sen{6x}}{2}", "a": "0", "b": "π", "c": 9.42477796},
+{"t": "PARES", "n": "Ejercicio 39", "f": "\\cos{x}^{2}-\\sen{x}^{2}", "g": "\\cos{2x}", "k": 1, "r": "\\f{\\sen{2x}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.5},
+{"t": "PARES", "n": "Ejercicio 40", "f": "\\sen{x}^{2}+\\cos{x}", "g": "\\f{1}{2}-\\f{\\cos{2x}}{2}+\\cos{x}", "k": 3, "r": "\\f{x}{2}-\\f{\\sen{2x}}{4}+\\sen{x}", "a": "0", "b": "π", "c": 1.57079633},
+{"t": "PARES", "n": "Ejercicio 41", "f": "\\p{1+\\cos{x}}^{2}", "g": "\\f{3}{2}+2\\cos{x}+\\f{\\cos{2x}}{2}", "k": 3, "r": "\\f{3x}{2}+2\\sen{x}+\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 4.71238898},
+{"t": "PARES", "n": "Ejercicio 42", "f": "\\sen{2x}^{2}\\cos{2x}^{2}", "g": "\\f{1}{8}-\\f{\\cos{8x}}{8}", "k": 2, "r": "\\f{x}{8}-\\f{\\sen{8x}}{64}", "a": "0", "b": "π", "c": 0.39269908},
+{"t": "PARES", "n": "Ejercicio 43", "f": "\\sen{x}^{4}", "g": "\\f{3}{8}-\\f{\\cos{2x}}{2}+\\f{\\cos{4x}}{8}", "k": 3, "r": "\\f{3x}{8}-\\f{\\sen{2x}}{4}+\\f{\\sen{4x}}{32}", "a": "0", "b": "π", "c": 1.17809725},
+{"t": "PARES", "n": "Ejercicio 44", "f": "\\sen{\\f{x}{2}}^{2}\\cos{\\f{x}{2}}^{2}", "g": "\\f{1}{8}-\\f{\\cos{2x}}{8}", "k": 2, "r": "\\f{x}{8}-\\f{\\sen{2x}}{16}", "a": "0", "b": "π", "c": 0.39269908},
+{"t": "PARES", "n": "Ejercicio 45", "f": "\\p{2-\\sen{x}}^{2}", "g": "\\f{9}{2}-4\\sen{x}-\\f{\\cos{2x}}{2}", "k": 3, "r": "\\f{9x}{2}+4\\cos{x}-\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 6.13716694},
+{"t": "PARES", "n": "Ejercicio 46", "f": "\\p{\\cos{x}+\\sen{x}}^{2}", "g": "1+\\sen{2x}", "k": 2, "r": "x-\\f{\\cos{2x}}{2}", "a": "0", "b": "π", "c": 3.14159265},
+{"t": "PARES", "n": "Ejercicio 47", "f": "\\cos{2x}^{4}", "g": "\\f{3}{8}+\\f{\\cos{4x}}{2}+\\f{\\cos{8x}}{8}", "k": 3, "r": "\\f{3x}{8}+\\f{\\sen{4x}}{8}+\\f{\\sen{8x}}{64}", "a": "0", "b": "π", "c": 1.17809725},
+{"t": "PARES", "n": "Ejercicio 48", "f": "\\sen{\\f{x}{2}}^{4}", "g": "\\f{3}{8}-\\f{\\cos{x}}{2}+\\f{\\cos{2x}}{8}", "k": 3, "r": "\\f{3x}{8}-\\f{\\sen{x}}{2}+\\f{\\sen{2x}}{16}", "a": "0", "b": "π", "c": 1.17809725},
+{"t": "PARES", "n": "Ejercicio 49", "f": "\\cos{x}^{4}-\\sen{x}^{4}", "g": "\\cos{2x}", "k": 1, "r": "\\f{\\sen{2x}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.5},
+{"t": "PARES", "n": "Ejercicio 50", "f": "\\f{1}{1+\\cos{2x}}", "g": "\\f{\\sec{x}^{2}}{2}", "k": 1, "r": "\\f{\\tan{x}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.5},
+{"t": "PARES", "n": "Ejercicio 51", "f": "\\p{1-\\cos{2x}}^{2}", "g": "\\f{3}{2}-2\\cos{2x}+\\f{\\cos{4x}}{2}", "k": 3, "r": "\\f{3x}{2}-\\sen{2x}+\\f{\\sen{4x}}{8}", "a": "0", "b": "π", "c": 4.71238898},
+{"t": "PARES", "n": "Ejercicio 52", "f": "\\sen{3x}^{2}\\cos{3x}^{2}", "g": "\\f{1}{8}-\\f{\\cos{12x}}{8}", "k": 2, "r": "\\f{x}{8}-\\f{\\sen{12x}}{96}", "a": "0", "b": "π", "c": 0.39269908},
+{"t": "PARES", "n": "Ejercicio 53", "f": "x\\cos{x}^{2}", "g": "\\f{x}{2}+\\f{x\\cos{2x}}{2}", "k": 2, "r": "\\f{x^{2}}{4}+\\f{x\\sen{2x}}{4}+\\f{\\cos{2x}}{8}", "a": "0", "b": "π", "c": 2.4674011},
+{"t": "PARES", "n": "Ejercicio 54", "f": "\\sen{x}^{2}\\cos{x}^{4}", "g": "\\f{1}{16}-\\f{\\cos{4x}}{16}+\\f{\\sen{2x}^{2}\\cos{2x}}{8}", "k": 3, "r": "\\f{x}{16}-\\f{\\sen{4x}}{64}+\\f{\\sen{2x}^{3}}{48}", "a": "0", "b": "π", "c": 0.19634954},
+{"t": "PARES", "n": "Ejercicio 55", "f": "\\sen{x}^{6}", "g": "\\f{5}{16}-\\f{\\cos{2x}}{2}+\\f{3\\cos{4x}}{16}+\\f{\\sen{2x}^{2}\\cos{2x}}{8}", "k": 4, "r": "\\f{5x}{16}-\\f{\\sen{2x}}{4}+\\f{3\\sen{4x}}{64}+\\f{\\sen{2x}^{3}}{48}", "a": "0", "b": "π", "c": 0.9817477},
+{"t": "PARES", "n": "Ejercicio 56", "f": "\\cos{x}^{6}", "g": "\\f{5}{16}+\\f{\\cos{2x}}{2}+\\f{3\\cos{4x}}{16}-\\f{\\sen{2x}^{2}\\cos{2x}}{8}", "k": 4, "r": "\\f{5x}{16}+\\f{\\sen{2x}}{4}+\\f{3\\sen{4x}}{64}-\\f{\\sen{2x}^{3}}{48}", "a": "0", "b": "π", "c": 0.9817477},
+{"t": "PARES", "n": "Ejercicio 57", "f": "\\sen{2x}^{2}\\cos{2x}^{4}", "g": "\\f{1}{16}-\\f{\\cos{8x}}{16}+\\f{\\sen{4x}^{2}\\cos{4x}}{8}", "k": 3, "r": "\\f{x}{16}-\\f{\\sen{8x}}{128}+\\f{\\sen{4x}^{3}}{96}", "a": "0", "b": "π", "c": 0.19634954},
+{"t": "PARES", "n": "Ejercicio 58", "f": "\\sen{x}^{4}\\cos{x}^{4}", "g": "\\f{3}{128}-\\f{\\cos{4x}}{32}+\\f{\\cos{8x}}{128}", "k": 3, "r": "\\f{3x}{128}-\\f{\\sen{4x}}{128}+\\f{\\sen{8x}}{1024}", "a": "0", "b": "π", "c": 0.07363108},
+{"t": "TANSEC", "n": "Ejemplo 3.112", "f": "\\tan{x}^{3}\\sec{x}^{2}", "g": "\\tan{x}^{3}\\sec{x}^{2}", "k": 1, "r": "\\f{\\tan{x}^{4}}{4}", "a": "0", "b": "\\f{π}{4}", "c": 0.25, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejemplo 3.113", "f": "\\tan{x}\\sec{x}^{4}", "g": "\\tan{x}\\sec{x}^{4}", "k": 1, "r": "\\f{\\sec{x}^{4}}{4}", "a": "0", "b": "\\f{π}{4}", "c": 0.75, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejemplo 3.114", "f": "\\sec{x}^{4}", "g": "\\sec{x}^{2}+\\tan{x}^{2}\\sec{x}^{2}", "k": 2, "r": "\\tan{x}+\\f{\\tan{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 1.33333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejemplo 3.115", "f": "\\tan{x}^{2}\\sec{x}^{4}", "g": "\\tan{x}^{2}\\sec{x}^{2}+\\tan{x}^{4}\\sec{x}^{2}", "k": 2, "r": "\\f{\\tan{x}^{3}}{3}+\\f{\\tan{x}^{5}}{5}", "a": "0", "b": "\\f{π}{4}", "c": 0.53333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejemplo 3.116", "f": "\\tan{x}^{3}\\sec{x}", "g": "-\\tan{x}\\sec{x}+\\tan{x}\\sec{x}^{3}", "k": 2, "r": "\\f{\\sec{x}^{3}}{3}-\\sec{x}", "a": "0", "b": "\\f{π}{4}", "c": 0.19526215, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejemplo 3.117", "f": "\\tan{x}^{3}\\sec{x}^{3}", "g": "-\\tan{x}\\sec{x}^{3}+\\tan{x}\\sec{x}^{5}", "k": 2, "r": "\\f{\\sec{x}^{5}}{5}-\\f{\\sec{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 0.32189514, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejemplo 3.118", "f": "\\cot{x}^{2}\\csc{x}^{4}", "g": "\\cot{x}^{2}\\csc{x}^{2}+\\cot{x}^{4}\\csc{x}^{2}", "k": 2, "r": "-\\f{\\cot{x}^{3}}{3}-\\f{\\cot{x}^{5}}{5}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.53333333, "u": "\\cot{x}", "du": "-\\csc{x}^{2}"},
+{"t": "TANSEC", "n": "Ejemplo 3.119", "f": "\\sec{2x}^{6}", "g": "\\sec{2x}^{2}+2\\tan{2x}^{2}\\sec{2x}^{2}+\\tan{2x}^{4}\\sec{2x}^{2}", "k": 3, "r": "\\f{\\tan{2x}}{2}+\\f{\\tan{2x}^{3}}{3}+\\f{\\tan{2x}^{5}}{10}", "a": "0", "b": "\\f{π}{8}", "c": 0.93333333, "u": "\\tan{2x}", "du": "2\\sec{2x}^{2}"},
+{"t": "TANSEC", "n": "Ejemplo 3.120", "f": "\\cot{x}^{3}\\csc{x}^{3}", "g": "-\\cot{x}\\csc{x}^{3}+\\cot{x}\\csc{x}^{5}", "k": 2, "r": "\\f{\\csc{x}^{3}}{3}-\\f{\\csc{x}^{5}}{5}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.32189514, "u": "\\csc{x}", "du": "-\\cot{x}\\csc{x}"},
+{"t": "TANSEC", "n": "Ejemplo 3.121", "f": "\\f{\\sec{x}^{4}}{\\tan{x}^{2}}", "g": "\\f{\\sec{x}^{2}}{\\tan{x}^{2}}+\\sec{x}^{2}", "k": 2, "r": "\\tan{x}-\\f{1}{\\tan{x}}", "a": "\\f{π}{6}", "b": "\\f{π}{3}", "c": 2.30940108, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejemplo 3.122", "f": "\\f{\\sen{x}^{3}}{\\cos{x}^{5}}", "g": "\\tan{x}^{3}\\sec{x}^{2}", "k": 1, "r": "\\f{\\tan{x}^{4}}{4}", "a": "0", "b": "\\f{π}{4}", "c": 0.25, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 59", "f": "\\tan{x}^{5}\\sec{x}^{2}", "g": "\\tan{x}^{5}\\sec{x}^{2}", "k": 1, "r": "\\f{\\tan{x}^{6}}{6}", "a": "0", "b": "\\f{π}{4}", "c": 0.16666667, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 60", "f": "\\cot{x}^{2}\\csc{x}^{2}", "g": "\\cot{x}^{2}\\csc{x}^{2}", "k": 1, "r": "-\\f{\\cot{x}^{3}}{3}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.33333333, "u": "\\cot{x}", "du": "-\\csc{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 61", "f": "\\tan{x}\\sec{x}^{3}", "g": "\\tan{x}\\sec{x}^{3}", "k": 1, "r": "\\f{\\sec{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 0.60947571, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejercicio 62", "f": "\\tan{x}\\sec{x}^{2}", "g": "\\tan{x}\\sec{x}^{2}", "k": 1, "r": "\\f{\\tan{x}^{2}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.5, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 63", "f": "\\csc{x}^{4}", "g": "\\csc{x}^{2}+\\cot{x}^{2}\\csc{x}^{2}", "k": 2, "r": "-\\cot{x}-\\f{\\cot{x}^{3}}{3}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 1.33333333, "u": "\\cot{x}", "du": "-\\csc{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 64", "f": "\\tan{3x}^{2}\\sec{3x}^{2}", "g": "\\tan{3x}^{2}\\sec{3x}^{2}", "k": 1, "r": "\\f{\\tan{3x}^{3}}{9}", "a": "0", "b": "\\f{π}{12}", "c": 0.11111111, "u": "\\tan{3x}", "du": "3\\sec{3x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 65", "f": "\\cot{x}\\csc{x}^{4}", "g": "\\cot{x}\\csc{x}^{4}", "k": 1, "r": "-\\f{\\csc{x}^{4}}{4}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.75, "u": "\\csc{x}", "du": "-\\cot{x}\\csc{x}"},
+{"t": "TANSEC", "n": "Ejercicio 66", "f": "\\tan{x}^{7}\\sec{x}^{2}", "g": "\\tan{x}^{7}\\sec{x}^{2}", "k": 1, "r": "\\f{\\tan{x}^{8}}{8}", "a": "0", "b": "\\f{π}{4}", "c": 0.125, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 67", "f": "\\sec{3x}^{4}", "g": "\\sec{3x}^{2}+\\tan{3x}^{2}\\sec{3x}^{2}", "k": 2, "r": "\\f{\\tan{3x}}{3}+\\f{\\tan{3x}^{3}}{9}", "a": "0", "b": "\\f{π}{12}", "c": 0.44444444, "u": "\\tan{3x}", "du": "3\\sec{3x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 68", "f": "\\tan{x}^{4}\\sec{x}^{4}", "g": "\\tan{x}^{4}\\sec{x}^{2}+\\tan{x}^{6}\\sec{x}^{2}", "k": 2, "r": "\\f{\\tan{x}^{5}}{5}+\\f{\\tan{x}^{7}}{7}", "a": "0", "b": "\\f{π}{4}", "c": 0.34285714, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 69", "f": "\\tan{2x}^{3}\\sec{2x}", "g": "-\\tan{2x}\\sec{2x}+\\tan{2x}\\sec{2x}^{3}", "k": 2, "r": "\\f{\\sec{2x}^{3}}{6}-\\f{\\sec{2x}}{2}", "a": "0", "b": "\\f{π}{8}", "c": 0.09763107, "u": "\\sec{2x}", "du": "2\\tan{2x}\\sec{2x}"},
+{"t": "TANSEC", "n": "Ejercicio 70", "f": "\\cot{x}^{3}\\csc{x}", "g": "-\\cot{x}\\csc{x}+\\cot{x}\\csc{x}^{3}", "k": 2, "r": "\\csc{x}-\\f{\\csc{x}^{3}}{3}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.19526215, "u": "\\csc{x}", "du": "-\\cot{x}\\csc{x}"},
+{"t": "TANSEC", "n": "Ejercicio 71", "f": "\\tan{x}^{3}\\sec{x}^{4}", "g": "\\tan{x}^{3}\\sec{x}^{2}+\\tan{x}^{5}\\sec{x}^{2}", "k": 2, "r": "\\f{\\tan{x}^{4}}{4}+\\f{\\tan{x}^{6}}{6}", "a": "0", "b": "\\f{π}{4}", "c": 0.41666667, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 72", "f": "\\tan{x}^{3}\\sec{x}^{7}", "g": "-\\tan{x}\\sec{x}^{7}+\\tan{x}\\sec{x}^{9}", "k": 2, "r": "\\f{\\sec{x}^{9}}{9}-\\f{\\sec{x}^{7}}{7}", "a": "0", "b": "\\f{π}{4}", "c": 0.9296594, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejercicio 73", "f": "\\csc{2x}^{4}", "g": "\\csc{2x}^{2}+\\cot{2x}^{2}\\csc{2x}^{2}", "k": 2, "r": "-\\f{\\cot{2x}}{2}-\\f{\\cot{2x}^{3}}{6}", "a": "\\f{π}{6}", "b": "\\f{π}{3}", "c": 0.6415003, "u": "\\cot{2x}", "du": "-2\\csc{2x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 74", "f": "\\sec{x}^{6}", "g": "\\sec{x}^{2}+2\\tan{x}^{2}\\sec{x}^{2}+\\tan{x}^{4}\\sec{x}^{2}", "k": 3, "r": "\\tan{x}+\\f{2\\tan{x}^{3}}{3}+\\f{\\tan{x}^{5}}{5}", "a": "0", "b": "\\f{π}{4}", "c": 1.86666667, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 75", "f": "\\cot{x}^{3}\\csc{x}^{4}", "g": "\\cot{x}^{3}\\csc{x}^{2}+\\cot{x}^{5}\\csc{x}^{2}", "k": 2, "r": "-\\f{\\cot{x}^{4}}{4}-\\f{\\cot{x}^{6}}{6}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.41666667, "u": "\\cot{x}", "du": "-\\csc{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 76", "f": "\\tan{x}^{3}\\sec{x}^{5}", "g": "-\\tan{x}\\sec{x}^{5}+\\tan{x}\\sec{x}^{7}", "k": 2, "r": "\\f{\\sec{x}^{7}}{7}-\\f{\\sec{x}^{5}}{5}", "a": "0", "b": "\\f{π}{4}", "c": 0.54201608, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejercicio 77", "f": "\\tan{2x}^{2}\\sec{2x}^{4}", "g": "\\tan{2x}^{2}\\sec{2x}^{2}+\\tan{2x}^{4}\\sec{2x}^{2}", "k": 2, "r": "\\f{\\tan{2x}^{3}}{6}+\\f{\\tan{2x}^{5}}{10}", "a": "0", "b": "\\f{π}{8}", "c": 0.26666667, "u": "\\tan{2x}", "du": "2\\sec{2x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 78", "f": "\\f{\\sec{x}^{2}}{\\tan{x}^{3}}", "g": "\\f{\\sec{x}^{2}}{\\tan{x}^{3}}", "k": 1, "r": "-\\f{1}{2\\tan{x}^{2}}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.5, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 79", "f": "\\r{\\tan{x}}\\sec{x}^{2}", "g": "\\r{\\tan{x}}\\sec{x}^{2}", "k": 1, "r": "\\f{2\\tan{x}^{\\f{3}{2}}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 0.66666667, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 80", "f": "\\tan{x}^{5}\\sec{x}", "g": "\\tan{x}\\sec{x}-2\\tan{x}\\sec{x}^{3}+\\tan{x}\\sec{x}^{5}", "k": 3, "r": "\\sec{x}+\\f{\\sec{x}^{5}}{5}-\\f{2\\sec{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 0.126633, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejercicio 81", "f": "\\tan{x}^{2}\\sec{x}^{6}", "g": "\\tan{x}^{2}\\sec{x}^{2}+2\\tan{x}^{4}\\sec{x}^{2}+\\tan{x}^{6}\\sec{x}^{2}", "k": 3, "r": "\\f{\\tan{x}^{3}}{3}+\\f{2\\tan{x}^{5}}{5}+\\f{\\tan{x}^{7}}{7}", "a": "0", "b": "\\f{π}{4}", "c": 0.87619048, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 82", "f": "\\r{\\tan{x}}\\sec{x}^{4}", "g": "\\r{\\tan{x}}\\sec{x}^{2}+\\tan{x}^{\\f{5}{2}}\\sec{x}^{2}", "k": 2, "r": "\\f{2\\tan{x}^{\\f{3}{2}}}{3}+\\f{2\\tan{x}^{\\f{7}{2}}}{7}", "a": "0", "b": "\\f{π}{4}", "c": 0.95238095, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 83", "f": "\\tan{x}^{5}\\sec{x}^{3}", "g": "\\tan{x}\\sec{x}^{3}-2\\tan{x}\\sec{x}^{5}+\\tan{x}\\sec{x}^{7}", "k": 3, "r": "\\f{\\sec{x}^{3}}{3}+\\f{\\sec{x}^{7}}{7}-\\f{2\\sec{x}^{5}}{5}", "a": "0", "b": "\\f{π}{4}", "c": 0.22012094, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}"},
+{"t": "TANSEC", "n": "Ejercicio 84", "f": "\\csc{x}^{6}", "g": "\\csc{x}^{2}+2\\cot{x}^{2}\\csc{x}^{2}+\\cot{x}^{4}\\csc{x}^{2}", "k": 3, "r": "-\\cot{x}-\\f{2\\cot{x}^{3}}{3}-\\f{\\cot{x}^{5}}{5}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 1.86666667, "u": "\\cot{x}", "du": "-\\csc{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 85", "f": "\\f{\\sec{x}^{4}}{\\tan{x}^{4}}", "g": "\\f{\\sec{x}^{2}}{\\tan{x}^{4}}+\\f{\\sec{x}^{2}}{\\tan{x}^{2}}", "k": 2, "r": "-\\f{1}{3\\tan{x}^{3}}-\\f{1}{\\tan{x}}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 1.33333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 86", "f": "\\cot{x}^{5}\\csc{x}", "g": "\\cot{x}\\csc{x}-2\\cot{x}\\csc{x}^{3}+\\cot{x}\\csc{x}^{5}", "k": 3, "r": "\\f{2\\csc{x}^{3}}{3}-\\csc{x}-\\f{\\csc{x}^{5}}{5}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.126633, "u": "\\csc{x}", "du": "-\\cot{x}\\csc{x}"},
+{"t": "TANSEC", "n": "Ejercicio 87", "f": "\\f{\\sen{x}^{2}}{\\cos{x}^{6}}", "g": "\\tan{x}^{2}\\sec{x}^{2}+\\tan{x}^{4}\\sec{x}^{2}", "k": 2, "r": "\\f{\\tan{x}^{3}}{3}+\\f{\\tan{x}^{5}}{5}", "a": "0", "b": "\\f{π}{4}", "c": 0.53333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 88", "f": "\\f{1}{\\cos{x}^{4}}", "g": "\\sec{x}^{2}+\\tan{x}^{2}\\sec{x}^{2}", "k": 2, "r": "\\tan{x}+\\f{\\tan{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 1.33333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}"},
+{"t": "TANSEC", "n": "Ejercicio 89", "f": "\\f{\\cos{x}^{2}}{\\sen{x}^{4}}", "g": "\\cot{x}^{2}\\csc{x}^{2}", "k": 1, "r": "-\\f{\\cot{x}^{3}}{3}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.33333333, "u": "\\cot{x}", "du": "-\\csc{x}^{2}"},
+{"t": "SOLAS", "n": "Ejemplo 3.123", "f": "\\tan{x}^{2}", "g": "\\sec{x}^{2}-1", "k": 2, "r": "\\tan{x}-x", "a": "0", "b": "\\f{π}{4}", "c": 0.21460184},
+{"t": "SOLAS", "n": "Ejemplo 3.124", "f": "\\tan{3x}^{2}", "g": "\\sec{3x}^{2}-1", "k": 2, "r": "\\f{\\tan{3x}}{3}-x", "a": "0", "b": "\\f{π}{8}", "c": 0.41203877},
+{"t": "SOLAS", "n": "Ejemplo 3.125", "f": "\\tan{x}^{3}", "g": "\\tan{x}\\sec{x}^{2}-\\tan{x}", "k": 2, "r": "\\f{\\tan{x}^{2}}{2}-\\ln{\\abs{\\sec{x}}}", "a": "0", "b": "\\f{π}{4}", "c": 0.15342641},
+{"t": "SOLAS", "n": "Ejemplo 3.126", "f": "\\tan{x}^{4}", "g": "\\tan{x}^{2}\\sec{x}^{2}-\\sec{x}^{2}+1", "k": 3, "r": "\\f{\\tan{x}^{3}}{3}-\\tan{x}+x", "a": "0", "b": "\\f{π}{4}", "c": 0.1187315},
+{"t": "SOLAS", "n": "Ejemplo 3.127", "f": "\\sec{5x}", "g": "\\sec{5x}", "k": 1, "r": "\\f{\\ln{\\abs{\\sec{5x}+\\tan{5x}}}}{5}", "a": "0", "b": "\\f{π}{12}", "c": 0.40551788},
+{"t": "SOLAS", "n": "Ejemplo 3.128", "f": "\\p{\\cot{x}+\\tan{x}}^{2}", "g": "\\sec{x}^{2}+\\csc{x}^{2}", "k": 2, "r": "\\tan{x}-\\cot{x}", "a": "\\f{π}{6}", "b": "\\f{π}{3}", "c": 2.30940108},
+{"t": "SOLAS", "n": "Ejemplo 3.129", "f": "\\f{\\sen{x}^{2}}{\\cos{x}}", "g": "\\sec{x}-\\cos{x}", "k": 2, "r": "\\ln{\\abs{\\sec{x}+\\tan{x}}}-\\sen{x}", "a": "0", "b": "\\f{π}{4}", "c": 0.17426681},
+{"t": "SOLAS", "n": "Ejemplo 3.130", "f": "\\sec{x}^{3}", "g": "\\sec{x}^{3}", "k": 1, "r": "\\f{\\tan{x}\\sec{x}}{2}+\\f{\\ln{\\abs{\\sec{x}+\\tan{x}}}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 1.14779357},
+{"t": "SOLAS", "n": "Ejemplo 3.131", "f": "\\tan{x}^{2}\\sec{x}", "g": "\\sec{x}^{3}-\\sec{x}", "k": 2, "r": "\\f{\\tan{x}\\sec{x}}{2}-\\f{\\ln{\\abs{\\sec{x}+\\tan{x}}}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.26641999},
+{"t": "SOLAS", "n": "Ejemplo 3.132", "f": "\\f{1}{1-\\sen{x}}", "g": "\\sec{x}^{2}+\\tan{x}\\sec{x}", "k": 2, "r": "\\tan{x}+\\sec{x}", "a": "0", "b": "\\f{π}{4}", "c": 1.41421356},
+{"t": "SOLAS", "n": "Ejercicio 90", "f": "\\tan{2x}^{2}", "g": "\\sec{2x}^{2}-1", "k": 2, "r": "\\f{\\tan{2x}}{2}-x", "a": "0", "b": "\\f{π}{6}", "c": 0.34242663},
+{"t": "SOLAS", "n": "Ejercicio 91", "f": "\\cot{x}^{2}", "g": "\\csc{x}^{2}-1", "k": 2, "r": "-\\cot{x}-x", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.21460184},
+{"t": "SOLAS", "n": "Ejercicio 92", "f": "\\sec{3x}", "g": "\\sec{3x}", "k": 1, "r": "\\f{\\ln{\\abs{\\sec{3x}+\\tan{3x}}}}{3}", "a": "0", "b": "\\f{π}{8}", "c": 0.53829697},
+{"t": "SOLAS", "n": "Ejercicio 93", "f": "\\tan{\\f{x}{2}}^{2}", "g": "\\sec{\\f{x}{2}}^{2}-1", "k": 2, "r": "2\\tan{\\f{x}{2}}-x", "a": "0", "b": "\\f{π}{2}", "c": 0.42920367},
+{"t": "SOLAS", "n": "Ejercicio 94", "f": "\\csc{2x}", "g": "\\csc{2x}", "k": 1, "r": "\\f{\\ln{\\abs{\\cot{2x}-\\csc{2x}}}}{2}", "a": "\\f{π}{6}", "b": "\\f{π}{3}", "c": 0.54930614},
+{"t": "SOLAS", "n": "Ejercicio 95", "f": "\\cot{3x}^{2}", "g": "\\csc{3x}^{2}-1", "k": 2, "r": "-\\f{\\cot{3x}}{3}-x", "a": "\\f{π}{8}", "b": "\\f{π}{4}", "c": 0.07870544},
+{"t": "SOLAS", "n": "Ejercicio 96", "f": "\\sec{\\f{x}{2}}", "g": "\\sec{\\f{x}{2}}", "k": 1, "r": "2\\ln{\\abs{\\sec{\\f{x}{2}}+\\tan{\\f{x}{2}}}}", "a": "0", "b": "\\f{π}{2}", "c": 1.76274717},
+{"t": "SOLAS", "n": "Ejercicio 97", "f": "\\csc{4x}", "g": "\\csc{4x}", "k": 1, "r": "\\f{\\ln{\\abs{\\cot{4x}-\\csc{4x}}}}{4}", "a": "\\f{π}{12}", "b": "\\f{π}{6}", "c": 0.27465307},
+{"t": "SOLAS", "n": "Ejercicio 98", "f": "\\p{\\sec{x}+\\tan{x}}\\sec{x}", "g": "\\sec{x}^{2}+\\tan{x}\\sec{x}", "k": 2, "r": "\\tan{x}+\\sec{x}", "a": "0", "b": "\\f{π}{4}", "c": 1.41421356},
+{"t": "SOLAS", "n": "Ejercicio 99", "f": "\\f{1+\\sen{x}}{\\cos{x}^{2}}", "g": "\\sec{x}^{2}+\\tan{x}\\sec{x}", "k": 2, "r": "\\tan{x}+\\sec{x}", "a": "0", "b": "\\f{π}{4}", "c": 1.41421356},
+{"t": "SOLAS", "n": "Ejercicio 100", "f": "\\tan{2x}^{3}", "g": "\\tan{2x}\\sec{2x}^{2}-\\tan{2x}", "k": 2, "r": "\\f{\\tan{2x}^{2}}{4}-\\f{\\ln{\\abs{\\sec{2x}}}}{2}", "a": "0", "b": "\\f{π}{6}", "c": 0.40342641},
+{"t": "SOLAS", "n": "Ejercicio 101", "f": "\\cot{x}^{3}", "g": "\\cot{x}\\csc{x}^{2}-\\cot{x}", "k": 2, "r": "-\\f{\\cot{x}^{2}}{2}-\\ln{\\abs{\\sen{x}}}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.15342641},
+{"t": "SOLAS", "n": "Ejercicio 102", "f": "\\cot{x}^{4}", "g": "\\cot{x}^{2}\\csc{x}^{2}-\\csc{x}^{2}+1", "k": 3, "r": "-\\f{\\cot{x}^{3}}{3}+\\cot{x}+x", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.1187315},
+{"t": "SOLAS", "n": "Ejercicio 103", "f": "\\tan{\\f{x}{2}}^{3}", "g": "\\tan{\\f{x}{2}}\\sec{\\f{x}{2}}^{2}-\\tan{\\f{x}{2}}", "k": 2, "r": "\\tan{\\f{x}{2}}^{2}-2\\ln{\\abs{\\sec{\\f{x}{2}}}}", "a": "0", "b": "\\f{π}{2}", "c": 0.30685282},
+{"t": "SOLAS", "n": "Ejercicio 104", "f": "\\tan{2x}^{4}", "g": "\\tan{2x}^{2}\\sec{2x}^{2}-\\sec{2x}^{2}+1", "k": 3, "r": "\\f{\\tan{2x}^{3}}{6}-\\f{\\tan{2x}}{2}+x", "a": "0", "b": "\\f{π}{8}", "c": 0.05936575},
+{"t": "SOLAS", "n": "Ejercicio 105", "f": "\\p{1+\\tan{x}}^{2}", "g": "\\sec{x}^{2}+2\\tan{x}", "k": 2, "r": "\\tan{x}+2\\ln{\\abs{\\sec{x}}}", "a": "0", "b": "\\f{π}{4}", "c": 1.69314718},
+{"t": "SOLAS", "n": "Ejercicio 106", "f": "\\p{\\sec{x}+\\tan{x}}^{2}", "g": "2\\sec{x}^{2}+2\\tan{x}\\sec{x}-1", "k": 3, "r": "2\\tan{x}+2\\sec{x}-x", "a": "0", "b": "\\f{π}{4}", "c": 2.04302896},
+{"t": "SOLAS", "n": "Ejercicio 107", "f": "\\p{1-\\sec{x}}^{2}", "g": "1-2\\sec{x}+\\sec{x}^{2}", "k": 3, "r": "x-2\\ln{\\abs{\\sec{x}+\\tan{x}}}+\\tan{x}", "a": "0", "b": "\\f{π}{3}", "c": 0.14533256},
+{"t": "SOLAS", "n": "Ejercicio 108", "f": "\\f{\\cos{x}^{2}}{\\sen{x}}", "g": "\\csc{x}-\\sen{x}", "k": 2, "r": "\\ln{\\abs{\\cot{x}-\\csc{x}}}+\\cos{x}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.17426681},
+{"t": "SOLAS", "n": "Ejercicio 109", "f": "\\p{\\tan{x}-\\cot{x}}^{2}", "g": "\\sec{x}^{2}+\\csc{x}^{2}-4", "k": 3, "r": "\\tan{x}-\\cot{x}-4x", "a": "\\f{π}{6}", "b": "\\f{π}{3}", "c": 0.21500597},
+{"t": "SOLAS", "n": "Ejercicio 110", "f": "\\f{1}{\\sen{x}^{2}\\cos{x}^{2}}", "g": "\\sec{x}^{2}+\\csc{x}^{2}", "k": 2, "r": "\\tan{x}-\\cot{x}", "a": "\\f{π}{6}", "b": "\\f{π}{3}", "c": 2.30940108},
+{"t": "SOLAS", "n": "Ejercicio 111", "f": "\\tan{x}^{5}", "g": "\\tan{x}^{3}\\sec{x}^{2}-\\tan{x}\\sec{x}^{2}+\\tan{x}", "k": 3, "r": "\\f{\\tan{x}^{4}}{4}-\\f{\\tan{x}^{2}}{2}+\\ln{\\abs{\\sec{x}}}", "a": "0", "b": "\\f{π}{4}", "c": 0.09657359},
+{"t": "SOLAS", "n": "Ejercicio 112", "f": "\\sec{2x}^{3}", "g": "\\sec{2x}^{3}", "k": 1, "r": "\\f{\\tan{2x}\\sec{2x}}{4}+\\f{\\ln{\\abs{\\sec{2x}+\\tan{2x}}}}{4}", "a": "0", "b": "\\f{π}{6}", "c": 1.19526488},
+{"t": "SOLAS", "n": "Ejercicio 113", "f": "\\csc{x}^{3}", "g": "\\csc{x}^{3}", "k": 1, "r": "-\\f{\\cot{x}\\csc{x}}{2}+\\f{\\ln{\\abs{\\cot{x}-\\csc{x}}}}{2}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 1.14779357},
+{"t": "SOLAS", "n": "Ejercicio 114", "f": "\\tan{x}^{6}", "g": "\\tan{x}^{4}\\sec{x}^{2}-\\tan{x}^{2}\\sec{x}^{2}+\\sec{x}^{2}-1", "k": 4, "r": "\\f{\\tan{x}^{5}}{5}-\\f{\\tan{x}^{3}}{3}+\\tan{x}-x", "a": "0", "b": "\\f{π}{4}", "c": 0.0812685},
+{"t": "SOLAS", "n": "Ejercicio 115", "f": "\\cot{x}^{5}", "g": "\\cot{x}^{3}\\csc{x}^{2}-\\cot{x}\\csc{x}^{2}+\\cot{x}", "k": 3, "r": "-\\f{\\cot{x}^{4}}{4}+\\f{\\cot{x}^{2}}{2}+\\ln{\\abs{\\sen{x}}}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.09657359},
+{"t": "SOLAS", "n": "Ejercicio 116", "f": "\\f{1}{1+\\cos{x}}", "g": "\\csc{x}^{2}-\\cot{x}\\csc{x}", "k": 2, "r": "-\\cot{x}+\\csc{x}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 0.58578644},
+{"t": "SOLAS", "n": "Ejercicio 117", "f": "x\\tan{x}^{2}", "g": "x\\sec{x}^{2}-x", "k": 2, "r": "x\\tan{x}-\\ln{\\abs{\\sec{x}}}-\\f{x^{2}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 0.13039944},
+{"t": "SOLAS", "n": "Ejercicio 118", "f": "\\sec{x}^{5}", "g": "\\sec{x}^{5}", "k": 1, "r": "\\f{\\tan{x}\\sec{x}^{3}}{4}+\\f{3\\tan{x}\\sec{x}}{8}+\\f{3\\ln{\\abs{\\sec{x}+\\tan{x}}}}{8}", "a": "0", "b": "\\f{π}{4}", "c": 1.56795196},
+{"t": "ANGULOS", "n": "Ejemplo 3.133", "f": "\\sen{3x}\\cos{x}", "g": "\\f{\\sen{4x}}{2}+\\f{\\sen{2x}}{2}", "k": 2, "r": "-\\f{\\cos{4x}}{8}-\\f{\\cos{2x}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.5},
+{"t": "ANGULOS", "n": "Ejemplo 3.134", "f": "\\sen{3x}\\sen{5x}", "g": "\\f{\\cos{2x}}{2}-\\f{\\cos{8x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}-\\f{\\sen{8x}}{16}", "a": "0", "b": "\\f{π}{4}", "c": 0.25},
+{"t": "ANGULOS", "n": "Ejemplo 3.135", "f": "\\cos{2x}\\cos{6x}", "g": "\\f{\\cos{4x}}{2}+\\f{\\cos{8x}}{2}", "k": 2, "r": "\\f{\\sen{4x}}{8}+\\f{\\sen{8x}}{16}", "a": "0", "b": "π", "c": 0.0},
+{"t": "ANGULOS", "n": "Ejemplo 3.136", "f": "\\sen{2x}\\cos{5x}", "g": "\\f{\\sen{7x}}{2}-\\f{\\sen{3x}}{2}", "k": 2, "r": "-\\f{\\cos{7x}}{14}+\\f{\\cos{3x}}{6}", "a": "0", "b": "π", "c": -0.19047619},
+{"t": "ANGULOS", "n": "Ejemplo 3.137", "f": "8\\cos{3x}\\cos{4x}", "g": "4\\cos{x}+4\\cos{7x}", "k": 2, "r": "4\\sen{x}+\\f{4\\sen{7x}}{7}", "a": "0", "b": "\\f{π}{2}", "c": 3.42857143},
+{"t": "ANGULOS", "n": "Ejemplo 3.138", "f": "\\sen{\\f{3x}{2}}\\cos{\\f{x}{2}}", "g": "\\f{\\sen{2x}}{2}+\\f{\\sen{x}}{2}", "k": 2, "r": "-\\f{\\cos{2x}}{4}-\\f{\\cos{x}}{2}", "a": "0", "b": "π", "c": 1.0},
+{"t": "ANGULOS", "n": "Ejemplo 3.139", "f": "\\sen{x}^{2}\\cos{3x}", "g": "\\f{\\cos{3x}}{2}-\\f{\\cos{x}}{4}-\\f{\\cos{5x}}{4}", "k": 3, "r": "\\f{\\sen{3x}}{6}-\\f{\\sen{x}}{4}-\\f{\\sen{5x}}{20}", "a": "0", "b": "\\f{π}{2}", "c": -0.46666667},
+{"t": "ANGULOS", "n": "Ejemplo 3.140", "f": "\\cos{x}\\cos{2x}\\cos{3x}", "g": "\\f{1}{4}+\\f{\\cos{2x}}{4}+\\f{\\cos{4x}}{4}+\\f{\\cos{6x}}{4}", "k": 4, "r": "\\f{x}{4}+\\f{\\sen{2x}}{8}+\\f{\\sen{4x}}{16}+\\f{\\sen{6x}}{24}", "a": "0", "b": "π", "c": 0.78539816},
+{"t": "ANGULOS", "n": "Ejercicio 119", "f": "\\sen{4x}\\cos{2x}", "g": "\\f{\\sen{6x}}{2}+\\f{\\sen{2x}}{2}", "k": 2, "r": "-\\f{\\cos{6x}}{12}-\\f{\\cos{2x}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.66666667},
+{"t": "ANGULOS", "n": "Ejercicio 120", "f": "\\cos{x}\\cos{3x}", "g": "\\f{\\cos{2x}}{2}+\\f{\\cos{4x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}+\\f{\\sen{4x}}{8}", "a": "0", "b": "\\f{π}{4}", "c": 0.25},
+{"t": "ANGULOS", "n": "Ejercicio 121", "f": "\\sen{x}\\sen{3x}", "g": "\\f{\\cos{2x}}{2}-\\f{\\cos{4x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}-\\f{\\sen{4x}}{8}", "a": "0", "b": "\\f{π}{4}", "c": 0.25},
+{"t": "ANGULOS", "n": "Ejercicio 122", "f": "\\sen{7x}\\cos{3x}", "g": "\\f{\\sen{10x}}{2}+\\f{\\sen{4x}}{2}", "k": 2, "r": "-\\f{\\cos{10x}}{20}-\\f{\\cos{4x}}{8}", "a": "0", "b": "\\f{π}{2}", "c": 0.1},
+{"t": "ANGULOS", "n": "Ejercicio 123", "f": "\\cos{4x}\\cos{5x}", "g": "\\f{\\cos{x}}{2}+\\f{\\cos{9x}}{2}", "k": 2, "r": "\\f{\\sen{x}}{2}+\\f{\\sen{9x}}{18}", "a": "0", "b": "\\f{π}{2}", "c": 0.55555556},
+{"t": "ANGULOS", "n": "Ejercicio 124", "f": "\\sen{2x}\\sen{6x}", "g": "\\f{\\cos{4x}}{2}-\\f{\\cos{8x}}{2}", "k": 2, "r": "\\f{\\sen{4x}}{8}-\\f{\\sen{8x}}{16}", "a": "0", "b": "π", "c": 0.0},
+{"t": "ANGULOS", "n": "Ejercicio 125", "f": "\\sen{5x}\\cos{4x}", "g": "\\f{\\sen{9x}}{2}+\\f{\\sen{x}}{2}", "k": 2, "r": "-\\f{\\cos{9x}}{18}-\\f{\\cos{x}}{2}", "a": "0", "b": "π", "c": 1.11111111},
+{"t": "ANGULOS", "n": "Ejercicio 126", "f": "\\cos{2x}\\cos{7x}", "g": "\\f{\\cos{5x}}{2}+\\f{\\cos{9x}}{2}", "k": 2, "r": "\\f{\\sen{5x}}{10}+\\f{\\sen{9x}}{18}", "a": "0", "b": "\\f{π}{2}", "c": 0.15555556},
+{"t": "ANGULOS", "n": "Ejercicio 127", "f": "\\sen{3x}\\sen{4x}", "g": "\\f{\\cos{x}}{2}-\\f{\\cos{7x}}{2}", "k": 2, "r": "\\f{\\sen{x}}{2}-\\f{\\sen{7x}}{14}", "a": "0", "b": "\\f{π}{2}", "c": 0.57142857},
+{"t": "ANGULOS", "n": "Ejercicio 128", "f": "\\sen{x}\\cos{3x}", "g": "\\f{\\sen{4x}}{2}-\\f{\\sen{2x}}{2}", "k": 2, "r": "-\\f{\\cos{4x}}{8}+\\f{\\cos{2x}}{4}", "a": "0", "b": "\\f{π}{2}", "c": -0.5},
+{"t": "ANGULOS", "n": "Ejercicio 129", "f": "\\sen{2x}\\sen{5x}", "g": "\\f{\\cos{3x}}{2}-\\f{\\cos{7x}}{2}", "k": 2, "r": "\\f{\\sen{3x}}{6}-\\f{\\sen{7x}}{14}", "a": "0", "b": "\\f{π}{2}", "c": -0.0952381},
+{"t": "ANGULOS", "n": "Ejercicio 130", "f": "\\sen{3x}\\cos{7x}", "g": "\\f{\\sen{10x}}{2}-\\f{\\sen{4x}}{2}", "k": 2, "r": "-\\f{\\cos{10x}}{20}+\\f{\\cos{4x}}{8}", "a": "0", "b": "\\f{π}{2}", "c": 0.1},
+{"t": "ANGULOS", "n": "Ejercicio 131", "f": "\\cos{\\f{x}{2}}\\cos{\\f{5x}{2}}", "g": "\\f{\\cos{2x}}{2}+\\f{\\cos{3x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}+\\f{\\sen{3x}}{6}", "a": "0", "b": "\\f{π}{2}", "c": -0.16666667},
+{"t": "ANGULOS", "n": "Ejercicio 132", "f": "10\\sen{6x}\\cos{4x}", "g": "5\\sen{10x}+5\\sen{2x}", "k": 2, "r": "-\\f{\\cos{10x}}{2}-\\f{5\\cos{2x}}{2}", "a": "0", "b": "\\f{π}{2}", "c": 6.0},
+{"t": "ANGULOS", "n": "Ejercicio 133", "f": "\\sen{\\f{x}{2}}\\sen{\\f{3x}{2}}", "g": "\\f{\\cos{x}}{2}-\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{\\sen{x}}{2}-\\f{\\sen{2x}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.5},
+{"t": "ANGULOS", "n": "Ejercicio 134", "f": "\\cos{2x}\\cos{8x}", "g": "\\f{\\cos{6x}}{2}+\\f{\\cos{10x}}{2}", "k": 2, "r": "\\f{\\sen{6x}}{12}+\\f{\\sen{10x}}{20}", "a": "0", "b": "\\f{π}{4}", "c": -0.03333333},
+{"t": "ANGULOS", "n": "Ejercicio 135", "f": "12\\sen{2x}\\sen{8x}", "g": "6\\cos{6x}-6\\cos{10x}", "k": 2, "r": "\\sen{6x}-\\f{3\\sen{10x}}{5}", "a": "0", "b": "\\f{π}{4}", "c": -1.6},
+{"t": "ANGULOS", "n": "Ejercicio 136", "f": "\\sen{x}\\cos{\\f{x}{2}}", "g": "\\f{\\sen{\\f{3x}{2}}}{2}+\\f{\\sen{\\f{x}{2}}}{2}", "k": 2, "r": "-\\f{\\cos{\\f{3x}{2}}}{3}-\\cos{\\f{x}{2}}", "a": "0", "b": "π", "c": 1.33333333},
+{"t": "ANGULOS", "n": "Ejercicio 137", "f": "6\\cos{2x}\\cos{3x}", "g": "3\\cos{x}+3\\cos{5x}", "k": 2, "r": "3\\sen{x}+\\f{3\\sen{5x}}{5}", "a": "0", "b": "\\f{π}{2}", "c": 3.6},
+{"t": "ANGULOS", "n": "Ejercicio 138", "f": "\\cos{x}^{2}\\cos{4x}", "g": "\\f{\\cos{4x}}{2}+\\f{\\cos{2x}}{4}+\\f{\\cos{6x}}{4}", "k": 3, "r": "\\f{\\sen{4x}}{8}+\\f{\\sen{2x}}{8}+\\f{\\sen{6x}}{24}", "a": "0", "b": "\\f{π}{4}", "c": 0.08333333},
+{"t": "ANGULOS", "n": "Ejercicio 139", "f": "\\sen{x}\\sen{2x}\\sen{3x}", "g": "\\f{\\sen{4x}}{4}-\\f{\\sen{6x}}{4}+\\f{\\sen{2x}}{4}", "k": 3, "r": "-\\f{\\cos{4x}}{16}+\\f{\\cos{6x}}{24}-\\f{\\cos{2x}}{8}", "a": "0", "b": "\\f{π}{2}", "c": 0.16666667},
+{"t": "ANGULOS", "n": "Ejercicio 140", "f": "\\p{\\sen{x}+\\sen{3x}}^{2}", "g": "1-\\f{\\cos{6x}}{2}+\\f{\\cos{2x}}{2}-\\cos{4x}", "k": 4, "r": "x-\\f{\\sen{6x}}{12}+\\f{\\sen{2x}}{4}-\\f{\\sen{4x}}{4}", "a": "0", "b": "π", "c": 3.14159265},
+{"t": "ANGULOS", "n": "Ejercicio 141", "f": "\\sen{x}^{2}\\sen{4x}", "g": "\\f{\\sen{4x}}{2}-\\f{\\sen{6x}}{4}-\\f{\\sen{2x}}{4}", "k": 3, "r": "-\\f{\\cos{4x}}{8}+\\f{\\cos{6x}}{24}+\\f{\\cos{2x}}{8}", "a": "0", "b": "\\f{π}{2}", "c": -0.33333333},
+{"t": "DEFTRIG", "n": "Ejemplo 3.141", "f": "\\sen{x}^{2}\\cos{x}", "g": "\\sen{x}^{2}\\cos{x}", "k": 1, "r": "\\f{\\sen{x}^{3}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.33333333, "u": "\\sen{x}", "du": "\\cos{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.142", "f": "\\sen{x}^{3}", "g": "\\sen{x}-\\sen{x}\\cos{x}^{2}", "k": 2, "r": "\\f{\\cos{x}^{3}}{3}-\\cos{x}", "a": "0", "b": "\\f{π}{2}", "c": 0.66666667, "u": "\\cos{x}", "du": "-\\sen{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.143", "f": "\\cos{x}^{2}", "g": "\\f{1}{2}+\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 1.57079633, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.144", "f": "\\sec{x}^{4}", "g": "\\sec{x}^{2}+\\tan{x}^{2}\\sec{x}^{2}", "k": 2, "r": "\\tan{x}+\\f{\\tan{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 1.33333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.145", "f": "\\sen{3x}\\cos{x}", "g": "\\f{\\sen{4x}}{2}+\\f{\\sen{2x}}{2}", "k": 2, "r": "-\\f{\\cos{4x}}{8}-\\f{\\cos{2x}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.5, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.146", "f": "\\sen{2x}\\sen{3x}", "g": "\\f{\\cos{x}}{2}-\\f{\\cos{5x}}{2}", "k": 2, "r": "\\f{\\sen{x}}{2}-\\f{\\sen{5x}}{10}", "a": "0", "b": "2π", "c": 0.0, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.147", "f": "\\sen{x}^{2}\\cos{x}^{3}", "g": "\\sen{x}^{2}\\cos{x}-\\sen{x}^{4}\\cos{x}", "k": 2, "r": "\\f{\\sen{x}^{3}}{3}-\\f{\\sen{x}^{5}}{5}", "a": "0", "b": "\\f{π}{2}", "c": 0.13333333, "u": "\\sen{x}", "du": "\\cos{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejemplo 3.148", "f": "\\sen{x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 1.57079633, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 142", "f": "\\sen{x}^{3}\\cos{x}", "g": "\\sen{x}^{3}\\cos{x}", "k": 1, "r": "\\f{\\sen{x}^{4}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.25, "u": "\\sen{x}", "du": "\\cos{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 143", "f": "\\cos{2x}^{3}", "g": "\\cos{2x}-\\sen{2x}^{2}\\cos{2x}", "k": 2, "r": "\\f{\\sen{2x}}{2}-\\f{\\sen{2x}^{3}}{6}", "a": "0", "b": "\\f{π}{4}", "c": 0.33333333, "u": "\\sen{2x}", "du": "2\\cos{2x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 144", "f": "\\sen{x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{2x}}{4}", "a": "0", "b": "\\f{π}{2}", "c": 0.78539816, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 145", "f": "\\tan{x}^{2}", "g": "\\sec{x}^{2}-1", "k": 2, "r": "\\tan{x}-x", "a": "0", "b": "\\f{π}{4}", "c": 0.21460184, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 146", "f": "\\tan{x}^{2}\\sec{x}^{2}", "g": "\\tan{x}^{2}\\sec{x}^{2}", "k": 1, "r": "\\f{\\tan{x}^{3}}{3}", "a": "0", "b": "\\f{π}{4}", "c": 0.33333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 147", "f": "\\cos{2x}^{2}", "g": "\\f{1}{2}+\\f{\\cos{4x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{4x}}{8}", "a": "0", "b": "\\f{π}{2}", "c": 0.78539816, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 148", "f": "\\sen{x}\\cos{x}^{4}", "g": "\\sen{x}\\cos{x}^{4}", "k": 1, "r": "-\\f{\\cos{x}^{5}}{5}", "a": "0", "b": "π", "c": 0.4, "u": "\\cos{x}", "du": "-\\sen{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 149", "f": "\\sen{x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 1.57079633, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 150", "f": "\\sen{x}^{3}\\cos{x}^{2}", "g": "\\sen{x}\\cos{x}^{2}-\\sen{x}\\cos{x}^{4}", "k": 2, "r": "\\f{\\cos{x}^{5}}{5}-\\f{\\cos{x}^{3}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.13333333, "u": "\\cos{x}", "du": "-\\sen{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 151", "f": "\\cos{x}\\cos{3x}", "g": "\\f{\\cos{2x}}{2}+\\f{\\cos{4x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}+\\f{\\sen{4x}}{8}", "a": "0", "b": "\\f{π}{4}", "c": 0.25, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 152", "f": "\\sen{x}^{2}\\cos{x}^{2}", "g": "\\f{1}{8}-\\f{\\cos{4x}}{8}", "k": 2, "r": "\\f{x}{8}-\\f{\\sen{4x}}{32}", "a": "0", "b": "\\f{π}{2}", "c": 0.19634954, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 153", "f": "\\tan{x}^{3}\\sec{x}", "g": "-\\tan{x}\\sec{x}+\\tan{x}\\sec{x}^{3}", "k": 2, "r": "\\f{\\sec{x}^{3}}{3}-\\sec{x}", "a": "0", "b": "\\f{π}{3}", "c": 1.33333333, "u": "\\sec{x}", "du": "\\tan{x}\\sec{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 154", "f": "\\tan{x}^{3}", "g": "\\tan{x}\\sec{x}^{2}-\\tan{x}", "k": 2, "r": "\\f{\\tan{x}^{2}}{2}-\\ln{\\abs{\\sec{x}}}", "a": "0", "b": "\\f{π}{4}", "c": 0.15342641, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 155", "f": "\\cos{x}^{2}", "g": "\\f{1}{2}+\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}+\\f{\\sen{2x}}{4}", "a": "0", "b": "\\f{π}{4}", "c": 0.64269908, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 156", "f": "\\sen{2x}\\sen{4x}", "g": "\\f{\\cos{2x}}{2}-\\f{\\cos{6x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}-\\f{\\sen{6x}}{12}", "a": "0", "b": "\\f{π}{4}", "c": 0.33333333, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 157", "f": "\\sen{x}^{4}", "g": "\\f{3}{8}-\\f{\\cos{2x}}{2}+\\f{\\cos{4x}}{8}", "k": 3, "r": "\\f{3x}{8}-\\f{\\sen{2x}}{4}+\\f{\\sen{4x}}{32}", "a": "0", "b": "π", "c": 1.17809725, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 158", "f": "\\csc{x}^{4}", "g": "\\csc{x}^{2}+\\cot{x}^{2}\\csc{x}^{2}", "k": 2, "r": "-\\cot{x}-\\f{\\cot{x}^{3}}{3}", "a": "\\f{π}{4}", "b": "\\f{π}{2}", "c": 1.33333333, "u": "\\cot{x}", "du": "-\\csc{x}^{2}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 159", "f": "\\sen{x}^{5}", "g": "\\sen{x}-2\\sen{x}\\cos{x}^{2}+\\sen{x}\\cos{x}^{4}", "k": 3, "r": "\\f{2\\cos{x}^{3}}{3}-\\cos{x}-\\f{\\cos{x}^{5}}{5}", "a": "0", "b": "π", "c": 1.06666667, "u": "\\cos{x}", "du": "-\\sen{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 160", "f": "\\cos{2x}\\cos{5x}", "g": "\\f{\\cos{3x}}{2}+\\f{\\cos{7x}}{2}", "k": 2, "r": "\\f{\\sen{3x}}{6}+\\f{\\sen{7x}}{14}", "a": "0", "b": "2π", "c": 0.0, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 161", "f": "\\cos{x}^{5}", "g": "\\cos{x}-2\\sen{x}^{2}\\cos{x}+\\sen{x}^{4}\\cos{x}", "k": 3, "r": "\\sen{x}+\\f{\\sen{x}^{5}}{5}-\\f{2\\sen{x}^{3}}{3}", "a": "0", "b": "\\f{π}{2}", "c": 0.53333333, "u": "\\sen{x}", "du": "\\cos{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 162", "f": "\\sec{x}", "g": "\\sec{x}", "k": 1, "r": "\\ln{\\abs{\\sec{x}+\\tan{x}}}", "a": "0", "b": "\\f{π}{4}", "c": 0.88137359, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 163", "f": "\\cos{x}^{4}", "g": "\\f{3}{8}+\\f{\\cos{2x}}{2}+\\f{\\cos{4x}}{8}", "k": 3, "r": "\\f{3x}{8}+\\f{\\sen{2x}}{4}+\\f{\\sen{4x}}{32}", "a": "0", "b": "\\f{π}{2}", "c": 0.58904862, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 164", "f": "\\sec{x}^{3}", "g": "\\sec{x}^{3}", "k": 1, "r": "\\f{\\tan{x}\\sec{x}}{2}+\\f{\\ln{\\abs{\\sec{x}+\\tan{x}}}}{2}", "a": "0", "b": "\\f{π}{4}", "c": 1.14779357, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 165", "f": "\\tan{x}^{2}\\sec{x}^{4}", "g": "\\tan{x}^{2}\\sec{x}^{2}+\\tan{x}^{4}\\sec{x}^{2}", "k": 2, "r": "\\f{\\tan{x}^{3}}{3}+\\f{\\tan{x}^{5}}{5}", "a": "0", "b": "\\f{π}{4}", "c": 0.53333333, "u": "\\tan{x}", "du": "\\sec{x}^{2}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 166", "f": "\\sen{x}\\sen{3x}", "g": "\\f{\\cos{2x}}{2}-\\f{\\cos{4x}}{2}", "k": 2, "r": "\\f{\\sen{2x}}{4}-\\f{\\sen{4x}}{8}", "a": "0", "b": "\\f{π}{3}", "c": 0.32475953, "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 167", "f": "\\sen{x}^{3}\\cos{x}^{3}", "g": "\\sen{x}^{3}\\cos{x}-\\sen{x}^{5}\\cos{x}", "k": 2, "r": "\\f{\\sen{x}^{4}}{4}-\\f{\\sen{x}^{6}}{6}", "a": "0", "b": "\\f{π}{2}", "c": 0.08333333, "u": "\\sen{x}", "du": "\\cos{x}", "lim": 1},
+{"t": "DEFTRIG", "n": "Ejercicio 168", "f": "\\sen{x}^{2}", "g": "\\f{1}{2}-\\f{\\cos{2x}}{2}", "k": 2, "r": "\\f{x}{2}-\\f{\\sen{2x}}{4}", "a": "0", "b": "π", "c": 1.57079633, "lim": 1}
+];
+</script>
+<script>
+{
+const C = { f: '#7fd8ff', g: '#ffd166', ac: '#7be0ad', eje: '#8c80c4', letra: '#cfc6f3', p: ['#ffd166', '#ff9aa4', '#7be0ad', '#d3a6ff', '#ffb37a', '#9be7ff'] };
+const e = { paso: 0, pos: 1 };
+let m = null, falla = '', actual = null;  // actual: el ejercicio elegido, si no se ha cambiado nada
+
+// ---------- Cuentas ----------
+const lugar = (r, s) => r.a + (r.b - r.a) * s;
+function integrar(f, a, b, n) {  // puntos más juntos en los extremos, por si la curva ahí sube vertical
+  let s = 0; for (let i = 0; i < n; i++) { const t = Math.PI * (i + .5) / n; s += f(a + (b - a) * (1 - Math.cos(t)) / 2) * Math.sin(t); }
+  return s * Math.PI / n * (b - a) / 2;
+}
+const afinar = (f, a, b) => a === b ? 0 : (4 * integrar(f, a, b, 1000) - integrar(f, a, b, 500)) / 3;
+const signo = (x, d) => Math.abs(x - +x.toFixed(d)) < 1e-7 ? '=' : '≈', da = (x, d = 3) => `${signo(x, d)} ${num(x, d)}`, neg = (x, d = 4) => x < -.5 * 10 ** -d ? `(${num(x, d)})` : num(x, d);
+const fraccion = (p, q, t = '') => { const n = Math.abs(p), s = p < 0 ? '−' : '', arriba = t ? (n === 1 ? '' : n) + t : n; return q === 1 ? `${s}${arriba}` : `${s}<span class="frac"><span>${arriba}</span><span>${q}</span></span>`; };
+function conValor(x) {  // fracción sencilla, o fracción de π, si la hay
+  if (Math.abs(x) < 1e-8) return '= 0';
+  for (const [k, t, tope] of [[1, '', 400], [Math.PI, 'π', 128]]) for (let q = 1; q <= tope; q++) { const p = x / k * q; if (Math.abs(p) > .5 && Math.abs(p - Math.round(p)) < 1e-8 * q) return q === 1 && !t ? `= ${num(x)}` : `= ${fraccion(Math.round(p), q, t)} ${da(x, 4)}`; }
+  return `≈ ${num(x, 4)}`;
+}
+// la segunda forma, partida en los sumandos de afuera, cada uno con su signo
+function pedazos(fila) {
+  const r = [[]];
+  fila.forEach((c, i) => { if ((c === '+' || c === '-') && i && !/^[+*-]$/.test(fila[i - 1])) r.push(c === '-' ? ['-'] : []); else if (c !== '+' || i) r.at(-1).push(c); });
+  return r;
+}
+
+function armar() {
+  const nombre = { f: 'la función', g: 'la otra manera', a: 'el límite de inicio', b: 'el límite final' }, r = {}, V = id => teclado.valor[id];
+  r.sola = !V('g').length;
+  for (const id of ['f', 'g', 'a', 'b']) {
+    const w = id === 'f' || id === 'g' ? 'x' : '';
+    try { r[id] = compilarEcuacion(id === 'g' && r.sola ? V('f') : V(id), w); } catch (err) { throw new Error(`En ${nombre[id]}: ${err.message}.`); }
+    if (!w) { r[id] = r[id](); if (!Number.isFinite(r[id])) throw new Error(`En ${nombre[id]}: ese número no existe.`); }
+  }
+  if (r.a >= r.b) throw new Error('El límite de inicio debe ser menor que el final.');
+  r.filas = r.sola ? [V('f')] : pedazos(V('g')); r.ps = r.filas.map(q => compilarEcuacion(q, 'x'));
+  const xs = Array.from({ length: 501 }, (_, i) => lugar(r, i / 500)), curva = (f, que) => xs.map(x => {
+    const y = f(x);
+    if (!Number.isFinite(y)) throw new Error(`${que} no existe en x = ${num(x, 3)}. Cambia los límites.`);
+    if (Math.abs(y) > 1e4) throw new Error(`${que} crece sin límite cerca de x = ${num(x, 3)}. Cambia los límites.`);
+    return [x, y];
+  });
+  r.cf = curva(r.f, 'La función'); r.cg = curva(r.g, 'La otra manera'); r.cp = r.ps.map(f => curva(f, 'Un pedazo'));
+  for (const f of [r.f, ...r.ps]) { const t = [700, 2800].map(n => integrar(x => Math.abs(f(x)), r.a, r.b, n)); if (Math.abs(t[0] - t[1]) > 1e-3 * t[1] + 1e-9) throw new Error('La función se corta o crece sin límite dentro de ese intervalo. Cambia los límites.'); }
+  r.total = afinar(r.f, r.a, r.b); r.partes = r.ps.map(f => afinar(f, r.a, r.b)); r.suma = r.partes.reduce((s, t) => s + t, 0);
+  const alto = Math.max(...r.cf.map(q => Math.abs(q[1])), 1e-9);
+  r.lejos = r.cf.reduce((s, q, i) => Math.abs(q[1] - r.cg[i][1]) > Math.abs(r.cf[s][1] - r.cg[s][1]) ? i : s, 0); r.iguales = Math.abs(r.cf[r.lejos][1] - r.cg[r.lejos][1]) < 1e-7 * alto;
+  let s = 0; r.ca = r.cf.map((q, i) => { if (i) { const x = xs[i - 1], h = xs[i] - x; s += h / 6 * (r.cf[i - 1][1] + 4 * r.f(x + h / 2) + q[1]); } return [q[0], s]; });  // área acumulada, tramo por tramo
+  r.F = actual ? compilarEcuacion(leerEcuacion(actual.r), 'x') : null;
+  return r;
+}
+
+// ---------- Dibujo ----------
+const lienzo = $('lienzo'), ctx = lienzo.getContext('2d'), zoom = crearZoom(lienzo, $('vista'), () => pintarEscena(), true);
+function pintarEscena() {
+  const W = lienzo.clientWidth, H = lienzo.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+  if (!W) return;
+  if (lienzo.width !== Math.round(W * dpr)) { lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  if (!m) return;
+  const linea = (ps, color, ancho = 2, raya = []) => { ctx.setLineDash(raya); ctx.beginPath(); ps.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.strokeStyle = color; ctx.lineWidth = ancho; ctx.stroke(); ctx.setLineDash([]); };
+  const escribir = (s, x, y, color, tam = 15) => {
+    ctx.font = `800 ${tam}px "Plus Jakarta Sans",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(s).width; x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, x)); y = Math.max(12, Math.min(H - 12, y));
+    ctx.lineWidth = 5; ctx.strokeStyle = '#170a4a'; ctx.strokeText(s, x, y); ctx.fillStyle = color; ctx.fillText(s, x, y);
+  };
+  ctx.lineJoin = ctx.lineCap = 'round';
+  const p = e.paso, vistas = p === 1 ? [m.cf, m.cg] : p === 2 ? [m.cf, ...m.cp] : p === 3 ? [m.cf, m.ca] : [m.cf], ys = vistas.flatMap(c => c.map(q => q[1]));
+  const lo = Math.min(0, ...ys), hi = Math.max(0, ...ys), kx = (W - 90) / (m.b - m.a) * zoom.k, ky = (H - 100) / (hi - lo || 1) * zoom.k;
+  const X = v => W / 2 + zoom.x + (v - (m.a + m.b) / 2) * kx, Y = v => H / 2 + zoom.y - (v - (lo + hi) / 2) * ky, y0 = Y(0), pasar = c => c.map(q => [X(q[0]), Y(q[1])]);
+  const rellenar = (c, color, tono) => { if (c.length < 2) return; const t = pasar(c); ctx.beginPath(); ctx.moveTo(t[0][0], y0); t.forEach(q => ctx.lineTo(...q)); ctx.lineTo(t.at(-1)[0], y0); ctx.closePath(); ctx.globalAlpha = tono; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1; };
+  const i = Math.round(e.pos * 500), punto = (q, color) => { ctx.beginPath(); ctx.arc(X(q[0]), Y(q[1]), 7, 0, 7); ctx.fillStyle = color; ctx.fill(); };
+  if (p === 0 || p === 4) rellenar(m.cf, C.f, .36);
+  if (p === 2) m.cp.forEach((c, k) => rellenar(c, C.p[k % 6], .22));
+  if (p === 3) rellenar(m.cf.slice(0, i + 1), C.f, .36);
+  linea([[0, y0], [W, y0]], C.eje, 1.5); if (X(0) > 0 && X(0) < W) linea([[X(0), 0], [X(0), H]], C.eje, 1.5);
+  linea(pasar(m.cf), C.f, p === 2 ? 2 : p === 1 ? 7 : 3.5, p === 2 ? [3, 7] : []);
+  if (p === 1 && !m.sola) { if (i) linea(pasar(m.cg.slice(0, i + 1)), C.g, 3); punto(m.cg[i], C.g); if (!m.iguales) punto(m.cf[i], C.f); }
+  if (p === 2) m.cp.forEach((c, k) => linea(pasar(c), C.p[k % 6], 3));
+  if (p === 3) { if (i) linea(pasar(m.ca.slice(0, i + 1)), C.ac, 3.5); punto(m.ca[i], C.ac); linea([[X(m.cf[i][0]), y0], [X(m.cf[i][0]), Y(m.cf[i][1])]], '#fff', 2, [6, 6]); }
+  for (const [k, v] of [m.a, m.b].entries()) escribir(deLimite(k ? 'b' : 'a'), X(v), y0 + (m.cf[k ? 498 : 2][1] < -1e-9 ? -18 : 18), '#fff');
+  escribir('x', W - 14, y0 - 14, C.letra, 16);
+  if (p === 2) {  // el número de cada pedazo, donde se separa más de los otros
+    const usados = [];
+    m.cp.forEach((c, k) => {
+      const libre = j => Math.min(40, ...m.cp.map((o, z) => z === k ? 40 : Math.abs(Y(o[j][1]) - Y(c[j][1]))), ...usados.map(([x, y]) => Math.hypot(X(c[j][0]) - x, Y(c[j][1]) - y))) - 40 * Math.abs(j / 250 - 1) ** 4;
+      let mejor = 25; for (let j = 25; j <= 475; j += 25) if (libre(j) > libre(mejor)) mejor = j;
+      const q = [X(c[mejor][0]), Y(c[mejor][1])]; usados.push(q); ctx.beginPath(); ctx.arc(...q, 12, 0, 7); ctx.fillStyle = C.p[k % 6]; ctx.fill();
+      ctx.font = '800 14px "Plus Jakarta Sans",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#170a4a'; ctx.fillText(k + 1, q[0], q[1] + 1);
+    });
+  }
+}
+
+// ---------- Textos ----------
+const PASOS = ['La integral', 'De otra manera', 'Los pedazos', 'Se acumula', 'Resultado'], ver = verEcuacion, V = id => teclado.valor[id], par = q => suelta(q) ? `(${ver(q)})` : ver(q), leer = s => leerEcuacion(s), dx = '<em>dx</em>', x_ = '<em>x</em>';
+const deLimite = id => { const s = enTexto(V(id)); return s.length < 7 ? s.replace(/[()]/g, '') : num(m[id], 3); };
+const color = k => C.p[k % 6], ficha = (k, q) => `<span style="color:${color(k)}">${ver(q)}</span>`;
+function textos() {
+  const i = Math.round(e.pos * 500), x = m.cf[i][0], I = INTE(ver(V('a')), ver(V('b'))), una = `${I} ${par(V('f'))} ${dx}`, d = actual;
+  const sinLim = d && !d.lim ? `<br>Este ejercicio no trae límites; aquí va de ${ver(V('a'))} a ${ver(V('b'))} para poder dibujarlo.` : '', baja = m.cf.some(q => q[1] < -1e-9), solo = m.ps.length === 1;
+  const llena = `<br>Escribe en el segundo recuadro cómo la cambiaste.`, distinta = `No son la misma función. En ${x_} ${da(m.cf[m.lejos][0], 2)}, la tuya vale ${num(m.cf[m.lejos][1], 3)} y la otra ${num(m.cg[m.lejos][1], 3)}. Revisa la identidad, el signo o el ángulo.`;
+  const conU = d && d.u ? `<br>Con <em>u</em> = ${ver(leer(d.u))} se tiene <em>du</em> = ${par(leer(d.du))} ${dx}: ${solo ? 'la función es una potencia de <em>u</em> por <em>du</em>, salvo un número.' : 'cada pedazo es una potencia de <em>u</em> por <em>du</em>, salvo un número.'}` : '';
+  const partes = !d ? '' : d.k === 1 && !d.u && /^\\(sec|csc)\{.*\}\^\{[35]\}$/.test(d.f) ? '<br>Aquí no alcanza con cambiarla de forma: se integra por partes y se despeja.' : d.k === 1 && !d.u ? '<br>Ya no hay nada que partir: sale directo.' : '';
+  const F = d ? `<em>F</em>(${x_}) = ${ver(leer(d.r))}` : '', Fa = d && m.F(m.a), Fx = d && m.F(x);
+  const lista = m.filas.map((q, k) => `${I} ${ficha(k, q[0] === '-' || suelta(q) ? [{ k: 'p', h: [q] }] : q)} ${dx} ${da(m.partes[k])}`).map(s => `<span class="resultado">${s}</span>`).join('');
+  return [
+    [`Hay que encontrar esta área${baja ? '. Lo que está debajo del eje cuenta como negativo' : ''}. Así como está, no aparece en la tabla de integrales.${sinLim}`.replace('Así como está, no aparece en la tabla de integrales.', d && d.u && solo ? 'Una de las funciones es la derivada de la otra, salvo un número.' : solo && d ? '' : 'Así como está no se puede integrar directo.'), una],
+    [m.sola ? 'Falta la otra manera de escribirla.' + llena : !m.iguales ? distinta : `La <span class="cg">línea amarilla</span> dibuja la función escrita de otra manera, y va justo encima de la <span class="cf">azul</span>: son la misma. En ${x_} ${da(x, 2)}, las dos valen ${num(m.cf[i][1], 3)}.${conU}`,
+      m.sola ? una : `<span class="cf">${ver(V('f'))}</span><span class="resultado">${m.iguales ? '=' : '≠'} <span class="cg">${ver(V('g'))}</span></span>`],
+    [m.sola ? 'Todavía es un solo pedazo.' + llena : !m.iguales ? distinta : solo ? `Es un solo pedazo.${conU}${partes}` : `Cada sumando es una curva, y se integra por separado. En cada ${x_}, si se suman las alturas de las curvas de colores, sale la punteada.${conU}`, lista],
+    [`De ${ver(V('a'))} hasta ${x_} ${da(x, 2)}, el área va en ${num(m.ca[i][1], 4)}. La <span class="cac">curva verde</span> es esa área conforme avanza ${x_}.${d ? ` Es el resultado de la integral, menos lo que valía al empezar.` : ''}`,
+      d ? `${F}<span class="resultado"><em>F</em>(${num(x, 2)}) − <em>F</em>(${deLimite('a')}) ≈ ${num(Fx, 4)} − ${neg(Fa)} ≈ <span class="cac">${num(Fx - Fa, 4)}</span></span>` : `<span class="cac">Área hasta aquí ${da(m.ca[i][1], 4)}</span>`],
+    [m.sola || !m.iguales ? (m.sola ? 'Éste es el valor de la integral.' : distinta) : solo ? 'Sale directo.' : `Se suman los ${m.ps.length} pedazos: ${m.partes.map((v, k) => k ? neg(v, 3) : num(v, 3)).join(' + ')} ${signo(m.total, 3) === '=' && m.partes.every(v => signo(v, 3) === '=') ? '=' : '≈'} ${num(m.total, 3)}.`,
+      `${d ? `∫ ${par(V('f'))} ${dx} = ${ver(leer(d.r))} + <em>C</em>` : ''}<span class="resultado">${una} ${conValor(m.total)}</span>`]];
+}
+
+function pintar() { try { m = armar(); falla = ''; } catch (err) { m = null; falla = err.message; } mostrar(); }
+function mostrar() {
+  const p = e.paso;
+  $('pasos').innerHTML = `<button type="button" class="mover" data-m="-1" ${p ? '' : 'disabled'}>Atrás</button>` + PASOS.map((s, i) => `<button type="button" data-p="${i}" ${i === p ? 'aria-current="step"' : ''}>${i + 1}. ${s}</button>`).join('') + `<button type="button" class="mover" data-m="1" ${p === 4 ? 'disabled' : ''}>Siguiente</button>`;
+  $('cpos').hidden = p !== 1 && p !== 3; $('pos').value = e.pos; $('aviso').hidden = !falla; $('aviso').textContent = falla;
+  pintarEscena();
+  if (m) {
+    $('opos').value = num(m.cf[Math.round(e.pos * 500)][0], 2);
+    const [a, b] = textos()[p]; $('explica').innerHTML = a; $('integral').innerHTML = b;
+    $('sumas').innerHTML = m.filas.map((q, k) => `<div><dt>${k + 1}. ${ver(q)}</dt><dd>${num(m.partes[k], 4)}</dd></div>`).join('') + `<div><dt>Suma de los pedazos</dt><dd>${num(m.suma, 4)}</dd></div><div><dt>La integral</dt><dd>${num(m.total, 4)}</dd></div>`;
+  } else for (const id of ['explica', 'integral', 'sumas']) $(id).innerHTML = '';
+}
+$('datos').innerHTML = [['Un exponente impar', 'se aparta uno', '\\sen{x}^{2}', '1-\\cos{x}^{2}'], ['Los dos pares', 'ángulo doble', '\\sen{x}^{2}', '\\f{1-\\cos{2x}}{2}'], ['Los dos pares', 'ángulo doble', '\\cos{x}^{2}', '\\f{1+\\cos{2x}}{2}'], ['Tangente y secante', '', '\\sec{x}^{2}', '1+\\tan{x}^{2}'],
+  ['Ángulos distintos', '', '\\sen{A}\\cos{B}', '\\f{\\sen{A+B}+\\sen{A-B}}{2}']].map(([t, n, a, b]) => `<div><dt>${t}${n ? ': ' + n : ''}</dt><dd>${ver(leer(a))} = ${ver(leer(b))}</dd></div>`).join('');
+
+// ---------- Movimiento ----------
+let cuadro = 0;
+function mover(hasta, ms) {
+  cancelAnimationFrame(cuadro);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) { e.pos = hasta; return mostrar(); }
+  const antes = e.pos; let t0;
+  const paso = t => { t0 ??= t; const w = Math.min(1, (t - t0) / ms); e.pos = antes + (hasta - antes) * w * w * (3 - 2 * w); mostrar(); if (w < 1) cuadro = requestAnimationFrame(paso); };
+  cuadro = requestAnimationFrame(paso);
+}
+function irA(p) {
+  e.paso = p = Math.max(0, Math.min(4, p)); cancelAnimationFrame(cuadro); teclado.soltar(); zoom.ajustar();
+  const anda = p === 1 || p === 3; e.pos = anda ? 0 : 1; mostrar(); if (anda) mover(1, 2600);
+}
+const teclado = crearTeclado($('teclado'), { f: 'x', g: '', a: '0', b: '1' }, id => id === 'f' || id === 'g' ? 'x' : '', () => { $('ejercicio').value = ''; actual = null; cancelAnimationFrame(cuadro); pintar(); });
+function cargar(d) { actual = d.r ? d : null; for (const id of ['f', 'g', 'a', 'b']) teclado.poner(id, d[id]); }
+const describir = d => `${d.n}: ${enTexto(leer(d.f))}${d.lim ? `, x de ${enTexto(leer(d.a))} a ${enTexto(leer(d.b))}` : ''}`;
+const GRUPOS = { IMPAR: 'Un exponente impar', PARES: 'Los dos exponentes pares', TANSEC: 'Tangente y secante', SOLAS: 'Sólo tangentes o sólo secantes', ANGULOS: 'Ángulos distintos', DEFTRIG: 'Integral definida' };
+$('ejercicio').innerHTML = '<option value="">La mía</option>' + Object.entries(GRUPOS).map(([t, nombre]) => ['Ejemplo', 'Ejercicio'].map(c => `<optgroup label="${nombre}: ${c === 'Ejemplo' ? 'ejemplos' : 'ejercicios'}">` +
+  EJERCICIOS.map((d, i) => d.t === t && d.n.startsWith(c) ? `<option value="${i}">${describir(d)}</option>` : '').join('') + '</optgroup>').join('')).join('');
+$('ejercicio').addEventListener('change', ev => { if (ev.target.value !== '') { cargar(EJERCICIOS[ev.target.value]); pintar(); irA(0); } });
+$('pasos').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) irA(b.dataset.p ? +b.dataset.p : e.paso + +b.dataset.m); });
+$('pos').addEventListener('input', ev => { cancelAnimationFrame(cuadro); e.pos = +ev.target.value; mostrar(); });
+addEventListener('resize', pintarEscena);
+addEventListener('keydown', ev => { if (/^(PageDown|PageUp)$/.test(ev.key)) { ev.preventDefault(); irA(e.paso + (ev.key === 'PageDown' ? 1 : -1)); } });  // control de presentaciones
+const inicial = EJERCICIOS.findIndex(d => d.t === 'PARES'); cargar(EJERCICIOS[inicial]); $('ejercicio').value = inicial; pintar();
+
+// ---------- Revisión de las cuentas: abrir con #prueba al final y ver la consola ----------
+if (location.hash === '#prueba') {
+  let n = 0; const ok = (c, que) => { n++; if (!c) throw new Error('Falla: ' + que); }, mal = /undefined|NaN|Infinity|\\|[{}]/, cerca = (a, b, t = 1e-6) => Math.abs(a - b) < t * (1 + Math.abs(b));
+  const revisarTextos = que => { for (let p = 0; p < 5; p++) for (const pos of p === 1 || p === 3 ? [0, .5, 1] : [1]) { Object.assign(e, { paso: p, pos }); mostrar(); ok(!mal.test(['explica', 'integral', 'sumas', 'datos', 'opos'].map(id => $(id).textContent).join('')), `texto ${que} paso ${p + 1}`); } };
+  ok(!mal.test($('ejercicio').textContent), 'lista de ejercicios'); ok(EJERCICIOS.length === 224, 'faltan ejercicios');
+  for (const d of EJERCICIOS) {
+    cargar(d); pintar(); ok(m, `${d.n}: ${falla}`); ok(cerca(m.total, d.c, 1e-5), `${d.n}: ${m.total} y debe dar ${d.c}`);
+    ok(m.iguales, `${d.n}: la otra manera no es igual`); ok(m.ps.length === d.k, `${d.n}: ${m.ps.length} pedazos y son ${d.k}`); ok(cerca(m.suma, m.total), `${d.n}: suma`);
+    ok(cerca(m.F(m.b) - m.F(m.a), m.total, 1e-5), `${d.n}: resultado`); ok(cerca(m.ca[250][1], m.F(m.ca[250][0]) - m.F(m.a), 1e-5), `${d.n}: acumulada`);
+    if (d.u) { const g = s => compilarEcuacion(leer(s), 'x'), u = g(d.u), x = lugar(m, .4); ok(cerca((u(x + 1e-5) - u(x - 1e-5)) / 2e-5, g(d.du)(x)), `${d.n}: du`); }
+    revisarTextos(d.n);
+  }
+  for (const [d, igual] of [[{ f: '\\sen{x}^{2}', g: '\\f{1}{2}-\\f{1}{2}\\cos{2x}', a: '0', b: 'π' }, 1], [{ f: '\\sen{x}^{2}', g: '\\f{1}{2}+\\f{1}{2}\\cos{2x}', a: '0', b: 'π' }, 0], [{ f: '\\cot{x}^{2}', g: '\\csc{x}^{2}-1', a: '1', b: '2' }, 1], [{ f: 'x', g: '-1+x*-1+2x+1', a: '-1', b: '2' }, 1]]) { cargar(d); pintar(); ok(m && m.iguales === !!igual, `propia ${d.f}: ${falla}`); if (igual) ok(cerca(m.suma, m.total), 'suma propia'); revisarTextos(d.f); }
+  cargar({ f: '\\sen{x}^{2}', g: '', a: '0', b: 'π' }); pintar(); ok(m && m.sola && cerca(m.total, Math.PI / 2), 'sin la otra manera'); revisarTextos('sola'); ok(conValor(Math.PI / 2).includes('π') && conValor(2 / 3).includes('frac'), 'fracciones');
+  for (const c of [{ f: '\\tan{x}', g: '', a: '0', b: 'π' }, { f: '\\sec{x}^{2}', g: '', a: '0', b: '2' }, { f: '\\csc{x}', g: '', a: '0', b: '1' }, { f: '', g: '', a: '0', b: '1' }, { f: 'x', g: 'x+', a: '0', b: '1' }, { f: 'x', g: '', a: '1', b: '0' }]) { cargar(c); pintar(); ok(!m && falla, `debe avisar: ${JSON.stringify(c)}`); }
+  cargar(EJERCICIOS[inicial]); pintar(); irA(0); console.log('Pruebas bien: ' + n);
+}
+}
+</script>
+</body>
+</html>
