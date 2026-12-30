@@ -405,8 +405,8 @@ function rotular(x, aLaIzquierda, yHueco, yLleno, idHueco, idLleno, dos) {
 // Teclado de ecuaciones: la función se arma con botones y huecos y se ve escrita como en el libro.
 // Una fila es una lista de signos ('x', '3', '+') y piezas { k, h } con una fila en cada hueco.
 // Por escrito: \f{1}{2} fracción, \r{x} raíz, x^{2} potencia, \p{x+1} paréntesis, \abs{x}, \sen{x}, \ln{x}...
-const HUECOS = { f: 2, r: 1, p: 1, abs: 1, '^': 1, sen: 1, cos: 1, tan: 1, sec: 1, cot: 1, csc: 1, ln: 1, arctan: 1, arcsen: 1 };
-const FUNCIONES = { sen: Math.sin, cos: Math.cos, tan: Math.tan, sec: t => 1 / Math.cos(t), cot: t => 1 / Math.tan(t), csc: t => 1 / Math.sin(t), ln: Math.log, arctan: Math.atan, arcsen: Math.asin, r: Math.sqrt, abs: Math.abs, p: t => t };
+const HUECOS = { f: 2, r: 1, p: 1, abs: 1, '^': 1, sen: 1, cos: 1, tan: 1, sec: 1, cot: 1, csc: 1, ln: 1, arctan: 1, arcsen: 1, arccos: 1 };
+const FUNCIONES = { sen: Math.sin, cos: Math.cos, tan: Math.tan, sec: t => 1 / Math.cos(t), cot: t => 1 / Math.tan(t), csc: t => 1 / Math.sin(t), ln: Math.log, arctan: Math.atan, arcsen: Math.asin, arccos: Math.acos, r: Math.sqrt, abs: Math.abs, p: t => t };
 
 function leerEcuacion(t) {
   let i = 0;
@@ -548,7 +548,7 @@ function crearTeclado(contenedor, campos, variable, alCambiar) {
     else if (/^[a-z\d.+*π-]$/i.test(t)) {
       meter(t.toLowerCase());
       const antes = fila.slice(0, cursor.i).map(c => c.h ? ' ' : c).join('');
-      for (const [n, k] of [['arctan', 'arctan'], ['arcsen', 'arcsen'], ['raiz', 'r'], ['sqrt', 'r'], ['sen', 'sen'], ['sin', 'sen'], ['cos', 'cos'], ['tan', 'tan'], ['sec', 'sec'], ['cot', 'cot'], ['csc', 'csc'], ['ln', 'ln'], ['pi', '']])
+      for (const [n, k] of [['arctan', 'arctan'], ['arcsen', 'arcsen'], ['arccos', 'arccos'], ['raiz', 'r'], ['sqrt', 'r'], ['sen', 'sen'], ['sin', 'sen'], ['cos', 'cos'], ['tan', 'tan'], ['sec', 'sec'], ['cot', 'cot'], ['csc', 'csc'], ['ln', 'ln'], ['pi', '']])
         if (antes.endsWith(n)) { fila.splice(cursor.i - n.length, n.length); cursor.i -= n.length; k ? pieza(k) : meter('π'); break; }
     } else return;
     pintar(activo);
